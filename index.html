@@ -137,10 +137,13 @@ img,video,svg{display:block;max-width:100%}
 .sobre-txt{display:grid;gap:16px;max-width:38em}
 .sobre-txt .falta{align-items:flex-start;text-align:left}
 .tabela{border:1.5px solid var(--vinho);border-radius:10px;overflow:hidden;display:grid;background:var(--papel)}
-.dif{grid-template-columns:repeat(3,1fr);margin:44px 0 28px}
+.processo{margin-top:48px;font-size:clamp(24px,2.4vw,30px);line-height:1.15;text-align:center}
+.dif{grid-template-columns:repeat(3,1fr);margin:20px 0 28px;padding:0;list-style:none}
+.num{display:block;font-size:28px;color:var(--vermelho);margin-bottom:4px}
+.dif li:first-child .num{color:var(--rosa)}
 .dif li{padding:22px 24px;border-left:1.5px solid var(--vinho)}
 .dif li:first-child{background:var(--vinho);color:#fff;border:0}
-.dif h3{font-size:21px;line-height:1.2;margin-bottom:6px}
+.dif h4{font-family:var(--serifa);font-weight:500;margin:0;text-wrap:balance;font-size:21px;line-height:1.2;margin-bottom:6px}
 .dif p{font-size:15px}
 .metodo{display:table;margin:auto;background:var(--rosa);border-radius:28px;padding:11px 24px;font-size:14px;font-weight:700;text-align:center;text-wrap:balance}
 
@@ -473,7 +476,8 @@ function montar(D) {
   const sobre = `<section class="sobre" id="sobre"><div class="caixa folha"><i class="furos"></i>
     <div class="sobre-topo"><div class="polaroid"><i class="fita meio"></i>${foto(D.fotoSobre, `${D.nome} no dia a dia`, "Você no dia a dia: em casa, gravando ou usando um produto", "midia/sobre.jpg", true)}</div>
       <div class="sobre-txt"><h2>Sobre mim</h2>${(D.sobreTexto || []).map((t, i) => t ? `<p>${esc(t)}</p>` : falta("lapis", dicasSobre[i] || "Escreva aqui", "", true, "nota-falta")).join("")}</div></div>
-    <ul class="tabela dif">${(D.diferenciais || []).map(d => `<li><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></li>`).join("")}</ul>
+    <h3 class="processo">${esc(D.processoTitulo)}</h3>
+    <ol class="tabela dif">${(D.diferenciais || []).map((d, i) => `<li><span class="mao num" aria-hidden="true">${String(i + 1).padStart(2, "0")}.</span><h4>${esc(d.titulo)}</h4><p>${esc(d.texto)}</p></li>`).join("")}</ol>
     <p class="metodo">Formada no Método Profissão do Futuro · aluna da Rafa Chagas</p></div></section>`;
 
   // marcas: aceita "Nome" ou { nome: "Nome", logo: "midia/logos/nome.png" }
@@ -684,10 +688,12 @@ const DADOS = {
     "Sou UGC Creator, de Suzano/SP. Transformo produtos em conteúdos autênticos, visuais e estratégicos, conectando marcas ao cotidiano de quem consome."
   ],
 
+  // o seu processo, na tabelinha do Sobre mim (a numeração 01, 02, 03 entra sozinha)
+  processoTitulo: "Meu processo criativo",
   diferenciais: [
-    { titulo: "Olho no cliente", texto: "Estudo a dor do cliente da marca." },
-    { titulo: "Roteiro meu", texto: "Aprovado pela marca antes de gravar." },
-    { titulo: "Edição pronta pra anúncio", texto: "Com gancho forte e som tratado." }
+    { titulo: "Estratégia antes da câmera", texto: "Não começo pelo produto. Começo pelo consumidor: entendo suas necessidades, desejos e o que o faria escolher sua marca." },
+    { titulo: "Criatividade com intenção", texto: "Desenvolvo roteiros originais, com linguagem natural e narrativa pensada para apresentar o produto sem parecer uma propaganda." },
+    { titulo: "Conteúdo pronto para performar", texto: "Entrego vídeos editados, com ganchos estratégicos, ritmo dinâmico, áudio tratado e foco em retenção e conversão." }
   ],
 
   // seus 3 MELHORES vídeos. O primeiro é o mais forte: fica maior e toca sozinho.
