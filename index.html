@@ -595,7 +595,7 @@ function montar(D) {
       <p class="aviso">mínimo 3 vídeos: com menos, tire o nicho</p>
       <div class="carrossel">${lista.map((v, j) => {
         const t = v.titulo || `${n.nome} ${j + 1}`;
-        return `<figure class="polaroid"><i class="fita meio ${j % 2 ? "verm" : ""}"></i>${video(v, t, `Vídeo vertical de ${n.nome}, em .mp4`, `midia/nichos/${id}/${j + 1}.mp4`)}<figcaption><span class="mao legenda">${esc(t)}</span>${v.formato ? `<span class="ficha">${esc(v.formato)}</span>` : ""}</figcaption></figure>`;
+        return `<figure class="polaroid"><i class="fita meio ${j % 2 ? "verm" : ""}"></i>${video(v, t, `Vídeo vertical de ${n.nome}, em .mp4`, v.video || `midia/nichos/${id}/${j + 1}.mp4`)}<figcaption><span class="mao legenda">${esc(t)}</span>${v.formato ? `<span class="ficha">${esc(v.formato)}</span>` : ""}</figcaption></figure>`;
       }).join("")}</div></article>`;
   }).join("");
   const secNichos = `<section class="nichos" id="nichos"><div class="caixa"><div class="nichos-topo"><span class="tag">Conteúdo por nichos</span><h2>Ache o vídeo do seu nicho</h2>
@@ -896,7 +896,7 @@ const DADOS = {
       { titulo: "", formato: "", video: "midia/nichos/fitness/3.mp4", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/fitness/4.mp4", capa: "" }
     ] },
-    { nome: "tech", videos: [
+    { nome: "tech & apps", videos: [
       { titulo: "", formato: "", video: "midia/nichos/tech/1.mp4", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/tech/2.mp4", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/tech/3.mp4", capa: "" },
@@ -982,7 +982,7 @@ const INGLES = {
   "moda": "fashion",
   "casa e decoração": "home & decor",
   "fitness": "fitness",
-  "tech": "tech",
+  "tech & apps": "tech & apps",
   "nativo": "native",
   "nicho": "niche",
   "formato": "format",
