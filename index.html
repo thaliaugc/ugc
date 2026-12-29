@@ -37,7 +37,7 @@ ul{list-style:none}
 h1,h2,h3{font-family:var(--serifa);font-weight:500;text-wrap:balance}
 h2{font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.015em}
 a{color:inherit}
-button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button{font:inherit;color:inherit;border:0;background:none;padding:0}
 img,video,svg{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
 .caixa{width:min(1120px,100% - 64px);margin-inline:auto}
@@ -45,6 +45,11 @@ img,video,svg{display:block;max-width:100%}
 [hidden]{display:none!important}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .quadriculado{background-color:var(--papel);background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);background-size:26px 26px}
+
+/* cursor de raposinha (só aparece em quem usa mouse) */
+html{cursor:url("midia/cursor.png") 5 4,auto;cursor:image-set(url("midia/cursor.png") 1x,url("midia/cursor@2x.png") 2x) 5 4,auto}
+a,button,label,.carrossel{cursor:url("midia/cursor-clique.png") 5 4,pointer;cursor:image-set(url("midia/cursor-clique.png") 1x,url("midia/cursor-clique@2x.png") 2x) 5 4,pointer}
+input{cursor:text}
 
 /* botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 22px;border-radius:99px;border:1.5px solid var(--vinho);font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;text-align:center;transition:transform .2s,box-shadow .2s}
@@ -86,6 +91,12 @@ img,video,svg{display:block;max-width:100%}
 .abre{display:none;width:44px;height:44px;border-radius:50%;place-items:center;margin-right:-8px}
 .abre svg{width:24px;height:24px}
 
+.idioma{display:inline-flex;border:1.5px solid var(--vinho);border-radius:99px;background:var(--papel);padding:2px}
+.idioma button{min-width:33px;height:28px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.idioma button[aria-pressed=true]{background:var(--vinho);color:#fff}
+.menu ul{align-items:center}
+.idioma.cel{display:none}
+
 /* 1. capa */
 .capa{padding:62px 0 100px;overflow:hidden}
 .capa .caixa{display:grid;grid-template-columns:1.12fr .88fr;gap:72px;align-items:center}
@@ -109,7 +120,7 @@ img,video,svg{display:block;max-width:100%}
 .mascotes{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px}
 .rodape .mascotes .mao{margin:0;white-space:nowrap}
 .mascotes svg{width:44px}
-.papel-de{font:italic 500 clamp(20px,1.9vw,25px)/1.25 var(--serifa);color:var(--vermelho);max-width:24em;text-wrap:balance}
+.papel-de{font:italic 500 clamp(20px,1.9vw,25px)/1.25 var(--serifa);color:var(--vermelho);max-width:16em;text-wrap:balance}
 .segmentos{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1.6;text-wrap:balance}
 .fecho{margin-top:10px;max-width:36em}
 .provas{display:flex;gap:14px;margin:22px 0 24px}
@@ -194,7 +205,7 @@ img,video,svg{display:block;max-width:100%}
 
 /* card de vídeo */
 .video{aspect-ratio:9/16;border-radius:2px}
-.video:disabled{cursor:default;pointer-events:none}
+.video:disabled{pointer-events:none}
 .play{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:var(--papel);display:grid;place-items:center;transition:opacity .2s}
 .play svg{width:17px;height:17px;margin-left:3px}
 .tocando .play{opacity:0}
@@ -224,14 +235,14 @@ img,video,svg{display:block;max-width:100%}
 .conta{font-size:24px;color:var(--vermelho);margin-top:4px}
 .setas{display:flex;gap:10px;flex:none}
 .setas button{width:48px;height:48px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;transition:opacity .2s}
-.setas button:disabled{opacity:.3;cursor:default}
+.setas button:disabled{opacity:.3}
 .setas svg{width:20px;height:20px}
 .aviso{font-size:13px;margin-top:8px}
 .pagina.pronta .aviso{display:none}
 .pagina.pronta .polaroid:has(.vazio){display:none}
-.carrossel{--g:22px;--n:4;display:flex;gap:var(--g);overflow-x:auto;margin:6px -20px 0;padding:28px 20px 34px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.carrossel{--g:22px;--n:4;display:flex;gap:var(--g);overflow-x:auto;margin:6px -20px 0;padding:28px 20px 34px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
 .carrossel::-webkit-scrollbar{display:none}
-.carrossel.puxando{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.carrossel.puxando{scroll-snap-type:none;user-select:none}
 .carrossel .polaroid{flex:0 0 calc((100% - var(--g)*(var(--n) - 1))/var(--n));scroll-snap-align:start;transform:rotate(-1.4deg)}
 .carrossel .polaroid:nth-child(even){transform:rotate(1.5deg)}
 
@@ -303,9 +314,12 @@ img,video,svg{display:block;max-width:100%}
 @media (max-width:1000px){.bicho-cont{left:24px;width:88px}.cereja-cont{right:10px;width:56px}}
 /* tablet */
 @media (max-width:960px){
-  .menu nav{grid-template-columns:44px 1fr 44px;gap:0}
+  .menu nav{grid-template-columns:73px 1fr 73px;gap:0}
+  .idioma.cel{display:inline-flex;grid-column:1;grid-row:1}
+  .idioma.cel button{height:34px}
+  .links .so-pc{display:none}
   .logo{grid-column:2;justify-self:center}
-  .abre{display:grid;grid-column:3;grid-row:1}
+  .abre{display:grid;grid-column:3;grid-row:1;justify-self:end}
   .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--rosa);padding:8px 0 16px;box-shadow:0 16px 24px rgba(122,20,48,.16);z-index:1}
   .menu.aberto .links{display:block}
   .menu.aberto::after{display:none}
@@ -394,6 +408,8 @@ img,video,svg{display:block;max-width:100%}
   .orcamento{text-align:center}
   .orcamento input{text-align:center}
 }
+@media (min-width:961px) and (max-width:1140px){.seta{top:92px}.menu ul{gap:16px}.menu li a{letter-spacing:.03em}.menu nav{gap:16px}}
+@media (max-width:360px){.logo{font-size:19px;gap:4px}.logo img{height:38px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -501,22 +517,27 @@ function montar(D) {
   const msg = `Oi, ${D.nome}! Vi seu portfólio e quero conversar sobre vídeos pra minha marca.`;
   let zap = String(D.whatsapp || "").replace(/\D/g, "");
   if (zap.length === 10 || zap.length === 11) zap = "55" + zap;
-  const falar = zap
-    ? { url: `https://wa.me/${zap}?text=${encodeURIComponent(msg)}`, txt: "Me chama no WhatsApp", ico: ICO.zap }
-    : { url: `mailto:${D.email}?subject=${encodeURIComponent("Vi seu portfólio: vídeos pra minha marca")}&body=${encodeURIComponent(msg)}`, txt: "Me manda um e-mail", ico: ICO.email };
+  const msgEn = `Hi, ${D.nome}! I saw your portfolio and I'd like to talk about videos for my brand.`;
+  const urlFalar = (m, assunto) => zap ? `https://wa.me/${zap}?text=${encodeURIComponent(m)}` : `mailto:${D.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(m)}`;
+  const falar = {
+    url: urlFalar(msg, "Vi seu portfólio: vídeos pra minha marca"),
+    urlEn: urlFalar(msgEn, "I saw your portfolio: videos for my brand"),
+    txt: zap ? "Me chama no WhatsApp" : "Me manda um e-mail", ico: zap ? ICO.zap : ICO.email
+  };
   const alvo = zap ? 'target="_blank" rel="noopener"' : "";
-  const btnFalar = `<a class="btn vermelho" href="${esc(falar.url)}" ${alvo}>${falar.ico}${falar.txt}</a>`;
+  const btnFalar = `<a class="btn vermelho" data-falar href="${esc(falar.url)}" ${alvo}>${falar.ico}${falar.txt}</a>`;
   const insta = String(D.instagram || "").replace(/^.*instagram\.com\//, "").replace(/[@/\s]/g, "");
   const form = String(D.formspree || "").trim();
   const formUrl = form && (/^https?:/.test(form) ? form : "https://formspree.io/f/" + form);
 
   /* ---------- partes ---------- */
   const link = (id, t) => `<li><a href="#${id}">${t}</a></li>`;
+  const idioma = cl => `<div class="idioma ${cl}" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt-BR" title="Português">PT</button><button type="button" data-lang="en" lang="en" title="English">EN</button></div>`;
   const menu = `<header class="menu"><nav class="caixa" aria-label="Menu">
-    <a class="logo" href="#capa"><img src="${esc(D.boneca)}" width="654" height="738" alt="">${esc(D.nome)}</a>
+    <a class="logo" href="#capa"><img src="${esc(D.boneca)}" width="654" height="738" alt="">${esc(D.nome)}</a>${idioma("cel")}
     <button class="abre" type="button" aria-expanded="false" aria-controls="links" aria-label="Abrir menu">${ICO.menu}</button>
     <div class="links" id="links"><ul>${link("sobre", "Sobre mim")}${link("destaques", "Destaques")}${link("nichos", "Nichos")}</ul>
-    <ul>${link("falam", (D.elogios || []).some(e => e.texto) ? "O que as marcas falam" : "O que esperar")}${link("contato", "Contato")}</ul></div></nav></header>`;
+    <ul><li class="so-pc">${idioma("")}</li>${link("falam", (D.elogios || []).some(e => e.texto) ? "O que as marcas falam" : "O que esperar")}${link("contato", "Contato")}</ul></div></nav></header>`;
 
   const cores = [["#FF8A3D", ""], ["#7A1430", "escuro"], ["#F9C9D6", ""]];
   const provas = (D.provas || []).slice(0, 3).map((p, i) => `<li ${p.contaVideos ? "data-conta" : ""} class="selo ${p.numero ? cores[i][1] : "sem"}">${p.numero ? florSvg(cores[i][0]) : florSvg("url(#listra)").replace("<path", LISTRA + "<path")}<b>${p.numero ? esc(p.numero) : "nº?"}</b><span>${esc(p.rotulo)}</span></li>`).join("");
@@ -601,10 +622,74 @@ function montar(D) {
     ${formulario}
     <ul class="tabela duvidas">${(D.duvidas || []).map(d => `<li><h3>${esc(d.pergunta)}</h3>${d.resposta ? `<p>${esc(d.resposta)}</p>` : falta("lapis", d.dica || "Escreva aqui a sua resposta", "", true, "nota-falta")}</li>`).join("")}</ul></div></div></section>`;
   const rodape = `<footer class="rodape"><b>${esc(D.nome)}</b>${esc(D.rodape)}<div class="mascotes">${solto("", "-8 -4 116 102", RAPOSA)}<p class="mao">feito com brilho ✦</p>${solto("", "-8 -8 96 96", CEREJA)}</div></footer>`;
-  const fixo = `<a class="fixo" href="${esc(falar.url)}" ${alvo} aria-label="${falar.txt}">${falar.ico}</a>`;
+  const fixo = `<a class="fixo" data-falar href="${esc(falar.url)}" ${alvo} aria-label="${falar.txt}">${falar.ico}</a>`;
 
   $("#pagina").innerHTML = menu + `<main>${capa}${sobre}<div class="ondas faixa-ondas" aria-hidden="true"></div>${faixa}${destaques}${secNichos}${falam}${contato}</main>` + rodape + fixo;
   document.title = `${D.nome} | portfólio UGC`;
+
+  /* ---------- idioma PT / EN ---------- */
+  // troca cada texto pelo par dele em INGLES; o que não tiver par continua em português
+  const guardados = new WeakMap();
+  let ingles = false;
+  const regras = [
+    [/^(\d+) vídeos?$/, (m, n) => `${n} video${n === "1" ? "" : "s"}`],
+    [/^página (\d+)$/, "page $1"], [/^Destaque (\d+)$/, "Highlight $1"],
+    [/^Assistir: (.+)$/, (m, t) => "Watch: " + emIngles(t)],
+    [/^Vídeos anteriores de (.+)$/, (m, t) => `Previous ${emIngles(t)} videos`],
+    [/^Próximos vídeos de (.+)$/, (m, t) => `Next ${emIngles(t)} videos`],
+    [/^Vídeo vertical de (.+), em \.mp4$/, (m, t) => `Vertical ${emIngles(t)} video, .mp4`],
+    [/^Selo Brilho: (.+)$/, "Sparkle badge: $1"], [/^Retrato de (.+)$/, "Portrait of $1"], [/^(.+) no dia a dia$/, "$1 in everyday life"],
+    [/^BRILHO (.+)$/, "SPARKLE $1"],
+    [/^(.+?) · (.+)$/, (m, a, b) => `${emIngles(a)} · ${emIngles(b)}`],
+    [/^(.+) (\d+)$/, (m, t, n) => `${emIngles(t)} ${n}`]
+  ];
+  function emIngles(t) {
+    if (INGLES[t]) return INGLES[t];
+    for (const [de, para] of regras) if (de.test(t)) return t.replace(de, para);
+    return t;
+  }
+  function trocar(dono, chave, atual, gravar) {
+    if (!guardados.has(dono)) guardados.set(dono, {});
+    const g = guardados.get(dono);
+    if (!g[chave] || g[chave].posto !== atual) g[chave] = { pt: atual };
+    const pt = g[chave].pt, limpo = pt.replace(/\u00a0/g, " ").trim();
+    const novo = ingles && limpo ? pt.match(/^\s*/)[0] + emIngles(limpo) + pt.match(/\s*$/)[0] : pt;
+    g[chave].posto = novo;
+    if (novo !== atual) gravar(novo);
+  }
+  function traduzir(raiz) {
+    if (raiz.nodeType === 3) { if (raiz.parentElement && !raiz.parentElement.closest("script,style,noscript,.idioma")) trocar(raiz, "texto", raiz.data, v => raiz.data = v); return; }
+    if (raiz.nodeType !== 1) return;
+    [raiz, ...$$("[aria-label],[alt],[placeholder],[data-falar]", raiz)].forEach(el => {
+      ["aria-label", "alt", "placeholder"].forEach(a => { const v = el.getAttribute(a); if (v) trocar(el, a, v, n => el.setAttribute(a, n)); });
+      if (el.hasAttribute("data-falar")) el.href = ingles ? falar.urlEn : falar.url;
+    });
+    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), nos = [];
+    while (w.nextNode()) nos.push(w.currentNode);
+    nos.forEach(traduzir);
+  }
+  function mudarIdioma(lang) {
+    ingles = lang === "en";
+    document.documentElement.lang = ingles ? "en" : "pt-BR";
+    document.title = ingles ? `${D.nome} | UGC portfolio` : `${D.nome} | portfólio UGC`;
+    $$(".idioma button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === (ingles ? "en" : "pt")));
+    traduzir(document.body);
+  }
+  const url = new URL(location.href);
+  let lang = url.searchParams.get("lang");
+  if (!lang) try { lang = localStorage.getItem("idioma"); } catch (_) {}
+  mudarIdioma(lang);
+  // textos que aparecem depois (contagem de vídeos, avisos do formulário) também são traduzidos
+  new MutationObserver(ms => ms.forEach(m => {
+    if (m.type === "childList") m.addedNodes.forEach(traduzir);
+    else if (m.type === "characterData") traduzir(m.target);
+    else { const v = m.target.getAttribute(m.attributeName); if (v) trocar(m.target, m.attributeName, v, n => m.target.setAttribute(m.attributeName, n)); }
+  })).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-label"] });
+  $$(".idioma button").forEach(b => b.onclick = () => {
+    mudarIdioma(b.dataset.lang);
+    try { localStorage.setItem("idioma", b.dataset.lang); } catch (_) {}
+    try { const u = new URL(location.href); ingles ? u.searchParams.set("lang", "en") : u.searchParams.delete("lang"); history.replaceState(null, "", u); } catch (_) {}
+  });
 
   /* ---------- menu do celular ---------- */
   const abre = $(".abre"), topo = $(".menu");
@@ -735,7 +820,7 @@ const DADOS = {
   email: "thalialiraliugc@gmail.com",         // usado nos botões enquanto não tiver WhatsApp
   site: "https://thaliaugc.github.io/ugc/",   // link do site publicado (só pra você guardar; a prévia do link se troca no começo do arquivo)
   formspree: "",                              // FALTA: endereço do Formspree, ex.: "https://formspree.io/f/abcdwxyz". Vazio = sem formulário
-  umami: "",                                  // FALTA: seu Website ID do Umami. Vazio = sem métricas
+  umami: "61e37e6a-05dc-42de-bbb8-73a0811f78d1",   // seu Website ID do Umami. Vazio = sem métricas
 
   // textos da capa, na ordem em que aparecem embaixo do seu nome
   frase: "Criação de vídeos autênticos e estratégicos para marcas de:",      // em vermelho
@@ -845,6 +930,108 @@ const DADOS = {
     { pergunta: "Tem exclusividade?", resposta: "Pode ter. Definimos juntos o segmento e o período em que não gravo para concorrentes, com valor à parte." },
     { pergunta: "Qual o prazo?", resposta: "Até 15 dias, contados da chegada do produto e da aprovação do roteiro. Dependendo da complexidade do conteúdo, a entrega pode acontecer antes." }
   ]
+};
+
+/* =====================================================================
+   VERSÃO EM INGLÊS (botão EN)
+   À esquerda o texto em português IGUALZINHO ao da página, à direita o inglês.
+   Se você mudar um texto lá em cima, mude aqui também: sem o par, ele aparece em português.
+   Link que já abre em inglês: seu-site/?lang=en
+   ===================================================================== */
+const INGLES = {
+  "Sobre mim": "About me",
+  "Destaques": "Highlights",
+  "Nichos": "Niches",
+  "O que esperar": "What to expect",
+  "O que as marcas falam": "What brands say",
+  "Contato": "Contact",
+  "Criação de vídeos autênticos e estratégicos para marcas de:": "Authentic, strategic video creation for brands in:",
+  "BELEZA E CABELO • MODA • CASA E DECORAÇÃO • FITNESS • TECNOLOGIA": "BEAUTY\u00a0&\u00a0HAIR • FASHION • HOME\u00a0&\u00a0DECOR • FITNESS • TECH",
+  "Conteúdo que gera desejo e impulsiona vendas.": "Content that sparks desire and drives sales.",
+  "nichos de conteúdo": "content niches",
+  "vídeos no portfólio": "portfolio videos",
+  "roteiro original": "original scripts",
+  "até 15": "up to 15",
+  "dias para entrega": "days to deliver",
+  "Ver meus melhores vídeos": "Watch my best videos",
+  "Falar comigo": "Get in touch",
+  "Vídeos feitos por:": "Videos made by:",
+  "me chame para": "message me and let",
+  "sua marca brilhar ✦": "your brand shine ✦",
+  "Olá, eu sou a Thalia!": "Hi, I'm Thalia!",
+  "Sou UGC Creator, ruiva e de Suzano/SP. Crio conteúdos autênticos, com linguagem natural, estética cuidadosa e o produto em situações reais de uso, para que o público se identifique e confie na sua marca.": "I'm a UGC creator and a redhead from Suzano, São Paulo, Brazil. I create authentic content with natural language, careful aesthetics and your product in real-life situations, so people can relate to your brand and trust it.",
+  "No cabelo, no look do dia, em casa, no treino ou na rotina com tecnologia, eu mostro como a sua marca cabe no cotidiano de quem compra.": "Whether it's hair, outfits, home, workouts or everyday tech, I show how your brand fits into your customers' daily lives.",
+  "Cuido de tudo, da ideia à edição, pra você receber um conteúdo com verdade, personalidade e vontade de comprar.": "I take care of everything, from idea to final edit, so you get content that feels real, has personality and makes people want to buy.",
+  "🦊 ruiva": "🦊 redhead",
+  "📍 Suzano/SP": "📍 São Paulo, Brazil",
+  "🎬 da ideia à edição": "🎬 from idea to edit",
+  "Meu processo criativo": "My creative process",
+  "Estratégia antes da câmera": "Strategy before the camera",
+  "Não começo pelo produto. Começo pelo consumidor: entendo suas necessidades, desejos e o que o faria escolher sua marca.": "I don't start with the product. I start with the customer: what they need, what they want and what would make them choose your brand.",
+  "Criatividade com intenção": "Creativity with intention",
+  "Desenvolvo roteiros originais, com linguagem natural e narrativa pensada para apresentar o produto sem parecer uma propaganda.": "I write original scripts with natural language and a story designed to present your product without feeling like an ad.",
+  "Conteúdo pronto para performar": "Content ready to perform",
+  "Entrego vídeos editados, com ganchos estratégicos, ritmo dinâmico, áudio tratado e foco em retenção e conversão.": "I deliver edited videos with strategic hooks, dynamic pacing and polished audio, focused on retention and conversion.",
+  "Formada no Método Profissão do Futuro": "Trained in the “Profissão do Futuro” Method",
+  "Meus melhores vídeos": "My best videos",
+  "Três vídeos pra você sentir o meu estilo. Toque em um pra assistir com som.": "Three videos to give you a feel for my style. Tap one to watch with sound.",
+  "Ver conteúdo por nichos": "See content by niche",
+  "Conteúdo por nichos": "Content by niche",
+  "Ache o vídeo do seu nicho": "Find videos in your niche",
+  "cabelo": "hair",
+  "moda": "fashion",
+  "casa e decoração": "home & decor",
+  "fitness": "fitness",
+  "tech": "tech",
+  "nativo": "native",
+  "nicho": "niche",
+  "formato": "format",
+  "O que sua marca pode esperar": "What your brand can expect",
+  "Você aprova antes": "You approve first",
+  "Mando o roteiro primeiro e só gravo depois da sua aprovação.": "I send the script first and only film once you approve it.",
+  "Prazo combinado": "Clear timeline",
+  "Entrega em até 15 dias, podendo ser antes, conforme a complexidade.": "Delivery within 15 days, possibly sooner, depending on complexity.",
+  "Vídeo pronto pra usar": "Ready-to-use video",
+  "Editado, com gancho forte e som tratado, pra postar ou anunciar.": "Edited, with a strong hook and polished audio, ready to post or run as an ad.",
+  "Marcas que já atendi": "Brands I've worked with",
+  "bora trabalhar juntos?": "shall we work together?",
+  "Seu produto merece um vídeo que brilha ✦": "Your product deserves a video that shines ✦",
+  "Me manda um e-mail": "Send me an email",
+  "Me chama no WhatsApp": "Message me on WhatsApp",
+  "Ver meu Instagram": "See my Instagram",
+  "Onde posso usar o conteúdo?": "Where can I use the content?",
+  "Nas redes sociais, no site e nos anúncios da sua marca. Os canais ficam definidos no orçamento.": "On your brand's social media, website and ads. The channels are defined in the quote.",
+  "Por quanto tempo?": "For how long?",
+  "O período de uso é combinado no orçamento, de acordo com a sua campanha, e pode ser renovado depois.": "The usage period is agreed in the quote, based on your campaign, and can be renewed later.",
+  "Tem exclusividade?": "Do you offer exclusivity?",
+  "Pode ter. Definimos juntos o segmento e o período em que não gravo para concorrentes, com valor à parte.": "It's available. Together we define the segment and the period in which I won't film for competitors, for an additional fee.",
+  "Qual o prazo?": "What's the turnaround?",
+  "Até 15 dias, contados da chegada do produto e da aprovação do roteiro. Dependendo da complexidade do conteúdo, a entrega pode acontecer antes.": "Up to 15 days from product arrival and script approval. Depending on how complex the content is, delivery may be sooner.",
+  "UGC creator · Suzano/SP": "UGC creator · São Paulo, Brazil",
+  "feito com brilho ✦": "made with sparkle ✦",
+  "Oi! Meu nome é": "Hi! My name is",
+  "e eu falo pela empresa": "and I represent",
+  "Quero vídeos do produto": "I'd like videos for",
+  "e preciso deles até": "and I need them by",
+  "seu nome": "your name",
+  "nome da empresa": "company name",
+  "o que você vende": "what you sell",
+  "ex.: fim do mês": "e.g. end of the month",
+  "Pedir orçamento": "Request a quote",
+  "Enviando...": "Sending...",
+  "Tentar de novo": "Try again",
+  "Recebi! Te chamo em breve.": "Got it! I'll be in touch soon.",
+  "Não consegui enviar agora. Fala comigo por aqui:": "I couldn't send it right now. Reach me here:",
+  "Retrato com rosto, luz natural e ambiente real. Sem selfie: a capa mostra o seu nível": "Portrait coming soon",
+  "Você no dia a dia: em casa, gravando ou usando um produto": "Photo coming soon",
+  "Os melhores na frente, não os mais recentes": "Video coming soon",
+  "nenhum vídeo ainda": "no videos yet",
+  "mínimo 3 vídeos: com menos, tire o nicho": "minimum 3 videos per niche",
+  "Abrir menu": "Open menu",
+  "Fechar menu": "Close menu",
+  "Player de vídeo": "Video player",
+  "Fechar vídeo": "Close video",
+  "Idioma": "Language",
 };
 
 montar(DADOS);
