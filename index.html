@@ -90,7 +90,6 @@ img,video,svg{display:block;max-width:100%}
 .capa{padding:62px 0 72px;overflow:hidden}
 .capa .caixa{display:grid;grid-template-columns:1.12fr .88fr;gap:72px;align-items:center}
 .capa-nome{position:relative}
-.sobrelinha{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
 .capa h1{font-size:clamp(68px,min(11vw,18vh),150px);line-height:.88;letter-spacing:-.04em;margin:14px 0 20px}
 .capa h1 span{display:block}
 .papel-de{font:italic 500 clamp(20px,1.9vw,25px)/1.25 var(--serifa);color:var(--vermelho);max-width:24em;text-wrap:balance}
@@ -214,7 +213,7 @@ img,video,svg{display:block;max-width:100%}
 /* 5. o que as marcas falam */
 .falam{padding:76px 0 84px}
 .falam h2{text-align:center}
-.bilhetes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:52px 0 60px}
+.bilhetes{display:grid;grid-template-columns:repeat(var(--q,3),1fr);gap:32px;margin:52px auto 0;max-width:calc(var(--q,3)*374px)}
 .bilhetes li{position:relative;padding:38px 26px 24px;box-shadow:var(--sombra);transform:rotate(-1.6deg);display:flex;flex-direction:column;gap:18px}
 .bilhetes li:nth-child(1){background:var(--rosa)}
 .bilhetes li:nth-child(2){background:#E4E2FF;transform:rotate(1.2deg)}
@@ -223,11 +222,10 @@ img,video,svg{display:block;max-width:100%}
 .bilhetes .falta{flex:1;min-height:150px}
 .bilhetes .marca{font-size:27px}
 .bilhetes small{display:block;font-size:13px;margin-top:2px}
-.atendidas{text-align:center}
+.atendidas{text-align:center;margin-top:60px}
 .atendidas h3{font-size:23px;margin-bottom:16px}
 .atendidas ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .atendidas li{background:#fff;border:1px solid var(--rosa2);border-radius:99px;padding:8px 18px;font-size:15px}
-.atendidas .falta{max-width:460px;margin:auto}
 
 /* 6. contato */
 .contato{padding:72px 0 96px;--furo:#F9C9D6}
@@ -446,14 +444,13 @@ function montar(D) {
     <a class="logo" href="#capa">${esc(D.nome)}${ICO.estrela}</a>
     <button class="abre" type="button" aria-expanded="false" aria-controls="links" aria-label="Abrir menu">${ICO.menu}</button>
     <div class="links" id="links"><ul>${link("sobre", "Sobre mim")}${link("destaques", "Destaques")}${link("nichos", "Nichos")}</ul>
-    <ul>${link("falam", "O que as marcas falam")}${link("contato", "Contato")}</ul></div></nav></header>`;
+    <ul>${link("falam", (D.elogios || []).some(e => e.texto) ? "O que as marcas falam" : "O que esperar")}${link("contato", "Contato")}</ul></div></nav></header>`;
 
   const cores = [["#F9A27C", ""], ["#7A1430", "escuro"], ["#F9C9D6", ""]];
   const provas = (D.provas || []).slice(0, 3).map((p, i) => `<li class="selo ${p.numero ? cores[i][1] : "sem"}">${p.numero ? florSvg(cores[i][0]) : florSvg("url(#listra)").replace("<path", LISTRA + "<path")}<b>${p.numero ? esc(p.numero) : "nº?"}</b><span>${esc(p.rotulo)}</span></li>`).join("");
 
   const capa = `<section class="capa quadriculado" id="capa"><div class="caixa">
     <div class="capa-nome">
-      <p class="sobrelinha">(UGC creator · Brilho da Rafa Chagas)</p>
       <h1>${String(D.nome).split(/\s+/).map(p => `<span>${esc(p)}</span>`).join(" ")}</h1>
       <p class="papel-de">${esc(D.frase)}</p>
       <p class="segmentos">${esc(D.nichosResumo)}</p>
@@ -483,9 +480,8 @@ function montar(D) {
   // marcas: aceita "Nome" ou { nome: "Nome", logo: "midia/logos/nome.png" }
   const marcas = (D.marcas || []).map(m => typeof m === "string" ? { nome: m } : m).filter(m => m.nome || m.logo);
   let itens = marcas.map(m => `<li>${m.logo ? `<img src="${esc(m.logo)}" alt="${esc(m.nome)}" data-nome="${esc(m.nome)}">` : esc(m.nome)}</li>`);
-  if (!itens.length) itens = [`<li>${falta("lapis", "nome ou logo da marca que você já atendeu", "", true).replace('<svg', '<svg hidden')}</li>`];
-  const base = itens; while (itens.length < 12) itens = itens.concat(base);
-  const faixa = `<div class="faixa" aria-label="Marcas que já atendi" role="group"><div class="trilho" style="--t:${itens.length * 5}s"><ul>${itens.join("")}</ul><ul aria-hidden="true">${itens.join("")}</ul></div></div>`;
+  const base = itens; while (base.length && itens.length < 12) itens = itens.concat(base);
+  const faixa = !base.length ? "" : `<div class="faixa" aria-label="Marcas que já atendi" role="group"><div class="trilho" style="--t:${itens.length * 5}s"><ul>${itens.join("")}</ul><ul aria-hidden="true">${itens.join("")}</ul></div></div>`;
 
   const dest = [0, 1, 2].map(i => {
     const v = (D.destaques || [])[i] || {}, t = v.titulo || `Destaque ${i + 1}`;
@@ -511,12 +507,13 @@ function montar(D) {
   const secNichos = `<section class="nichos" id="nichos"><div class="caixa"><div class="nichos-topo"><span class="tag">Conteúdo por nichos</span><h2>Ache o vídeo do seu nicho</h2>
     <ul class="atalhos">${(D.nichos || []).map(n => `<li><a href="#nicho-${slug(n.nome)}">${esc(n.nome)}</a></li>`).join("")}</ul></div>${nichos}</div></section>`;
 
-  const elogios = [0, 1, 2].map(i => {
-    const e = (D.elogios || [])[i] || {};
-    return `<li><i class="fita meio"></i>${e.texto ? `<p class="txt">“${esc(e.texto)}”</p>` : falta("lapis", "cole aqui a frase ou o print real da marca", "", true)}<p><span class="mao marca">${esc(e.marca || "nome da marca")}</span><small>${esc(e.detalhe || "contexto: qual vídeo você fez pra ela")}</small></p></li>`;
-  }).join("");
-  const falam = `<section class="falam quadriculado" id="falam"><div class="caixa"><h2>O que as marcas falam</h2><ul class="bilhetes">${elogios}</ul>
-    <div class="atendidas"><h3>Marcas que já atendi</h3>${marcas.length ? `<ul>${marcas.map(m => `<li>${esc(m.nome)}</li>`).join("")}</ul>` : falta("lapis", "Escreva aqui as marcas que você já atendeu", "", true, "nota-falta")}</div></div></section>`;
+  // com depoimento real, mostra os depoimentos; sem nenhum, mostra as promessas
+  const reais = (D.elogios || []).filter(e => e.texto), temElogio = reais.length > 0;
+  const notas = temElogio
+    ? reais.slice(0, 3).map(e => `<li><i class="fita meio"></i><p class="txt">“${esc(e.texto)}”</p><p><span class="mao marca">${esc(e.marca)}</span><small>${esc(e.detalhe)}</small></p></li>`)
+    : (D.promessas || []).slice(0, 3).map(c => `<li><i class="fita meio"></i><h3 class="mao marca">${esc(c.titulo)}</h3><p class="txt">${esc(c.texto)}</p></li>`);
+  const falam = `<section class="falam quadriculado" id="falam"><div class="caixa"><h2>${temElogio ? "O que as marcas falam" : "O que sua marca pode esperar"}</h2><ul class="bilhetes" style="--q:${notas.length}">${notas.join("")}</ul>
+    ${marcas.length ? `<div class="atendidas"><h3>Marcas que já atendi</h3><ul>${marcas.map(m => `<li>${esc(m.nome)}</li>`).join("")}</ul></div>` : ""}</div></section>`;
 
   const campo = (nome, frase, ex, extra = "") => `<label ${nome === "whatsapp" ? 'class="largo"' : ""}><span class="mao">${frase}</span><input name="${nome}" required placeholder="${ex}" ${extra}></label>`;
   const formulario = formUrl ? `<form class="orcamento" action="${esc(formUrl)}" method="POST">
@@ -740,23 +737,31 @@ const DADOS = {
     ] }
   ],
 
-  // FALTA: só depoimento REAL. texto: a frase | marca: nome | detalhe: contexto, ex.: "3 vídeos de review"
+  // enquanto você não tem depoimentos, a seção mostra estas três promessas
+  promessas: [
+    { titulo: "Você aprova antes", texto: "Mando o roteiro primeiro e só gravo depois da sua aprovação." },
+    { titulo: "Prazo combinado", texto: "Entrega em 10 dias, com tudo alinhado antes de começar." },
+    { titulo: "Vídeo pronto pra usar", texto: "Editado, com gancho forte e som tratado, pra postar ou anunciar." }
+  ],
+
+  // só depoimento REAL. Ao preencher o primeiro texto, as promessas somem e a seção vira "O que as marcas falam".
+  // texto: a frase | marca: nome | detalhe: contexto, ex.: "3 vídeos de review"
   elogios: [
     { texto: "", marca: "", detalhe: "" },
     { texto: "", marca: "", detalhe: "" },
     { texto: "", marca: "", detalhe: "" }
   ],
 
-  // FALTA: marcas que você já atendeu. Só o nome:  "Marca A", "Marca B"
+  // marcas que você já atendeu (vazio = a faixa e a lista não aparecem). Só o nome:  "Marca A", "Marca B"
   // ou com logo:  { nome: "Marca A", logo: "midia/logos/marca-a.png" }
   marcas: [],
 
   // as quatro dúvidas do contato. A dica só aparece enquanto a resposta estiver vazia
   duvidas: [
-    { pergunta: "Onde posso usar o conteúdo?", resposta: "", dica: "Diga onde a marca pode usar: redes, site, anúncios" },   // FALTA
-    { pergunta: "Por quanto tempo?", resposta: "", dica: "Diga por quantos meses a marca pode usar o vídeo" },              // FALTA
-    { pergunta: "Tem exclusividade?", resposta: "", dica: "Diga se você oferece exclusividade e como funciona" },           // FALTA
-    { pergunta: "Qual o prazo?", resposta: "Entrego em 10 dias." }
+    { pergunta: "Onde posso usar o conteúdo?", resposta: "Nas redes sociais, no site e nos anúncios da sua marca. Os canais ficam definidos no orçamento." },
+    { pergunta: "Por quanto tempo?", resposta: "O período de uso é combinado no orçamento, de acordo com a sua campanha, e pode ser renovado depois." },
+    { pergunta: "Tem exclusividade?", resposta: "Pode ter. Definimos juntos o segmento e o período em que não gravo para concorrentes, com valor à parte." },
+    { pergunta: "Qual o prazo?", resposta: "Entrego em 10 dias, contados da chegada do produto e da aprovação do roteiro." }
   ]
 };
 
