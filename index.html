@@ -87,14 +87,12 @@ img,video,svg{display:block;max-width:100%}
 .abre svg{width:24px;height:24px}
 
 /* 1. capa */
-.capa{padding:40px 0 100px;overflow:hidden}
+.capa{padding:62px 0 100px;overflow:hidden}
 .capa .caixa{display:grid;grid-template-columns:1.12fr .88fr;gap:72px;align-items:center}
 .capa-nome{position:relative}
 .capa-nome{container-type:inline-size}
-.capa h1{font-size:min(calc(232cqw/var(--letras)),150px);line-height:.95;letter-spacing:-.035em;position:relative;margin:0 0 22px;white-space:nowrap}
+.capa h1{font-size:min(calc(232cqw/var(--letras)),150px);line-height:.95;letter-spacing:-.035em;margin:.12em 0 22px;white-space:nowrap}
 .capa h1>span{position:relative;display:inline-block}
-.boneca{display:block;width:236px;height:auto;margin:0 0 -52px 118px;
-  -webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
 .pingo{position:relative;display:inline-block}
 .pingo svg{position:absolute;width:.4em;height:.4em;max-width:none;left:50%;top:-.02em;margin-left:-.2em}
 .solto{filter:drop-shadow(0 2px 2px rgba(122,20,48,.22))}
@@ -123,7 +121,7 @@ img,video,svg{display:block;max-width:100%}
 .selo.escuro{color:#fff}
 .selo.sem{color:var(--vinho)}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
-.seta{position:absolute;width:140px;right:-50px;top:306px}
+.seta{position:absolute;width:140px;right:-40px;top:116px}
 .capa-foto{position:relative;width:min(100%,384px);justify-self:center}
 .capa-foto .polaroid{transform:rotate(3deg);padding:15px 15px 66px}
 .capa-foto .midia{aspect-ratio:4/5}
@@ -314,7 +312,6 @@ img,video,svg{display:block;max-width:100%}
   .links ul{display:block}
   .menu li a{padding:14px 32px;font-size:14px}
   .capa .caixa{gap:84px;grid-template-columns:1fr 300px}
-  .boneca{width:196px;margin:0 0 -34px 48px}
   .seta{display:none}
   .ad1,.ad3{right:-20px;width:54px}.bilhete{right:-8px;font-size:23px}
   .provas{gap:6px}.selo{width:108px;height:108px}
@@ -377,7 +374,6 @@ img,video,svg{display:block;max-width:100%}
 }
 /* celular e telas de uma coluna: tudo centralizado */
 @media (max-width:760px){
-  .boneca{margin-inline:auto;width:214px;margin-bottom:-36px}
   .capa-nome,.sobre-txt,.dif li,.dest-txt,.bilhetes li,.duvidas li{text-align:center}
   .capa-nome p,.sobre-txt p,.dest-txt p,.bilhetes .txt,.dif p,.duvidas p{margin-inline:auto;text-wrap:balance}
   .capa .provas,.capa .acoes,.fatos{justify-content:center}
@@ -528,7 +524,6 @@ function montar(D) {
 
   const capa = `<section class="capa quadriculado" id="capa"><div class="caixa">
     <div class="capa-nome">
-      <img class="boneca" src="${esc(D.boneca)}" width="654" height="738" alt="">
       <h1 aria-label="${esc(D.nome)}" style="--letras:${String(D.nome).length}"><span aria-hidden="true">${esc(D.nome).replace(/i(?=[^i]*$)/, `<span class="pingo">ı${solto("", "-8 -8 96 96", CEREJA)}</span>`)}</span></h1>
       <p class="papel-de">${esc(D.frase)}</p>
       <p class="segmentos">${String(D.nichosResumo).split("•").map(n => esc(n.trim()).replace(/ /g, "&nbsp;")).join(" • ")}</p>
@@ -758,7 +753,7 @@ const DADOS = {
   selo: "Formada no Método Profissão do Futuro",   // pílula rosa no fim do Sobre mim
   rodape: "UGC creator · Suzano/SP",               // linha embaixo do seu nome no rodapé
 
-  boneca: "midia/boneca.webp",                // sua boneca, na capa e no menu
+  boneca: "midia/boneca.webp",                // sua boneca, ao lado do nome no menu
   fotoCapa: "midia/capa.jpg",                 // retrato, na vertical
   fotoSobre: "midia/sobre.jpg",               // você no dia a dia
 
