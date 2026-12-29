@@ -7,13 +7,13 @@
 <meta name="description" content="Portfólio de Thalia Lira, UGC creator de cabelo, moda, casa e decoração, fitness e tech.">
 
 <!-- PRÉVIA DO LINK NO WHATSAPP
-     Depois de publicar, troque MEU-LINK pelo endereço do seu site nas DUAS linhas abaixo (og:url e og:image).
+     Se o endereço do site mudar, troque nas DUAS linhas abaixo (og:url e og:image).
      Exemplo: https://thalialira.vercel.app/midia/capa.jpg -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thalia Lira">
-<meta property="og:description" content="Criadora de conteúdo gerado pelo usuário, com foco em venda e conversão">
-<meta property="og:url" content="https://MEU-LINK/">
-<meta property="og:image" content="https://MEU-LINK/midia/capa.jpg">
+<meta property="og:description" content="Conteúdo que conecta. Experiências que despertam desejo. Vídeos que convertem.">
+<meta property="og:url" content="https://thaliaugc.github.io/ugc/">
+<meta property="og:image" content="https://thaliaugc.github.io/ugc/midia/capa.jpg">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍒</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,14 +87,18 @@ img,video,svg{display:block;max-width:100%}
 .abre svg{width:24px;height:24px}
 
 /* 1. capa */
-.capa{padding:62px 0 72px;overflow:hidden}
+.capa{padding:48px 0 72px;overflow:hidden}
 .capa .caixa{display:grid;grid-template-columns:1.12fr .88fr;gap:72px;align-items:center}
 .capa-nome{position:relative}
 .sobrelinha{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
-.capa h1{font-size:clamp(68px,min(11vw,18vh),150px);line-height:.88;letter-spacing:-.04em;margin:14px 0 20px}
+.capa h1{font-size:clamp(68px,min(11vw,15vh),132px);line-height:.88;letter-spacing:-.04em;margin:14px 0 20px}
 .capa h1 span{display:block}
-.papel-de{font:italic 500 clamp(20px,1.9vw,25px)/1.25 var(--serifa);color:var(--vermelho);max-width:24em;text-wrap:balance}
-.capa .frase{margin-top:10px;max-width:27em}
+.papel-de{font:italic 500 clamp(20px,1.9vw,25px)/1.25 var(--serifa);color:var(--vermelho);max-width:24em}
+.papel-de span{display:block}
+.capa .frase{margin-top:12px;max-width:36em}
+.segmentos{margin-top:8px;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1.6;text-wrap:balance}
+.fecho{margin-top:10px;max-width:36em}
+.fecho b{display:block}
 .provas{display:flex;gap:14px;margin:22px 0 24px}
 .selo{position:relative;width:118px;height:118px;flex:none;display:grid;place-content:center;text-align:center;padding:14px;color:var(--vinho)}
 .selo>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -451,8 +455,10 @@ function montar(D) {
     <div class="capa-nome">
       <p class="sobrelinha">(UGC creator · Brilho da Rafa Chagas)</p>
       <h1>${String(D.nome).split(/\s+/).map(p => `<span>${esc(p)}</span>`).join(" ")}</h1>
-      <p class="papel-de">UGC creator de ${esc(D.nichosResumo)}</p>
+      <p class="papel-de">${(D.chamada || []).map(f => `<span>${esc(f)}</span>`).join(" ")}</p>
       <p class="frase">${esc(D.frase)}</p>
+      <p class="segmentos">${esc(D.nichosResumo)}</p>
+      <p class="fecho"><b>${esc(D.fechoTitulo)}</b> ${esc(D.fecho)}</p>
       <ul class="provas">${provas}</ul>
       <div class="acoes"><a class="btn lilas" href="#destaques">Ver meus melhores vídeos</a><a class="btn branco" href="#contato">Falar comigo</a></div>
       <svg class="seta" viewBox="0 0 150 90" fill="none" stroke="#D2283A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 70C28 84 62 78 66 52 69 32 46 28 45 46c-1 24 48 22 92-14"/><path d="M116 29l22 2-8 21"/></svg>
@@ -657,12 +663,20 @@ const DADOS = {
   instagram: "eithalia_ugc_creator",          // só o usuário, sem @
   whatsapp: "",                               // FALTA: DDD + número, ex.: "11 90000-0000". Vazio = os botões viram e-mail
   email: "thalialiraliugc@gmail.com",         // usado nos botões enquanto não tiver WhatsApp
-  site: "",                                   // FALTA: link do site publicado (só pra você guardar; a prévia do link se troca no começo do arquivo)
+  site: "https://thaliaugc.github.io/ugc/",   // link do site publicado (só pra você guardar; a prévia do link se troca no começo do arquivo)
   formspree: "",                              // FALTA: endereço do Formspree, ex.: "https://formspree.io/f/abcdwxyz". Vazio = sem formulário
   umami: "",                                  // FALTA: seu Website ID do Umami. Vazio = sem métricas
 
-  nichosResumo: "cabelo, moda, casa e decoração, fitness e tech",   // completa a frase "UGC creator de ..."
-  frase: "Criadora de conteúdo gerado pelo usuário, com foco em venda e conversão",   // o que você faz pela marca
+  // textos da capa, na ordem em que aparecem embaixo do seu nome
+  chamada: [                                  // em vermelho, uma frase por linha
+    "Conteúdo que conecta.",
+    "Experiências que despertam desejo.",
+    "Vídeos que convertem."
+  ],
+  frase: "Criação de conteúdo autêntico e estratégico para marcas dos segmentos:",
+  nichosResumo: "BELEZA E CABELO • MODA • CASA E DECORAÇÃO • FITNESS • TECNOLOGIA",
+  fechoTitulo: "Do primeiro contato à decisão de compra.",       // em negrito
+  fecho: "Conteúdo estratégico com foco em conexão, desejo e conversão.",
 
   // os 3 números da capa. Numero vazio mostra "?"
   provas: [
