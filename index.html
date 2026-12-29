@@ -23,7 +23,7 @@
 <style>
 :root{
   --creme:#FDF6EE; --papel:#FFFBF6; --vinho:#7A1430; --vermelho:#D2283A;
-  --rosa:#F9C9D6; --rosa2:#F48FB1; --lilas:#C9C6FF; --pessego:#F9A27C; --linha:#F2D3D9;
+  --rosa:#F9C9D6; --rosa2:#F48FB1; --laranja:#FF8A3D; --damasco:#FFD0B3; --linha:#F2D3D9;
   --serifa:"Fraunces",Georgia,serif; --texto:"DM Sans",system-ui,sans-serif; --mao:"Caveat","Segoe Script",cursive;
   --sombra:0 2px 4px rgba(122,20,48,.12),0 12px 26px rgba(122,20,48,.16);
   --menu:64px;
@@ -50,7 +50,7 @@ img,video,svg{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 22px;border-radius:99px;border:1.5px solid var(--vinho);font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;text-align:center;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--vinho)}
 .btn svg{width:19px;height:19px;flex:none}
-.btn.lilas{background:var(--lilas)} .btn.branco{background:#fff}
+.btn.laranja{background:var(--laranja)} .btn.branco{background:#fff}
 .btn.vermelho{background:var(--vermelho);color:#fff}
 
 /* lacunas: espaços listrados esperando foto, vídeo ou texto */
@@ -87,7 +87,7 @@ img,video,svg{display:block;max-width:100%}
 .abre svg{width:24px;height:24px}
 
 /* 1. capa */
-.capa{padding:62px 0 72px;overflow:hidden}
+.capa{padding:62px 0 100px;overflow:hidden}
 .capa .caixa{display:grid;grid-template-columns:1.12fr .88fr;gap:72px;align-items:center}
 .capa-nome{position:relative}
 .capa-nome{container-type:inline-size}
@@ -129,7 +129,7 @@ img,video,svg{display:block;max-width:100%}
 .capa-foto .f2{top:-10px;right:-24px;transform:rotate(32deg);width:104px}
 .etiqueta{position:absolute;right:18px;bottom:15px;background:var(--creme);border:1px solid var(--linha);padding:7px 14px 7px 26px;font-size:13px;line-height:1.3;transform:rotate(-2deg);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);background-image:radial-gradient(circle 3px at 15px 50%,var(--vinho) 96%,transparent)}
 .etiqueta b{font-family:var(--serifa);font-weight:500;font-size:15px}
-.bilhete{position:absolute;z-index:3;right:-46px;bottom:-46px;background:var(--rosa);padding:14px 18px;font-size:25px;transform:rotate(-5deg);box-shadow:var(--sombra)}
+.bilhete{position:absolute;z-index:3;right:-46px;bottom:-78px;background:var(--rosa);line-height:1.05;padding:14px 18px;font-size:25px;transform:rotate(-5deg);box-shadow:var(--sombra)}
 .brilho{position:absolute;z-index:4;left:-72px;bottom:44px;width:156px;height:156px;filter:drop-shadow(0 6px 10px rgba(122,20,48,.25))}
 .brilho svg{width:100%;height:100%;animation:girar 40s linear infinite}
 .brilho text{font:700 17px var(--texto);fill:var(--rosa)}
@@ -150,7 +150,11 @@ img,video,svg{display:block;max-width:100%}
 .sobre-topo{display:grid;grid-template-columns:270px 1fr;gap:60px;align-items:center}
 .sobre-topo .polaroid{transform:rotate(-3deg);padding-bottom:42px}
 .sobre-topo .midia{aspect-ratio:4/5}
+.sobre-txt p{text-wrap:pretty}
 .sobre-txt{display:grid;gap:16px;max-width:38em}
+.ola{font:italic 500 clamp(21px,2vw,26px)/1.2 var(--serifa);color:var(--vermelho)}
+.fatos{display:flex;flex-wrap:wrap;gap:8px}
+.fatos li{background:var(--rosa);border-radius:99px;padding:7px 15px;font-size:14px;font-weight:500}
 .sobre-txt .falta{align-items:flex-start;text-align:left}
 .tabela{border:1.5px solid var(--vinho);border-radius:10px;overflow:hidden;display:grid;background:var(--papel)}
 .processo{margin-top:48px;font-size:clamp(24px,2.4vw,30px);line-height:1.15;text-align:center}
@@ -199,7 +203,7 @@ img,video,svg{display:block;max-width:100%}
 .xadrez{height:48px;background:conic-gradient(var(--vinho) 25%,var(--rosa) 0 50%,var(--vinho) 0 75%,var(--rosa) 0) 50% 0/48px 48px}
 
 /* 4. nichos */
-.nichos{background:var(--lilas);padding:76px 0 92px}
+.nichos{background:var(--damasco);padding:76px 0 92px}
 .nichos-topo{text-align:center}
 .tag{display:inline-block;background:var(--rosa);border-radius:99px;padding:6px 16px;font-size:13px;font-weight:700}
 .nichos-topo h2{margin:14px 0 22px}
@@ -233,8 +237,8 @@ img,video,svg{display:block;max-width:100%}
 .bilhetes{display:grid;grid-template-columns:repeat(var(--q,3),1fr);gap:32px;margin:52px auto 0;max-width:calc(var(--q,3)*374px)}
 .bilhetes li{position:relative;padding:38px 26px 24px;box-shadow:var(--sombra);transform:rotate(-1.6deg);display:flex;flex-direction:column;gap:18px}
 .bilhetes li:nth-child(1){background:var(--rosa)}
-.bilhetes li:nth-child(2){background:#E4E2FF;transform:rotate(1.2deg)}
-.bilhetes li:nth-child(3){background:#FDDCCB;transform:rotate(-.8deg)}
+.bilhetes li:nth-child(2){background:#FFB37F;transform:rotate(1.2deg)}
+.bilhetes li:nth-child(3){background:#FDE3EA;transform:rotate(-.8deg)}
 .bilhetes .txt{flex:1;font:500 19px/1.4 var(--serifa)}
 .bilhetes .falta{flex:1;min-height:150px}
 .bilhetes .marca{font-size:27px}
@@ -323,7 +327,7 @@ img,video,svg{display:block;max-width:100%}
   .capa-foto{width:min(82%,340px)}
   .adesivo{display:none}
   .brilho{left:-34px;bottom:30px}
-  .bilhete{right:-18px;bottom:-44px}
+
   .sobre-topo{grid-template-columns:1fr;gap:34px}
   .sobre-topo .polaroid{width:min(72%,250px);margin:auto}
   .dif{grid-template-columns:1fr}
@@ -361,6 +365,28 @@ img,video,svg{display:block;max-width:100%}
   .orcamento,.duvidas{grid-template-columns:1fr}
   .duvidas li:nth-child(n){border-left:0}
   .duvidas li+li{border-top:1.5px solid var(--vinho)}
+}
+/* celular e telas de uma coluna: tudo centralizado */
+@media (max-width:760px){
+  .capa-nome,.sobre-txt,.dif li,.dest-txt,.bilhetes li,.duvidas li{text-align:center}
+  .capa-nome p,.sobre-txt p,.dest-txt p,.bilhetes .txt,.dif p,.duvidas p{margin-inline:auto;text-wrap:balance}
+  .capa .provas,.capa .acoes,.fatos{justify-content:center}
+  .provas .selo span{max-width:72px;justify-self:center}
+  .bilhete{left:50%;right:auto;bottom:-78px;width:max-content;translate:-50% 0;text-align:center;font-size:24px}
+  .capa{padding-bottom:120px}
+  .sobre-txt{max-width:34em;margin:auto}
+  .dest-txt{align-items:center;padding-inline:24px}
+  .pag-topo{flex-direction:column;align-items:center;text-align:center;gap:14px}
+  .aviso{text-align:center}
+  .em-cima{left:0;right:0;margin-inline:auto}
+}
+@media (max-width:520px){
+  .dest-videos{padding-inline:12%;scroll-padding:0;gap:18px}
+  .dest-videos .polaroid:nth-child(n){flex-basis:100%;scroll-snap-align:center}
+  .carrossel{padding-inline:11%;scroll-padding:0;--g:14px}
+  .carrossel .polaroid{flex-basis:100%;scroll-snap-align:center}
+  .orcamento{text-align:center}
+  .orcamento input{text-align:center}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){
@@ -413,16 +439,16 @@ function montar(D) {
   const florSvg = (cor, n) => `<svg viewBox="0 0 200 200" aria-hidden="true">${flor(cor, n)}</svg>`;
   const adesivo = (cl, vb, p) => `<svg class="adesivo ${cl}" viewBox="${vb}" aria-hidden="true"><g stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">${p}</g>${p}</svg>`;
   const CEREJA = '<path fill="#7A1430" d="M52 4l5 3C46 19 63 34 64 50l-5 1C57 38 49 28 49 18 41 27 27 34 23 52l-5-1C21 30 42 22 52 4z"/><path fill="#D2283A" d="M20 44a16 16 0 100 32 16 16 0 000-32zM60 46a16 16 0 100 32 16 16 0 000-32z"/>';
-  const RAPOSA = '<path fill="#EE8347" d="M10 8L34 24Q50 19 66 24L90 8Q95 40 82 58 66 80 50 86 34 80 18 58 5 40 10 8z"/><path fill="#7A1430" d="M17 20L30 29 19 41zM83 20L70 29 81 41z"/><path fill="#FFFBF6" d="M13 48Q38 42 50 70 62 42 87 48 78 68 50 86 22 68 13 48z"/><circle cx="34" cy="49" r="4.5" fill="#7A1430"/><circle cx="66" cy="49" r="4.5" fill="#7A1430"/><circle cx="35.5" cy="47.500" r="1.600" fill="#fff" stroke="none"/><circle cx="67.500" cy="47.500" r="1.600" fill="#fff" stroke="none"/><circle cx="26" cy="60" r="5" fill="#F9C9D6"/><circle cx="74" cy="60" r="5" fill="#F9C9D6"/><path fill="#7A1430" d="M44 77q6-4 12 0-2 7-6 8-4-1-6-8z"/>';
+  const RAPOSA = '<path fill="#FF7324" d="M10 8L34 24Q50 19 66 24L90 8Q95 40 82 58 66 80 50 86 34 80 18 58 5 40 10 8z"/><path fill="#7A1430" d="M17 20L30 29 19 41zM83 20L70 29 81 41z"/><path fill="#FFFBF6" d="M13 48Q38 42 50 70 62 42 87 48 78 68 50 86 22 68 13 48z"/><circle cx="34" cy="49" r="4.5" fill="#7A1430"/><circle cx="66" cy="49" r="4.5" fill="#7A1430"/><circle cx="35.5" cy="47.500" r="1.600" fill="#fff" stroke="none"/><circle cx="67.500" cy="47.500" r="1.600" fill="#fff" stroke="none"/><circle cx="26" cy="60" r="5" fill="#F9C9D6"/><circle cx="74" cy="60" r="5" fill="#F9C9D6"/><path fill="#7A1430" d="M44 77q6-4 12 0-2 7-6 8-4-1-6-8z"/>';
   // raposinha sentada com cerejas e raposinha dormindo
-  const SENTADA = `<path fill="#EE8347" d="M74 122C116 128 128 88 106 58 104 82 90 90 74 94z"/><path fill="#FFFBF6" d="M106 58C117 73 119 88 114 100 106 96 99 90 97 80 102 74 105 68 106 58z"/><path fill="#EE8347" d="M28 124C24 92 38 72 54 72 72 72 86 92 80 124z"/><path fill="#FFFBF6" d="M42 86Q54 78 66 86 68 104 54 112 40 104 42 86z"/><path fill="#7A1430" d="M28 124q0-11 11-11t11 11zM58 124q0-11 11-11t11 11z"/><g transform="translate(9 0) scale(.9)">${RAPOSA}</g><g transform="translate(38 84) scale(.4)">${CEREJA}</g>`;
-  const DORMINDO = `<path fill="#EE8347" d="M20 82C10 38 54 14 92 22 134 30 150 60 140 82z"/><path fill="#F9A27C" d="M140 82C146 50 104 44 78 60 62 70 66 82 78 82z"/><path fill="#FFFBF6" d="M98 51C88 53 82 57 78 60 62 70 66 82 78 82 90 80 96 66 98 51z"/><g transform="translate(2 24) scale(.68)">${RAPOSA.replace(/<circle cx="(34|66|35.5|67.500)"[^>]*>/g, "")}<path d="M28 50q6 6 12 0M60 50q6 6 12 0" fill="none" stroke="#7A1430" stroke-width="3.500"/></g>`;
+  const SENTADA = `<path fill="#FF7324" d="M74 122C116 128 128 88 106 58 104 82 90 90 74 94z"/><path fill="#FFFBF6" d="M106 58C117 73 119 88 114 100 106 96 99 90 97 80 102 74 105 68 106 58z"/><path fill="#FF7324" d="M28 124C24 92 38 72 54 72 72 72 86 92 80 124z"/><path fill="#FFFBF6" d="M42 86Q54 78 66 86 68 104 54 112 40 104 42 86z"/><path fill="#7A1430" d="M28 124q0-11 11-11t11 11zM58 124q0-11 11-11t11 11z"/><g transform="translate(9 0) scale(.9)">${RAPOSA}</g><g transform="translate(38 84) scale(.4)">${CEREJA}</g>`;
+  const DORMINDO = `<path fill="#FF7324" d="M20 82C10 38 54 14 92 22 134 30 150 60 140 82z"/><path fill="#FFA25E" d="M140 82C146 50 104 44 78 60 62 70 66 82 78 82z"/><path fill="#FFFBF6" d="M98 51C88 53 82 57 78 60 62 70 66 82 78 82 90 80 96 66 98 51z"/><g transform="translate(2 24) scale(.68)">${RAPOSA.replace(/<circle cx="(34|66|35.5|67.500)"[^>]*>/g, "")}<path d="M28 50q6 6 12 0M60 50q6 6 12 0" fill="none" stroke="#7A1430" stroke-width="3.500"/></g>`;
   // desenho solto (sem balançar), pra usar fora da capa
   const solto = (cl, vb, p) => adesivo(cl, vb, p).replace('class="adesivo ', 'class="solto ');
   const sentada = cl => solto(cl, "-6 -4 136 138", SENTADA), dormindo = cl => solto(cl, "-6 6 160 84", DORMINDO),
     cereja = cl => solto(cl, "-8 -8 96 96", CEREJA), espia = cl => solto(cl, "-8 -4 116 102", RAPOSA);
   const ADESIVOS =
-    adesivo("ad1", "-8 -8 76 116", '<g transform="rotate(10 30 50)"><path fill="#D2283A" d="M20 42V18Q32 2 40 6v36z"/><path fill="#F9A27C" d="M17 40h26v18H17z"/><path fill="#7A1430" d="M12 56h36v36H12z"/></g>') +
+    adesivo("ad1", "-8 -8 76 116", '<g transform="rotate(10 30 50)"><path fill="#D2283A" d="M20 42V18Q32 2 40 6v36z"/><path fill="#FF8A3D" d="M17 40h26v18H17z"/><path fill="#7A1430" d="M12 56h36v36H12z"/></g>') +
     adesivo("ad2", "-8 -8 76 76", '<path fill="#F48FB1" d="M30 0c3 19 11 27 30 30-19 3-27 11-30 30-3-19-11-27-30-30 19-3 27-11 30-30z"/>') +
     adesivo("ad3", "-8 -8 96 96", CEREJA) +
     adesivo("ad4", "-8 -4 116 102", RAPOSA);
@@ -486,7 +512,7 @@ function montar(D) {
     <div class="links" id="links"><ul>${link("sobre", "Sobre mim")}${link("destaques", "Destaques")}${link("nichos", "Nichos")}</ul>
     <ul>${link("falam", (D.elogios || []).some(e => e.texto) ? "O que as marcas falam" : "O que esperar")}${link("contato", "Contato")}</ul></div></nav></header>`;
 
-  const cores = [["#F9A27C", ""], ["#7A1430", "escuro"], ["#F9C9D6", ""]];
+  const cores = [["#FF8A3D", ""], ["#7A1430", "escuro"], ["#F9C9D6", ""]];
   const provas = (D.provas || []).slice(0, 3).map((p, i) => `<li ${p.contaVideos ? "data-conta" : ""} class="selo ${p.numero ? cores[i][1] : "sem"}">${p.numero ? florSvg(cores[i][0]) : florSvg("url(#listra)").replace("<path", LISTRA + "<path")}<b>${p.numero ? esc(p.numero) : "nº?"}</b><span>${esc(p.rotulo)}</span></li>`).join("");
   const minimoSelo = 10; // com menos vídeos que isso, o selo mostra o texto fixo
 
@@ -494,10 +520,10 @@ function montar(D) {
     <div class="capa-nome">
       <h1 aria-label="${esc(D.nome)}" style="--letras:${String(D.nome).length}"><span aria-hidden="true">${esc(D.nome).replace(/i(?=[^i]*$)/, `<span class="pingo">ı${solto("", "-8 -8 96 96", CEREJA)}</span>`)}</span></h1>
       <p class="papel-de">${esc(D.frase)}</p>
-      <p class="segmentos">${esc(D.nichosResumo)}</p>
+      <p class="segmentos">${String(D.nichosResumo).split("•").map(n => esc(n.trim()).replace(/ /g, "&nbsp;")).join(" • ")}</p>
       <p class="fecho">${esc(D.fecho)}</p>
       <ul class="provas">${provas}</ul>
-      <div class="acoes"><a class="btn lilas" href="#destaques">Ver meus melhores vídeos</a><a class="btn branco" href="#contato">Falar comigo</a></div>
+      <div class="acoes"><a class="btn laranja" href="#destaques">Ver meus melhores vídeos</a><a class="btn branco" href="#contato">Falar comigo</a></div>
       <svg class="seta" viewBox="0 0 150 90" fill="none" stroke="#D2283A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 70C28 84 62 78 66 52 69 32 46 28 45 46c-1 24 48 22 92-14"/><path d="M116 29l22 2-8 21"/></svg>
     </div>
     <div class="capa-foto">
@@ -506,14 +532,14 @@ function montar(D) {
         <p class="etiqueta">Vídeos feitos por: <b>${esc(D.nome)}</b></p>
       </div>
       <div class="brilho" role="img" aria-label="Selo Brilho: ${esc(D.nome)} UGC"><svg viewBox="0 0 200 200" aria-hidden="true">${flor("#7A1430", 16)}<defs><path id="volta" d="M100 100m-65 0a65 65 0 11130 0a65 65 0 11-130 0"/></defs><text><textPath href="#volta" textLength="398" lengthAdjust="spacing">BRILHO ♥\uFE0E ${esc(String(D.nome).toUpperCase())} ♥\uFE0E UGC ♥\uFE0E </textPath></text></svg><i aria-hidden="true">🍒</i></div>
-      <p class="bilhete mao">me chama pra brilhar ✦</p>
+      <p class="bilhete mao">me chame para<br>sua marca brilhar ✦</p>
       ${ADESIVOS}
     </div></div></section>`;
 
   const dicasSobre = ["Conte quem você é e onde mora", "Conte aqui a sua rotina, em uma ou duas frases", "Conte por que as marcas do seu nicho combinam com você"];
   const sobre = `<section class="sobre" id="sobre"><div class="caixa sobre-caixa">${solto("raposa-espia", "-8 -4 116 102", RAPOSA)}<div class="folha"><i class="furos"></i>
     <div class="sobre-topo"><div class="polaroid"><i class="fita meio"></i>${foto(D.fotoSobre, `${D.nome} no dia a dia`, "Você no dia a dia: em casa, gravando ou usando um produto", "midia/sobre.jpg", true)}</div>
-      <div class="sobre-txt"><h2>Sobre mim</h2>${(D.sobreTexto || []).map((t, i) => t ? `<p>${esc(t)}</p>` : falta("lapis", dicasSobre[i] || "Escreva aqui", "", true, "nota-falta")).join("")}</div></div>
+      <div class="sobre-txt"><h2>Sobre mim</h2>${(D.sobreTexto || []).map((t, i) => t ? `<p ${i === 0 ? 'class="ola"' : ""}>${esc(t)}</p>` : falta("lapis", dicasSobre[i] || "Escreva aqui", "", true, "nota-falta")).join("")}<ul class="fatos">${(D.sobreFatos || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></div>
     <h3 class="processo">${esc(D.processoTitulo)}</h3>
     <ol class="tabela dif">${(D.diferenciais || []).map((d, i) => `<li><span class="mao num" aria-hidden="true">${String(i + 1).padStart(2, "0")}.</span><h4>${esc(d.titulo)}</h4><p>${esc(d.texto)}</p></li>`).join("")}</ol>
     <p class="metodo">${esc(D.selo)}</p></div></div></section>`;
@@ -562,7 +588,7 @@ function montar(D) {
     ${campo("produto", "Quero vídeos do produto", "o que você vende")}${campo("prazo", "e preciso deles até", "ex.: fim do mês")}
     ${campo("whatsapp", "Me chama no WhatsApp", "(11) 90000-0000", 'type="tel" inputmode="tel" autocomplete="tel"')}
     <input class="pote" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn lilas largo" type="submit">Pedir orçamento</button><div class="largo" role="alert"></div></form>` : "";
+    <button class="btn laranja largo" type="submit">Pedir orçamento</button><div class="largo" role="alert"></div></form>` : "";
   const contato = `<section class="contato listras" id="contato"><div class="caixa sobre-caixa cont-caixa">${sentada("bicho-cont")}${cereja("cereja-cont")}<div class="folha"><i class="furos"></i>
     <div class="cont-topo"><p class="mao">bora trabalhar juntos?</p><h2>Seu produto merece um vídeo que brilha ✦</h2>
     <div class="acoes">${btnFalar}${insta ? `<a class="btn branco" href="https://www.instagram.com/${esc(insta)}/" target="_blank" rel="noopener">${ICO.insta}Ver meu Instagram</a>` : ""}</div></div>
@@ -726,9 +752,13 @@ const DADOS = {
 
   // cada linha é um parágrafo do Sobre mim
   sobreTexto: [
-    "Olá, eu sou Thalia!",
-    "Sou UGC Creator, de Suzano/SP. Transformo produtos em conteúdos autênticos, visuais e estratégicos, conectando marcas ao cotidiano de quem consome."
+    "Olá, eu sou a Thalia!",                  // a primeira linha aparece maior, em vermelho
+    "Sou UGC Creator, ruiva e de Suzano/SP. Crio vídeos que parecem conversa de amiga, não propaganda: com linguagem natural, luz bonita e o produto na vida real.",
+    "No cabelo, no look do dia, em casa, no treino ou na rotina com tecnologia, eu mostro como a sua marca cabe no cotidiano de quem compra.",
+    "Cuido de tudo, da ideia à edição, pra você receber um conteúdo com verdade, personalidade e vontade de comprar."
   ],
+  // etiquetas curtinhas embaixo do texto
+  sobreFatos: ["🦊 ruiva", "📍 Suzano/SP", "🎬 da ideia à edição"],
 
   // o seu processo, na tabelinha do Sobre mim (a numeração 01, 02, 03 entra sozinha)
   processoTitulo: "Meu processo criativo",
