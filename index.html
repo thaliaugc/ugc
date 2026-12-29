@@ -90,8 +90,15 @@ img,video,svg{display:block;max-width:100%}
 .capa{padding:62px 0 72px;overflow:hidden}
 .capa .caixa{display:grid;grid-template-columns:1.12fr .88fr;gap:72px;align-items:center}
 .capa-nome{position:relative}
-.capa h1{font-size:clamp(68px,min(11vw,18vh),150px);line-height:.88;letter-spacing:-.04em;margin:14px 0 20px}
-.capa h1 span{display:block}
+.capa-nome{container-type:inline-size}
+.capa h1{font-size:min(calc(232cqw/var(--letras)),150px);line-height:.95;letter-spacing:-.035em;margin:.12em 0 22px;white-space:nowrap}
+.pingo{position:relative;display:inline-block}
+.pingo svg{position:absolute;width:.4em;height:.4em;max-width:none;left:50%;top:-.02em;margin-left:-.2em}
+.solto{filter:drop-shadow(0 2px 2px rgba(122,20,48,.22))}
+.raposa-espia{position:absolute;z-index:-1;width:104px;right:9%;bottom:calc(100% - 34px)}
+.mascotes{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px}
+.rodape .mascotes .mao{margin:0;white-space:nowrap}
+.mascotes svg{width:44px}
 .papel-de{font:italic 500 clamp(20px,1.9vw,25px)/1.25 var(--serifa);color:var(--vermelho);max-width:24em;text-wrap:balance}
 .segmentos{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1.6;text-wrap:balance}
 .fecho{margin-top:10px;max-width:36em}
@@ -104,7 +111,7 @@ img,video,svg{display:block;max-width:100%}
 .selo.escuro{color:#fff}
 .selo.sem{color:var(--vinho)}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
-.seta{position:absolute;width:150px;right:-46px;top:76px}
+.seta{position:absolute;width:140px;right:-40px;top:116px}
 .capa-foto{position:relative;width:min(100%,384px);justify-self:center}
 .capa-foto .polaroid{transform:rotate(3deg);padding:15px 15px 66px}
 .capa-foto .midia{aspect-ratio:4/5}
@@ -120,7 +127,7 @@ img,video,svg{display:block;max-width:100%}
 .brilho i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:40px}
 .adesivo{position:absolute;z-index:3;filter:drop-shadow(0 3px 4px rgba(122,20,48,.25));transform-origin:50% 0;animation:balancar 4.5s ease-in-out infinite alternate}
 .ad1{width:64px;right:-64px;top:52px} .ad2{width:50px;left:-54px;top:26px;animation-delay:-1.5s}
-.ad3{width:74px;right:-68px;top:226px;animation-delay:-3s} .ad4{width:52px;left:14px;bottom:-58px;animation-delay:-2.2s}
+.ad3{width:74px;right:-68px;top:226px;animation-delay:-3s} .ad4{width:92px;left:8px;bottom:-70px;animation-delay:-2.2s}
 @keyframes girar{to{transform:rotate(360deg)}}
 @keyframes balancar{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 
@@ -129,7 +136,8 @@ img,video,svg{display:block;max-width:100%}
 .furos{position:absolute;left:28px;right:28px;top:22px;height:22px;background:radial-gradient(circle 10px,var(--furo) 95%,transparent) 0 0/44px 22px;background-repeat:round no-repeat}
 
 /* 2. sobre */
-.sobre{background:var(--vermelho);padding:72px 0;--furo:#D2283A}
+.sobre{background:var(--vermelho);padding:92px 0 72px;--furo:#D2283A}
+.sobre-caixa{position:relative;isolation:isolate}
 .sobre-topo{display:grid;grid-template-columns:270px 1fr;gap:60px;align-items:center}
 .sobre-topo .polaroid{transform:rotate(-3deg);padding-bottom:42px}
 .sobre-topo .midia{aspect-ratio:4/5}
@@ -272,7 +280,7 @@ img,video,svg{display:block;max-width:100%}
 .player button svg{width:20px;height:20px}
 
 /* computador menor */
-@media (min-width:1200px){.destaques{grid-template-columns:1fr 1fr}}
+@media (min-width:1200px){.capa h1{font-size:min(calc(255cqw/var(--letras)),150px)}.destaques{grid-template-columns:1fr 1fr}}
 @media (max-width:1240px){.capa .caixa{gap:88px}.ad1{right:-24px}.ad3{right:-26px}.bilhete{right:-6px}.capa-foto .f2{right:-14px}}
 /* tablet */
 @media (max-width:960px){
@@ -285,7 +293,6 @@ img,video,svg{display:block;max-width:100%}
   .links ul{display:block}
   .menu li a{padding:14px 32px;font-size:14px}
   .capa .caixa{gap:84px;grid-template-columns:1fr 300px}
-  .capa h1{font-size:clamp(64px,10.5vw,92px)}
   .seta{display:none}
   .ad1,.ad3{right:-20px;width:54px}.bilhete{right:-8px;font-size:23px}
   .provas{gap:6px}.selo{width:108px;height:108px}
@@ -303,7 +310,6 @@ img,video,svg{display:block;max-width:100%}
   .caixa{width:calc(100% - 32px)}
   .capa{padding:46px 0 84px}
   .capa .caixa{grid-template-columns:1fr;gap:56px}
-  .capa h1{font-size:clamp(68px,22vw,112px)}
   .capa-foto{width:min(82%,340px)}
   .adesivo{display:none}
   .brilho{left:-34px;bottom:30px}
@@ -322,6 +328,7 @@ img,video,svg{display:block;max-width:100%}
   .provas .selo b{font-size:21px}
   .menu li a{padding-inline:16px}
   .sobre,.contato{padding-block:48px 64px}
+  .sobre{padding-top:84px}
   .folha{padding:70px 20px 28px}
   .furos{left:14px;right:14px}
   .dest-txt{padding:52px 16px 36px}
@@ -392,11 +399,15 @@ function montar(D) {
   const LISTRA = '<defs><pattern id="listra" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#F9C9D6"/><rect width="13" height="26" fill="#FDE6EC"/></pattern></defs>';
   const florSvg = (cor, n) => `<svg viewBox="0 0 200 200" aria-hidden="true">${flor(cor, n)}</svg>`;
   const adesivo = (cl, vb, p) => `<svg class="adesivo ${cl}" viewBox="${vb}" aria-hidden="true"><g stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">${p}</g>${p}</svg>`;
+  const CEREJA = '<path fill="#7A1430" d="M52 4l5 3C46 19 63 34 64 50l-5 1C57 38 49 28 49 18 41 27 27 34 23 52l-5-1C21 30 42 22 52 4z"/><path fill="#D2283A" d="M20 44a16 16 0 100 32 16 16 0 000-32zM60 46a16 16 0 100 32 16 16 0 000-32z"/>';
+  const RAPOSA = '<path fill="#EE8347" d="M10 8L34 24Q50 19 66 24L90 8Q95 40 82 58 66 80 50 86 34 80 18 58 5 40 10 8z"/><path fill="#7A1430" d="M17 20L30 29 19 41zM83 20L70 29 81 41z"/><path fill="#FFFBF6" d="M13 48Q38 42 50 70 62 42 87 48 78 68 50 86 22 68 13 48z"/><circle cx="34" cy="49" r="4.5" fill="#7A1430"/><circle cx="66" cy="49" r="4.5" fill="#7A1430"/><circle cx="26" cy="60" r="5" fill="#F9C9D6"/><circle cx="74" cy="60" r="5" fill="#F9C9D6"/><path fill="#7A1430" d="M44 77q6-4 12 0-2 7-6 8-4-1-6-8z"/>';
+  // desenho solto (sem balançar), pra usar fora da capa
+  const solto = (cl, vb, p) => adesivo(cl, vb, p).replace('class="adesivo ', 'class="solto ');
   const ADESIVOS =
     adesivo("ad1", "-8 -8 76 116", '<g transform="rotate(10 30 50)"><path fill="#D2283A" d="M20 42V18Q32 2 40 6v36z"/><path fill="#F9A27C" d="M17 40h26v18H17z"/><path fill="#7A1430" d="M12 56h36v36H12z"/></g>') +
     adesivo("ad2", "-8 -8 76 76", '<path fill="#F48FB1" d="M30 0c3 19 11 27 30 30-19 3-27 11-30 30-3-19-11-27-30-30 19-3 27-11 30-30z"/>') +
-    adesivo("ad3", "-8 -8 96 96", '<path fill="#7A1430" d="M52 4l5 3C46 19 63 34 64 50l-5 1C57 38 49 28 49 18 41 27 27 34 23 52l-5-1C21 30 42 22 52 4z"/><path fill="#D2283A" d="M20 44a16 16 0 100 32 16 16 0 000-32zM60 46a16 16 0 100 32 16 16 0 000-32z"/>') +
-    adesivo("ad4", "-8 -8 76 76", '<path fill="#F9A27C" d="M30 2l8.500 18 19.500 2.500-14.500 13.500 4 19.500L30 46l-17.500 9.500 4-19.500L2 22.500 21.500 20z"/>');
+    adesivo("ad3", "-8 -8 96 96", CEREJA) +
+    adesivo("ad4", "-8 -4 116 102", RAPOSA);
 
   /* ---------- lacunas, fotos e vídeos ---------- */
   const falta = (ico, dica, onde, on, cl = "") => `<span class="falta ${on ? "on" : ""} ${cl}">${ICO[ico]}<span>${esc(dica)}</span>${onde ? `<small>${esc(onde)}</small>` : ""}</span>`;
@@ -412,6 +423,17 @@ function montar(D) {
       ${serve ? `<video src="${esc(arq.split("#")[0])}#t=0.1" ${v.capa ? `poster="${esc(v.capa)}"` : ""} preload="metadata" muted loop playsinline ${auto && !calmo ? "autoplay" : ""} tabindex="-1"></video>` : ""}
       ${falta("video", dica, onde)}<span class="play">${ICO.play}</span></button>`;
   };
+
+  // selo da capa: conta só os vídeos dos nichos que existem de verdade no site
+  let esperaSelo;
+  document.addEventListener("loadedmetadata", e => {
+    if (!e.target.closest(".pagina")) return;
+    clearTimeout(esperaSelo);
+    esperaSelo = setTimeout(() => {
+      const n = $$(".pagina video").filter(v => v.readyState > 0).length, selo = $("[data-conta]");
+      if (selo && n >= minimoSelo) { $("b", selo).textContent = n; $("span", selo).textContent = "vídeos no portfólio"; }
+    }, 300);
+  }, true);
 
   // se o arquivo ainda não está na pasta, o espaço volta a ser lacuna listrada
   document.addEventListener("error", e => {
@@ -447,11 +469,12 @@ function montar(D) {
     <ul>${link("falam", (D.elogios || []).some(e => e.texto) ? "O que as marcas falam" : "O que esperar")}${link("contato", "Contato")}</ul></div></nav></header>`;
 
   const cores = [["#F9A27C", ""], ["#7A1430", "escuro"], ["#F9C9D6", ""]];
-  const provas = (D.provas || []).slice(0, 3).map((p, i) => `<li class="selo ${p.numero ? cores[i][1] : "sem"}">${p.numero ? florSvg(cores[i][0]) : florSvg("url(#listra)").replace("<path", LISTRA + "<path")}<b>${p.numero ? esc(p.numero) : "nº?"}</b><span>${esc(p.rotulo)}</span></li>`).join("");
+  const provas = (D.provas || []).slice(0, 3).map((p, i) => `<li ${p.contaVideos ? "data-conta" : ""} class="selo ${p.numero ? cores[i][1] : "sem"}">${p.numero ? florSvg(cores[i][0]) : florSvg("url(#listra)").replace("<path", LISTRA + "<path")}<b>${p.numero ? esc(p.numero) : "nº?"}</b><span>${esc(p.rotulo)}</span></li>`).join("");
+  const minimoSelo = 10; // com menos vídeos que isso, o selo mostra o texto fixo
 
   const capa = `<section class="capa quadriculado" id="capa"><div class="caixa">
     <div class="capa-nome">
-      <h1>${String(D.nome).split(/\s+/).map(p => `<span>${esc(p)}</span>`).join(" ")}</h1>
+      <h1 aria-label="${esc(D.nome)}" style="--letras:${String(D.nome).length}"><span aria-hidden="true">${esc(D.nome).replace(/i(?=[^i]*$)/, `<span class="pingo">ı${solto("", "-8 -8 96 96", CEREJA)}</span>`)}</span></h1>
       <p class="papel-de">${esc(D.frase)}</p>
       <p class="segmentos">${esc(D.nichosResumo)}</p>
       <p class="fecho">${esc(D.fecho)}</p>
@@ -470,12 +493,12 @@ function montar(D) {
     </div></div></section>`;
 
   const dicasSobre = ["Conte quem você é e onde mora", "Conte aqui a sua rotina, em uma ou duas frases", "Conte por que as marcas do seu nicho combinam com você"];
-  const sobre = `<section class="sobre" id="sobre"><div class="caixa folha"><i class="furos"></i>
+  const sobre = `<section class="sobre" id="sobre"><div class="caixa sobre-caixa">${solto("raposa-espia", "-8 -4 116 102", RAPOSA)}<div class="folha"><i class="furos"></i>
     <div class="sobre-topo"><div class="polaroid"><i class="fita meio"></i>${foto(D.fotoSobre, `${D.nome} no dia a dia`, "Você no dia a dia: em casa, gravando ou usando um produto", "midia/sobre.jpg", true)}</div>
       <div class="sobre-txt"><h2>Sobre mim</h2>${(D.sobreTexto || []).map((t, i) => t ? `<p>${esc(t)}</p>` : falta("lapis", dicasSobre[i] || "Escreva aqui", "", true, "nota-falta")).join("")}</div></div>
     <h3 class="processo">${esc(D.processoTitulo)}</h3>
     <ol class="tabela dif">${(D.diferenciais || []).map((d, i) => `<li><span class="mao num" aria-hidden="true">${String(i + 1).padStart(2, "0")}.</span><h4>${esc(d.titulo)}</h4><p>${esc(d.texto)}</p></li>`).join("")}</ol>
-    <p class="metodo">Formada no Método Profissão do Futuro · aluna da Rafa Chagas</p></div></section>`;
+    <p class="metodo">Formada no Método Profissão do Futuro · aluna da Rafa Chagas</p></div></div></section>`;
 
   // marcas: aceita "Nome" ou { nome: "Nome", logo: "midia/logos/nome.png" }
   const marcas = (D.marcas || []).map(m => typeof m === "string" ? { nome: m } : m).filter(m => m.nome || m.logo);
@@ -527,7 +550,7 @@ function montar(D) {
     <div class="acoes">${btnFalar}${insta ? `<a class="btn branco" href="https://www.instagram.com/${esc(insta)}/" target="_blank" rel="noopener">${ICO.insta}Ver meu Instagram</a>` : ""}</div></div>
     ${formulario}
     <ul class="tabela duvidas">${(D.duvidas || []).map(d => `<li><h3>${esc(d.pergunta)}</h3>${d.resposta ? `<p>${esc(d.resposta)}</p>` : falta("lapis", d.dica || "Escreva aqui a sua resposta", "", true, "nota-falta")}</li>`).join("")}</ul></div></div></section>`;
-  const rodape = `<footer class="rodape"><b>${esc(D.nome)}</b>UGC creator · aluna da Rafa Chagas<p class="mao">feito com brilho ✦</p></footer>`;
+  const rodape = `<footer class="rodape"><b>${esc(D.nome)}</b>UGC creator · aluna da Rafa Chagas<div class="mascotes">${solto("", "-8 -4 116 102", RAPOSA)}<p class="mao">feito com brilho ✦</p>${solto("", "-8 -8 96 96", CEREJA)}</div></footer>`;
   const fixo = `<a class="fixo" href="${esc(falar.url)}" ${alvo} aria-label="${falar.txt}">${falar.ico}</a>`;
 
   $("#pagina").innerHTML = menu + `<main>${capa}${sobre}${faixa}${destaques}${secNichos}${falam}${contato}</main>` + rodape + fixo;
@@ -669,10 +692,11 @@ const DADOS = {
   nichosResumo: "BELEZA E CABELO • MODA • CASA E DECORAÇÃO • FITNESS • TECNOLOGIA",
   fecho: "Conteúdo que gera desejo e impulsiona vendas.",
 
-  // os 3 números da capa. Numero vazio mostra "?"
+  // os 3 números da capa. O primeiro (contaVideos) vira sozinho "20 vídeos no portfólio"
+  // quando você colocar 10 ou mais vídeos nas pastas dos nichos: ele conta os que existem
   provas: [
-    { numero: "", rotulo: "vídeos gravados" },        // FALTA: ex.: "40+"
-    { numero: "", rotulo: "marcas atendidas" },       // FALTA: ex.: "12"
+    { numero: "5", rotulo: "nichos de conteúdo", contaVideos: true },
+    { numero: "100%", rotulo: "roteiro original" },
     { numero: "10 dias", rotulo: "prazo de entrega" }
   ],
 
