@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#70172F">
 <title>Thalia Lira | portfólio UGC</title>
 <meta name="description" content="Portfólio de Thalia Lira, UGC creator de cabelo, moda, casa e decoração, fitness e tech.">
 
@@ -79,7 +80,8 @@ input{cursor:text}
 .fita.meio{top:-13px;left:50%;margin-left:-43px;transform:rotate(-2deg)}
 
 /* menu */
-.menu{position:sticky;top:0;z-index:20;background:var(--creme);border-bottom:1px solid var(--linha);height:var(--menu)}
+.menu{position:sticky;top:0;z-index:20;background:var(--vinho);color:var(--creme);height:var(--menu)}
+.menu :focus-visible{outline-color:var(--creme)}
 .menu nav{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px}
 .menu ul{display:flex;gap:26px}
 .menu ul:last-of-type{justify-content:flex-end}
@@ -93,6 +95,8 @@ input{cursor:text}
 .idioma button{min-width:33px;height:28px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em}
 .idioma button[aria-pressed=true]{background:var(--vinho);color:#fff}
 .menu ul{align-items:center}
+.menu .idioma{border-color:var(--creme);background:transparent}
+.menu .idioma button[aria-pressed=true]{background:var(--creme);color:var(--vinho)}
 .idioma.cel{display:none}
 
 /* 1. capa */
@@ -314,7 +318,7 @@ input{cursor:text}
   .links .so-pc{display:none}
   .logo{grid-column:2;justify-self:center}
   .abre{display:grid;grid-column:3;grid-row:1;justify-self:end}
-  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--creme);padding:8px 0 16px;box-shadow:0 16px 24px rgba(112,23,47,.16);z-index:1}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--vinho);border-top:1px solid rgba(246,237,227,.22);padding:8px 0 16px;box-shadow:0 16px 24px rgba(112,23,47,.16);z-index:1}
   .menu.aberto .links{display:block}
   .links ul{display:block}
   .menu li a{padding:14px 32px;font-size:14px}
