@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://thaliaugc.github.io/ugc/">
 <meta property="og:image" content="https://thaliaugc.github.io/ugc/midia/capa.jpg">
 
-<link rel="icon" type="image/png" href="midia/icone.png">
+<link rel="icon" type="image/png" href="midia/icone-raposa.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap">
@@ -87,7 +87,7 @@ input{cursor:text}
 .menu li a{display:block;padding:12px 0;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .menu li a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .logo{display:flex;align-items:center;gap:7px;font:500 25px/1 var(--serifa);text-decoration:none;white-space:nowrap}
-.logo img{width:auto;height:48px;flex:none}
+.logo svg{width:17px;height:17px;margin-top:-10px;flex:none}
 .abre{display:none;width:44px;height:44px;border-radius:50%;place-items:center;margin-right:-8px}
 .abre svg{width:24px;height:24px}
 
@@ -409,7 +409,7 @@ input{cursor:text}
   .orcamento input{text-align:center}
 }
 @media (min-width:961px) and (max-width:1140px){.seta{top:92px}.menu ul{gap:16px}.menu li a{letter-spacing:.03em}.menu nav{gap:16px}}
-@media (max-width:360px){.logo{font-size:19px;gap:4px}.logo img{height:38px}}
+@media (max-width:360px){.logo{font-size:19px;gap:4px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -534,7 +534,7 @@ function montar(D) {
   const link = (id, t) => `<li><a href="#${id}">${t}</a></li>`;
   const idioma = cl => `<div class="idioma ${cl}" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt-BR" title="Português">PT</button><button type="button" data-lang="en" lang="en" title="English">EN</button></div>`;
   const menu = `<header class="menu"><nav class="caixa" aria-label="Menu">
-    <a class="logo" href="#capa"><img src="${esc(D.boneca)}" width="654" height="738" alt="">${esc(D.nome)}</a>${idioma("cel")}
+    <a class="logo" href="#capa">${esc(D.nome)}${ICO.estrela}</a>${idioma("cel")}
     <button class="abre" type="button" aria-expanded="false" aria-controls="links" aria-label="Abrir menu">${ICO.menu}</button>
     <div class="links" id="links"><ul>${link("sobre", "Sobre mim")}${link("destaques", "Destaques")}${link("nichos", "Nichos")}</ul>
     <ul><li class="so-pc">${idioma("")}</li>${link("falam", (D.elogios || []).some(e => e.texto) ? "O que as marcas falam" : "O que esperar")}${link("contato", "Contato")}</ul></div></nav></header>`;
@@ -838,7 +838,6 @@ const DADOS = {
   selo: "Formada no Método Profissão do Futuro",   // pílula rosa no fim do Sobre mim
   rodape: "UGC creator · Suzano/SP",               // linha embaixo do seu nome no rodapé
 
-  boneca: "midia/boneca.webp",                // sua boneca, ao lado do nome no menu
   fotoCapa: "midia/capa.jpg",                 // retrato, na vertical
   fotoSobre: "midia/sobre.jpg",               // você no dia a dia
 
