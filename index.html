@@ -18,14 +18,15 @@
 <link rel="icon" type="image/png" href="midia/icone-raposa.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
 
 <style>
 :root{
-  --creme:#FDF6EE; --papel:#FFFBF6; --vinho:#7A1430; --vermelho:#D2283A;
-  --rosa:#F9C9D6; --rosa2:#F48FB1; --laranja:#FF8A3D; --damasco:#FFD0B3; --linha:#F2D3D9;
-  --serifa:"Fraunces",Georgia,serif; --texto:"DM Sans",system-ui,sans-serif; --mao:"Caveat","Segoe Script",cursive;
-  --sombra:0 2px 4px rgba(122,20,48,.12),0 12px 26px rgba(122,20,48,.16);
+  /* paleta: vinho, terracota, laranja, creme e nude (papel, nudeclaro e linha são tons mais claros dela) */
+  --creme:#F6EDE3; --papel:#FBF7F1; --vinho:#70172F; --terracota:#B95035;
+  --laranja:#E98239; --nude:#D9B6A5; --nudeclaro:#EAD7CB; --linha:#E3D2C4;
+  --serifa:"Playfair Display",Georgia,serif; --texto:"Manrope",system-ui,sans-serif;
+  --sombra:0 1px 2px rgba(112,23,47,.08),0 14px 34px rgba(112,23,47,.12);
   --menu:64px;
 }
 *{box-sizing:border-box}
@@ -34,17 +35,17 @@ html.travado{overflow:hidden}
 body{margin:0;background:var(--creme);color:var(--vinho);font:400 16px/1.55 var(--texto);overflow-x:clip}
 h1,h2,h3,p,figure,ul{margin:0;padding:0}
 ul{list-style:none}
-h1,h2,h3{font-family:var(--serifa);font-weight:500;text-wrap:balance}
-h2{font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.015em}
+h1,h2,h3,h4,.mao,.selo b{font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.12;letter-spacing:-.01em}
 a{color:inherit}
 button{font:inherit;color:inherit;border:0;background:none;padding:0}
 img,video,svg{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
 .caixa{width:min(1120px,100% - 64px);margin-inline:auto}
-.mao{font-family:var(--mao);font-weight:700;line-height:1.1}
+.mao{font-family:var(--serifa);font-style:italic;font-weight:400;line-height:1.2}
 [hidden]{display:none!important}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.quadriculado{background-color:var(--papel);background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);background-size:26px 26px}
 
 /* cursor de raposinha (só aparece em quem usa mouse) */
 html{cursor:url("midia/cursor.png") 5 4,auto;cursor:image-set(url("midia/cursor.png") 1x,url("midia/cursor@2x.png") 2x) 5 4,auto}
@@ -52,15 +53,15 @@ a,button,label,.carrossel{cursor:url("midia/cursor-clique.png") 5 4,pointer;curs
 input{cursor:text}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 22px;border-radius:99px;border:1.5px solid var(--vinho);font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;text-align:center;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--vinho)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 26px;border-radius:3px;border:1px solid var(--vinho);font-weight:700;font-size:14px;line-height:1.2;text-decoration:none;text-align:center;transition:background .2s,color .2s}
+.btn:hover{background:var(--terracota);border-color:var(--terracota);color:#fff}
 .btn svg{width:19px;height:19px;flex:none}
-.btn.laranja{background:var(--laranja)} .btn.branco{background:#fff}
-.btn.vermelho{background:var(--vermelho);color:#fff}
+.btn.cheio{background:var(--vinho);color:#fff}
+.btn.cheio:hover{background:var(--terracota)}
 
-/* lacunas: espaços listrados esperando foto, vídeo ou texto */
+/* lacunas: espaços esperando foto, vídeo ou texto */
 .falta{display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;font:500 13px/1.4 var(--texto);color:var(--vinho);
-  background:repeating-linear-gradient(135deg,#FFFBF6 0 12px,#FDE6EC 12px 24px);border:1.5px dashed var(--rosa2)}
+  background:var(--nudeclaro)}
 .falta svg{width:26px;height:26px;flex:none}
 .falta small{font-size:12px;overflow-wrap:anywhere;background:#fff;border-radius:4px;padding:2px 7px}
 .falta.on{display:flex}
@@ -71,121 +72,95 @@ input{cursor:text}
 .midia.vazio>img,.midia.vazio>video,.midia.vazio>.play{display:none}
 .nota-falta{border-radius:8px}
 
-/* polaroid e fitas */
+/* moldura das fotos e vídeos, e a fita (só nas duas fotos da Thalia) */
 .polaroid{position:relative;background:#fff;padding:10px 10px 14px;box-shadow:var(--sombra)}
-.fita{position:absolute;z-index:2;width:86px;height:25px;background:rgba(244,143,177,.62);pointer-events:none;
+.fita{position:absolute;z-index:2;width:86px;height:25px;background:rgba(217,182,165,.78);pointer-events:none;
   clip-path:polygon(0 0,4% 20%,0 40%,4% 60%,0 80%,4% 100%,100% 100%,96% 80%,100% 60%,96% 40%,100% 20%,96% 0)}
-.fita.verm{background:rgba(210,40,58,.6)}
-.fita.meio{top:-13px;left:50%;margin-left:-43px;transform:rotate(-3deg)}
+.fita.meio{top:-13px;left:50%;margin-left:-43px;transform:rotate(-2deg)}
 
 /* menu */
-.menu{position:sticky;top:0;z-index:20;background:var(--rosa);height:var(--menu)}
-.menu::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:13px;background:radial-gradient(circle 13px at 50% 0,var(--rosa) 97%,transparent) 50% 0/26px 13px repeat-x;pointer-events:none}
+.menu{position:sticky;top:0;z-index:20;background:var(--creme);border-bottom:1px solid var(--linha);height:var(--menu)}
 .menu nav{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px}
 .menu ul{display:flex;gap:26px}
 .menu ul:last-of-type{justify-content:flex-end}
 .menu li a{display:block;padding:12px 0;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
-.menu li a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.logo{display:flex;align-items:center;gap:7px;font:500 25px/1 var(--serifa);text-decoration:none;white-space:nowrap}
-.logo svg{width:17px;height:17px;margin-top:-10px;flex:none}
+.menu li a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.logo{display:flex;align-items:center;gap:7px;font:400 25px/1 var(--serifa);text-decoration:none;white-space:nowrap}
 .abre{display:none;width:44px;height:44px;border-radius:50%;place-items:center;margin-right:-8px}
 .abre svg{width:24px;height:24px}
 
-.idioma{display:inline-flex;border:1.5px solid var(--vinho);border-radius:99px;background:var(--papel);padding:2px}
+.idioma{display:inline-flex;border:1px solid var(--vinho);border-radius:99px;background:var(--papel);padding:2px}
 .idioma button{min-width:33px;height:28px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.04em}
 .idioma button[aria-pressed=true]{background:var(--vinho);color:#fff}
 .menu ul{align-items:center}
 .idioma.cel{display:none}
 
 /* 1. capa */
-.capa{padding:62px 0 100px;overflow:hidden}
+.capa{padding:72px 0 92px;overflow:hidden;background:var(--creme)}
 .capa .caixa{display:grid;grid-template-columns:1.12fr .88fr;gap:72px;align-items:center}
 .capa-nome{position:relative}
 .capa-nome{container-type:inline-size}
-.capa h1{font-size:min(calc(232cqw/var(--letras)),150px);line-height:.95;letter-spacing:-.035em;margin:.12em 0 22px;white-space:nowrap}
+.capa h1{font-size:min(calc(205cqw/var(--letras)),124px);line-height:1;letter-spacing:-.025em;margin:.06em 0 24px;white-space:nowrap}
 .capa h1>span{position:relative;display:inline-block}
 .pingo{position:relative;display:inline-block}
-.pingo svg{position:absolute;width:.4em;height:.4em;max-width:none;left:50%;top:-.02em;margin-left:-.2em}
-.solto{filter:drop-shadow(0 2px 2px rgba(122,20,48,.22))}
-.raposa-espia{position:absolute;z-index:-1;width:104px;right:9%;bottom:calc(100% - 34px)}
-.bicho-dest{width:132px;margin-top:6px}
-.em-cima{position:absolute;z-index:1;width:64px;right:44px;bottom:calc(100% + 6px)}
-.em-cima.larga{width:124px;bottom:calc(100% + 3px)}
-.em-cima.espia{z-index:-2;width:92px;bottom:calc(100% - 20px)}
-.com-cerejas{display:flex;align-items:center;justify-content:center;gap:18px}
-.com-cerejas svg{width:52px;flex:none}
-.com-cerejas svg:last-child{transform:scaleX(-1)}
-.bicho-cont{position:absolute;z-index:1;width:104px;left:calc(50% - 420px);bottom:calc(100% - 5px)}
-.cereja-cont{position:absolute;z-index:1;width:70px;right:calc(50% - 480px);top:-26px;transform:rotate(12deg)}
-.mascotes{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px}
-.rodape .mascotes .mao{margin:0;white-space:nowrap}
-.mascotes svg{width:44px}
-.papel-de{font:italic 500 clamp(20px,1.9vw,25px)/1.25 var(--serifa);color:var(--vermelho);max-width:16em;text-wrap:balance}
-.segmentos{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1.6;text-wrap:balance}
+.pingo svg{position:absolute;width:.3em;height:.3em;max-width:none;left:50%;top:.06em;margin-left:-.13em}
+.solto{filter:drop-shadow(0 2px 2px rgba(112,23,47,.22))}
+.raposa-espia{position:absolute;z-index:-1;width:84px;right:7%;bottom:calc(100% - 28px)}
+.bicho-cont{position:absolute;z-index:1;width:88px;left:calc(50% - 420px);bottom:calc(100% - 5px)}
+.papel-de{font:italic 400 clamp(20px,1.9vw,25px)/1.35 var(--serifa);color:var(--terracota);max-width:16em;text-wrap:balance}
+.segmentos{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1.6;text-wrap:balance}
 .fecho{margin-top:10px;max-width:36em}
-.provas{display:flex;gap:14px;margin:22px 0 24px}
-.selo{position:relative;width:118px;height:118px;flex:none;display:grid;place-content:center;text-align:center;padding:14px;color:var(--vinho)}
-.selo>svg{position:absolute;inset:0;width:100%;height:100%}
-.selo b,.selo span{position:relative}
-.selo b{font:500 25px/1 var(--serifa);white-space:nowrap}
-.selo span{font-size:12px;line-height:1.15;font-weight:500;margin-top:4px}
-.selo.escuro{color:#fff}
-.selo.sem{color:var(--vinho)}
+.provas{display:flex;margin:30px 0 32px}
+.selo{padding:2px 28px;border-left:1px solid var(--nude)}
+.selo:first-child{padding-left:0;border:0}
+.selo b,.selo span{display:block}
+.selo b{font:400 32px/1 var(--serifa);font-variant-numeric:lining-nums;white-space:nowrap;color:var(--terracota)}
+.selo span{font-size:13px;line-height:1.35;font-weight:500;margin-top:8px}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
-.seta{position:absolute;width:140px;right:-40px;top:116px}
-.capa-foto{position:relative;width:min(100%,384px);justify-self:center}
-.capa-foto .polaroid{transform:rotate(3deg);padding:15px 15px 66px}
+.capa-foto{position:relative;width:min(100%,400px);justify-self:center}
+.capa-foto .polaroid{transform:rotate(1.5deg);padding:14px}
 .capa-foto .midia{aspect-ratio:4/5}
 .capa-foto .falta{padding:20px 52px;font-size:14px}
-.capa-foto .f1{top:-10px;left:-24px;transform:rotate(-34deg);width:104px}
-.capa-foto .f2{top:-10px;right:-24px;transform:rotate(32deg);width:104px}
-.etiqueta{position:absolute;right:18px;bottom:15px;background:var(--creme);border:1px solid var(--linha);padding:7px 14px 7px 26px;font-size:13px;line-height:1.3;transform:rotate(-2deg);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);background-image:radial-gradient(circle 3px at 15px 50%,var(--vinho) 96%,transparent)}
-.etiqueta b{font-family:var(--serifa);font-weight:500;font-size:15px}
-.bilhete{position:absolute;z-index:3;right:-46px;bottom:-78px;background:var(--rosa);line-height:1.05;padding:14px 18px;font-size:25px;transform:rotate(-5deg);box-shadow:var(--sombra)}
-.brilho{position:absolute;z-index:4;left:-72px;bottom:44px;width:156px;height:156px;filter:drop-shadow(0 6px 10px rgba(122,20,48,.25))}
+.convite{text-wrap:balance;padding:16px 0 4px 72px;text-align:center;font-size:19px;color:var(--terracota)}
+.brilho{position:absolute;z-index:4;left:-60px;bottom:26px;width:128px;height:128px}
 .brilho svg{width:100%;height:100%;animation:girar 40s linear infinite}
-.brilho text{font:700 17px var(--texto);fill:var(--rosa)}
-.brilho i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:40px}
-.adesivo{position:absolute;z-index:3;filter:drop-shadow(0 3px 4px rgba(122,20,48,.25));transform-origin:50% 0;animation:balancar 4.5s ease-in-out infinite alternate}
-.ad1{width:64px;right:-64px;top:52px} .ad2{width:50px;left:-54px;top:26px;animation-delay:-1.5s}
-.ad3{width:74px;right:-68px;top:226px;animation-delay:-3s} .ad4{width:92px;left:8px;bottom:-70px;animation-delay:-2.2s}
+.brilho text{font:500 16px var(--texto);fill:var(--creme)}
+.brilho .solto{position:absolute;inset:0;margin:auto;width:42px;height:42px;animation:none;filter:none}
 @keyframes girar{to{transform:rotate(360deg)}}
-@keyframes balancar{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 
-/* folha de caderno */
-.folha{position:relative;background:var(--creme);border-radius:10px;padding:84px 60px 56px;box-shadow:0 14px 34px rgba(90,10,34,.22)}
-.furos{position:absolute;left:28px;right:28px;top:22px;height:22px;background:radial-gradient(circle 10px,var(--furo) 95%,transparent) 0 0/44px 22px;background-repeat:round no-repeat}
+/* cartão claro sobre fundo escuro */
+.folha{position:relative;background:var(--creme);border-radius:4px;padding:64px 60px 56px}
 
 /* 2. sobre */
-.sobre{background:var(--vermelho);padding:92px 0 72px;--furo:#D2283A}
+.sobre{background:var(--vinho);padding:92px 0 84px}
 .sobre-caixa{position:relative;isolation:isolate}
-.sobre-topo{display:grid;grid-template-columns:270px 1fr;gap:60px;align-items:center}
-.sobre-topo .polaroid{transform:rotate(-3deg);padding-bottom:42px}
+.sobre-topo{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:center}
+.sobre-topo .polaroid{padding:12px}
 .sobre-topo .midia{aspect-ratio:4/5}
 .sobre-txt p{text-wrap:pretty}
 .sobre-txt{display:grid;gap:16px;max-width:38em}
-.ola{font:italic 500 clamp(21px,2vw,26px)/1.2 var(--serifa);color:var(--vermelho)}
+.ola{font:italic 400 clamp(21px,2vw,26px)/1.25 var(--serifa);color:var(--terracota)}
 .fatos{display:flex;flex-wrap:wrap;gap:8px}
-.fatos li{background:var(--rosa);border-radius:99px;padding:7px 15px;font-size:14px;font-weight:500}
+.fatos li{border:1px solid var(--nude);border-radius:3px;padding:6px 14px;font-size:14px;font-weight:500}
 .sobre-txt .falta{align-items:flex-start;text-align:left}
-.tabela{border:1.5px solid var(--vinho);border-radius:10px;overflow:hidden;display:grid;background:var(--papel)}
+.tabela{border:1px solid var(--nude);border-radius:4px;overflow:hidden;display:grid;background:var(--papel)}
 .processo{margin-top:48px;font-size:clamp(24px,2.4vw,30px);line-height:1.15;text-align:center}
 .dif{grid-template-columns:repeat(3,1fr);margin:20px 0 28px;padding:0;list-style:none}
-.num{display:block;font-size:28px;color:var(--vermelho);margin-bottom:4px}
-.dif li:first-child .num{color:var(--rosa)}
-.dif li{padding:22px 24px;border-left:1.5px solid var(--vinho)}
+.num{display:block;font-size:26px;color:var(--terracota);margin-bottom:4px}
+.dif li:first-child .num{color:var(--nude)}
+.dif li{padding:26px 24px;border-left:1px solid var(--nude)}
 .dif li:first-child{background:var(--vinho);color:#fff;border:0}
-.dif h4{font-family:var(--serifa);font-weight:500;margin:0;text-wrap:balance;font-size:21px;line-height:1.2;margin-bottom:6px}
+.dif h4{font-family:var(--serifa);font-weight:500;margin:0;text-wrap:balance;font-size:20px;line-height:1.2;margin-bottom:6px}
 .dif p{font-size:15px}
-.metodo{display:table;margin:auto;background:var(--rosa);border-radius:28px;padding:11px 24px;font-size:14px;font-weight:700;text-align:center;text-wrap:balance}
+.metodo{display:table;margin:auto;padding:4px 0;font-size:14px;font-weight:700;text-align:center;text-wrap:balance}
 
 /* faixa das marcas */
 .faixa{background:var(--papel);border-bottom:1px solid var(--linha);overflow:hidden;padding:18px 0}
 .trilho{display:flex;width:max-content;animation:passar var(--t,40s) linear infinite}
 .faixa:hover .trilho{animation-play-state:paused}
 .trilho ul{display:flex;align-items:center;flex:none}
-.trilho li{display:flex;align-items:center;gap:26px;padding-right:26px;font:500 20px/1 var(--serifa);white-space:nowrap}
-.trilho li::after{content:"✦";color:var(--vermelho);font-size:14px}
+.trilho li{display:flex;align-items:center;gap:26px;padding-right:26px;font:400 20px/1 var(--serifa);white-space:nowrap}
+.trilho li::after{content:"•";color:var(--terracota);font-size:14px}
 .trilho img{height:32px;width:auto;max-width:130px;object-fit:contain}
 .trilho .falta{padding:8px 18px;border-radius:99px}
 @keyframes passar{to{transform:translateX(-50%)}}
@@ -194,14 +169,14 @@ input{cursor:text}
 .destaques{display:grid;grid-template-columns:36fr 64fr}
 .dest-txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:64px 40px 64px max(32px,calc((100vw - 1120px)/2))}
 .dest-txt p{max-width:24em}
-.listras{background:repeating-linear-gradient(90deg,var(--rosa) 0 34px,#fff 34px 68px)}
+.fundo-nude{background:var(--nudeclaro)}
 .dest-videos{display:flex;align-items:center;justify-content:center;gap:18px;padding:64px 28px}
 .dest-videos .polaroid{flex:0 1 186px;min-width:0}
-.dest-videos .polaroid:nth-child(1){order:2;flex-basis:258px;transform:rotate(-1.5deg);z-index:2}
-.dest-videos .polaroid:nth-child(2){order:1;transform:rotate(-4deg)}
-.dest-videos .polaroid:nth-child(3){order:3;transform:rotate(4deg)}
-.resultado{position:absolute;z-index:3;right:-26px;top:-34px;width:112px;height:112px;color:#fff;transform:rotate(9deg)}
-.resultado b{font-size:19px;line-height:1.05;white-space:normal}
+.dest-videos .polaroid:nth-child(1){order:2;flex-basis:258px;z-index:2}
+.dest-videos .polaroid:nth-child(2){order:1}
+.dest-videos .polaroid:nth-child(3){order:3}
+.resultado{position:absolute;z-index:3;right:-22px;top:-30px;width:100px;height:100px;border-radius:50%;background:var(--terracota);display:grid;place-content:center;text-align:center}
+.resultado b{font:500 18px/1.1 var(--serifa);color:#fff}
 
 /* card de vídeo */
 .video{aspect-ratio:9/16;border-radius:2px}
@@ -210,29 +185,26 @@ input{cursor:text}
 .play svg{width:17px;height:17px;margin-left:3px}
 .tocando .play{opacity:0}
 .polaroid figcaption{padding-top:11px;text-align:center}
-.legenda{display:block;font-size:23px;line-height:1.05;overflow-wrap:anywhere}
+.legenda{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.legenda::first-letter{text-transform:uppercase}
 .ficha{display:block;font-size:12px;line-height:1.35;margin-top:4px}
-/* estampa ondulada retrô: aparece na faixa depois do Sobre mim e no fundo do Contato */
-.ondas{--t:760px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .2 0 0 0 0 .1 0 0 0 1.6 -.75'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.38'/%3E%3C/svg%3E") 0 0/180px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Cpath fill='%23F8F2E6' d='M0 0h1200v900H0z'/%3E%3Cpath fill='%23FF7324' fill-rule='evenodd' d='M64 -35C68 -39 80 -37 88 -37C96 -37 104 -37 112 -37C120 -37 128 -37 136 -37C144 -37 152 -37 160 -37C168 -37 176 -37 184 -37C192 -37 200 -37 208 -37C216 -37 224 -37 232 -37C240 -37 248 -37 256 -36C264 -35 271 -33 279 -31C286 -29 294 -23 301 -24C309 -24 316 -30 323 -32C331 -34 338 -36 346 -37C354 -38 362 -37 370 -37C378 -37 386 -37 394 -37C402 -37 410 -37 418 -37C426 -37 434 -38 442 -37C450 -36 459 -37 465 -33C472 -30 476 -21 482 -16C487 -10 493 -5 499 1C505 6 512 11 518 16C524 21 531 26 537 31C543 36 549 41 555 47C560 53 565 59 570 66C574 72 577 80 580 87C583 95 584 103 586 111C588 118 589 126 590 134C592 142 593 150 595 158C597 166 600 173 602 181C605 188 608 196 612 203C615 210 619 217 623 224C627 231 632 238 637 244C641 250 646 257 651 263C656 269 662 275 667 281C672 288 677 294 682 300C687 306 692 313 696 320C701 326 705 333 709 340C713 347 716 354 719 362C722 369 724 377 726 385C727 393 727 401 725 409C724 416 720 425 715 430C709 435 701 438 693 439C686 441 677 440 669 439C661 438 653 436 646 433C638 430 631 427 624 423C618 418 612 412 608 406C603 399 601 391 599 383C597 376 596 368 595 360C593 352 592 344 591 336C589 328 587 320 585 313C583 305 581 297 578 290C575 282 572 275 568 268C564 261 560 254 556 247C551 240 546 234 542 227C537 221 532 215 528 208C523 202 518 195 514 188C510 181 506 175 502 168C498 161 494 153 490 146C486 139 483 132 479 125C475 118 471 111 466 105C462 98 457 92 452 86C447 80 441 74 435 69C429 63 422 59 416 54C409 50 402 46 395 42C388 38 380 35 373 32C365 29 358 26 350 25C342 25 333 25 327 29C322 34 319 43 317 51C316 58 317 67 318 74C320 82 323 90 326 97C329 105 332 112 336 119C340 126 344 133 349 139C354 146 359 152 364 158C370 164 375 169 381 175C387 180 394 185 400 190C406 195 412 200 418 206C424 211 430 216 435 222C441 228 445 235 450 242C454 248 458 256 461 263C464 270 467 278 470 285C473 293 475 301 478 308C480 316 483 323 485 331C488 338 491 346 494 353C498 360 501 368 506 374C511 381 516 386 522 392C528 397 535 401 542 406C548 410 556 414 562 419C568 424 575 429 580 435C585 441 588 448 592 456C596 463 598 470 602 478C605 485 609 492 613 499C616 506 621 513 625 519C630 526 635 532 639 539C644 545 650 551 655 557C660 564 665 570 670 576C676 582 681 588 686 594C691 600 696 607 700 613C705 620 709 627 713 634C717 640 721 647 725 654C729 661 733 668 737 675C741 682 745 689 749 696C752 704 756 711 759 718C763 725 766 733 769 740C772 747 775 755 777 763C779 770 781 778 782 786C783 794 783 802 782 810C781 818 778 826 776 833C773 841 768 848 765 855C762 862 758 870 756 877C754 885 753 893 753 901C753 909 756 919 755 925C753 931 749 935 743 937C737 939 727 937 719 937C711 937 703 937 695 937C687 937 678 938 671 937C663 936 652 938 649 933C646 928 652 917 653 909C655 901 656 894 658 886C659 878 659 870 660 862C660 854 660 846 660 838C661 830 661 822 662 814C662 806 664 798 666 790C667 782 670 774 671 767C673 759 674 751 675 743C676 735 677 727 677 719C677 711 677 703 675 695C673 687 671 679 667 672C664 665 659 659 654 653C648 647 642 642 635 637C629 633 622 629 614 625C607 622 600 619 592 617C584 615 576 613 568 614C560 615 552 618 546 623C541 628 537 637 536 644C534 652 535 660 537 668C538 676 541 683 544 691C548 698 551 705 555 712C559 719 563 726 567 733C571 740 575 747 578 755C581 762 585 770 586 777C586 785 584 795 580 800C575 805 566 808 558 810C551 811 542 810 534 809C527 807 519 805 511 802C504 800 496 796 489 793C482 789 475 785 469 780C462 776 456 770 451 764C445 759 440 752 436 746C431 739 427 732 424 725C421 718 418 710 417 702C416 694 416 686 417 678C419 670 422 663 424 655C427 647 430 640 432 632C435 625 437 617 439 609C442 602 444 594 448 587C451 580 455 573 460 566C464 560 471 554 476 548C480 542 486 535 490 528C493 521 496 514 498 506C500 498 501 490 501 482C500 474 500 466 498 458C496 451 494 443 491 435C487 428 483 421 478 415C473 409 467 404 460 399C454 395 446 391 439 387C432 383 425 380 418 376C411 373 403 369 397 364C391 359 386 352 382 346C379 339 377 330 375 323C372 315 370 307 367 300C364 292 361 285 358 278C354 271 350 264 345 257C341 251 335 245 329 240C323 234 316 230 310 226C303 221 295 218 288 214C281 210 274 207 267 202C261 198 254 193 249 187C244 181 239 175 235 168C232 161 229 153 227 145C226 137 227 129 228 121C229 113 231 105 234 98C236 90 239 82 241 75C242 67 244 59 244 51C243 43 242 35 239 27C236 20 231 13 226 8C220 2 213 -2 206 -6C198 -9 190 -11 182 -12C175 -12 166 -12 158 -10C151 -9 142 -5 137 0C131 5 127 13 126 20C124 28 126 36 127 44C128 52 131 60 133 68C135 75 137 83 138 91C139 99 139 107 138 115C137 123 134 131 131 138C128 145 123 151 118 158C114 165 107 171 106 179C104 186 106 195 109 201C113 208 120 213 126 218C133 223 140 227 146 231C153 235 160 239 167 243C174 247 181 251 188 255C195 260 201 264 207 269C213 275 219 281 224 287C229 293 234 300 239 306C243 312 248 319 254 325C259 330 266 335 273 339C280 343 288 345 295 348C303 350 311 352 318 355C326 358 333 360 340 364C347 368 355 372 360 377C365 383 367 392 369 399C371 407 371 415 371 423C371 431 371 439 370 447C369 455 368 463 366 471C364 479 361 486 357 494C354 501 349 507 344 514C340 520 334 526 330 533C326 540 322 547 319 554C317 562 317 570 317 578C318 586 320 594 322 602C325 609 328 617 331 624C334 631 338 639 340 646C343 654 347 662 347 669C347 677 346 686 342 692C338 698 330 703 323 707C316 710 307 711 299 712C292 714 283 714 276 715C268 717 259 718 252 721C245 724 238 728 233 734C228 740 224 748 222 756C220 763 221 772 222 780C223 787 226 795 229 803C231 810 235 818 238 825C242 832 246 839 251 845C256 851 262 857 268 862C274 867 282 872 289 874C296 876 306 877 313 875C320 872 325 865 331 860C337 855 342 848 347 842C353 837 359 831 366 827C372 823 380 820 388 819C396 818 404 819 412 822C419 825 426 829 432 834C439 839 444 845 450 850C456 856 461 862 466 868C472 874 477 880 483 885C489 891 495 896 501 902C507 907 513 912 519 917C526 922 538 929 538 932C539 935 529 936 523 937C516 938 507 937 499 937C491 937 483 937 475 937C467 937 459 937 451 937C443 937 435 937 427 937C419 937 411 937 403 937C395 936 386 936 379 935C371 933 364 928 356 926C348 925 340 924 332 926C325 928 320 934 312 936C305 938 296 937 288 937C280 937 272 937 264 937C256 936 247 938 241 934C235 930 235 919 230 913C225 907 218 901 212 897C205 893 197 891 189 889C181 888 173 887 165 888C157 890 149 892 142 896C136 900 130 907 127 914C124 920 128 932 123 935C119 939 107 937 99 937C91 937 83 937 75 937C67 937 55 939 51 936C48 933 52 925 53 918C55 911 59 903 61 895C63 887 63 879 63 871C64 863 63 855 65 847C67 840 71 832 75 826C80 819 86 813 91 808C97 802 103 797 109 791C114 785 120 780 125 773C130 767 134 760 137 753C140 745 142 737 142 729C142 721 140 713 137 706C135 698 131 691 127 684C122 678 116 672 109 668C103 664 95 661 87 659C79 657 71 657 63 657C55 658 47 660 40 662C32 664 24 667 17 670C10 674 2 677 -4 682C-10 687 -17 692 -20 699C-24 706 -25 715 -25 722C-24 730 -22 738 -20 746C-19 754 -16 761 -14 769C-12 777 -9 785 -8 793C-8 800 -7 809 -9 816C-11 824 -15 831 -19 838C-23 845 -30 857 -33 858C-36 858 -36 847 -37 839C-37 832 -37 823 -37 815C-37 807 -37 799 -37 791C-37 783 -37 775 -37 767C-37 759 -37 751 -37 743C-37 735 -36 727 -36 719C-36 711 -36 703 -37 695C-37 687 -37 679 -37 671C-37 663 -37 655 -37 647C-37 639 -37 631 -37 623C-37 615 -37 607 -37 599C-37 591 -39 580 -36 575C-34 570 -28 570 -21 570C-15 571 -6 575 2 576C10 576 19 577 26 575C33 572 41 567 45 561C49 555 49 545 50 538C50 530 48 522 47 514C46 506 43 498 42 490C40 483 37 475 36 467C35 459 31 449 34 443C37 438 46 435 53 434C61 433 69 435 77 437C85 439 93 441 100 445C107 448 114 452 120 458C126 463 132 469 136 475C140 482 144 490 145 498C146 505 145 514 144 521C143 529 139 537 137 544C135 552 131 560 130 568C129 575 128 584 129 591C131 599 133 607 137 614C141 621 147 627 153 632C159 636 168 639 175 640C183 640 192 639 199 636C206 633 212 627 217 621C222 615 226 608 229 600C231 593 233 585 234 577C234 569 233 561 233 553C232 545 230 537 229 529C228 521 227 513 228 505C228 497 231 489 233 482C235 474 239 467 241 459C243 451 245 443 246 436C248 428 248 419 247 412C247 404 246 395 242 388C239 381 234 374 228 370C221 365 213 364 205 363C197 361 189 362 181 361C173 361 165 361 157 359C149 358 141 356 134 353C126 350 119 346 113 342C106 338 99 332 93 328C87 323 81 317 74 313C68 308 62 302 54 299C47 296 38 292 32 294C25 296 19 304 15 311C11 318 10 326 9 334C7 342 7 350 7 358C7 366 8 374 9 382C9 390 12 400 9 406C7 412 -1 417 -8 420C-15 422 -27 425 -32 423C-37 420 -36 410 -37 402C-38 395 -37 386 -37 378C-37 370 -37 362 -37 354C-37 346 -37 338 -37 330C-37 322 -37 314 -37 306C-37 298 -37 290 -37 282C-37 274 -37 266 -37 258C-37 250 -39 240 -37 234C-34 228 -31 224 -25 223C-19 222 -9 228 -1 228C7 229 15 230 22 227C30 225 36 219 42 214C48 208 55 202 57 195C60 188 59 179 58 172C56 164 51 157 48 150C45 142 41 135 39 127C36 120 34 112 33 104C32 96 32 88 33 80C33 72 35 64 38 57C40 49 43 42 46 34C49 27 53 20 56 12C58 5 61 -3 62 -11C63 -19 59 -31 64 -35zM660 -35C664 -39 676 -37 684 -37C692 -37 700 -37 708 -37C716 -37 724 -37 732 -37C740 -37 752 -39 756 -36C760 -32 755 -24 755 -17C754 -10 753 -1 753 7C753 15 754 23 756 31C757 39 759 47 761 54C763 62 766 70 768 77C770 85 773 93 775 100C778 108 781 115 783 123C786 131 789 138 792 146C794 153 797 161 801 168C804 175 807 182 811 189C815 196 819 203 824 210C829 216 835 222 841 227C847 232 854 238 861 239C868 240 878 238 882 234C887 229 889 219 891 211C893 204 895 196 896 188C897 180 898 172 898 164C899 156 899 148 899 140C898 132 897 124 895 116C894 108 892 100 889 93C887 85 884 78 881 70C878 63 874 56 871 48C868 41 865 33 862 26C860 18 857 11 855 3C852 -5 849 -14 849 -20C849 -27 851 -34 857 -36C862 -39 873 -37 881 -37C889 -38 897 -37 905 -37C913 -37 921 -38 929 -37C936 -37 947 -38 951 -34C955 -29 953 -18 954 -10C954 -2 955 6 957 14C958 22 960 30 962 38C963 46 966 53 968 61C970 69 973 76 976 84C979 91 983 98 986 106C989 113 992 120 995 128C998 135 1001 143 1003 150C1006 158 1008 166 1010 173C1012 181 1013 189 1014 197C1015 205 1015 213 1013 221C1012 229 1010 237 1006 244C1002 251 997 257 991 262C984 267 977 271 969 274C962 276 954 277 946 277C938 278 930 276 922 277C914 278 904 278 899 282C894 287 892 296 891 304C890 312 891 320 893 328C894 336 896 344 899 351C901 359 905 366 908 374C911 381 915 388 920 395C924 401 928 408 933 415C937 422 943 428 946 435C948 442 951 450 948 456C945 463 936 468 930 473C924 477 917 482 910 486C903 490 895 493 889 498C883 502 874 507 871 513C867 519 867 529 868 536C869 544 873 552 876 559C880 566 884 573 889 579C894 585 900 591 907 595C913 600 921 603 928 606C936 609 944 611 951 613C959 615 967 616 975 618C982 621 990 624 997 627C1004 630 1011 634 1018 638C1025 643 1031 648 1038 652C1045 656 1052 660 1060 662C1067 664 1077 664 1084 662C1091 660 1099 655 1103 649C1107 642 1108 633 1108 625C1108 618 1107 609 1105 602C1104 594 1102 586 1098 579C1095 571 1090 565 1085 559C1080 553 1073 548 1066 543C1060 539 1053 534 1047 530C1040 525 1034 520 1028 515C1021 510 1015 505 1009 500C1003 494 998 489 992 483C987 477 980 471 976 465C973 458 970 450 972 443C974 436 982 431 988 425C993 419 999 414 1005 408C1011 403 1017 398 1023 393C1030 388 1037 384 1043 379C1050 374 1056 370 1062 364C1068 359 1073 352 1077 345C1081 338 1084 331 1086 323C1089 316 1090 308 1092 300C1094 292 1096 284 1098 277C1101 269 1103 261 1107 254C1110 247 1114 240 1120 234C1126 229 1133 224 1140 222C1147 219 1156 220 1164 220C1172 221 1180 224 1187 226C1195 227 1203 230 1211 229C1219 229 1229 219 1233 221C1237 223 1236 234 1236 242C1237 249 1237 258 1237 266C1236 274 1238 283 1235 290C1232 296 1223 298 1219 305C1215 311 1212 319 1210 327C1208 335 1208 343 1207 351C1207 359 1208 367 1208 375C1208 383 1211 392 1210 399C1208 406 1205 414 1199 418C1193 422 1183 420 1175 422C1168 423 1159 423 1152 426C1144 429 1137 432 1131 437C1126 443 1122 451 1119 458C1116 465 1115 474 1115 482C1114 489 1114 498 1115 506C1116 513 1118 522 1121 529C1124 536 1129 543 1135 548C1141 554 1148 557 1155 561C1162 565 1170 568 1178 570C1185 572 1193 575 1201 576C1209 576 1219 574 1225 575C1231 576 1234 578 1236 584C1238 589 1237 600 1237 608C1237 616 1237 624 1237 632C1237 640 1239 650 1236 656C1233 662 1226 665 1220 669C1213 673 1205 676 1198 680C1192 685 1185 690 1181 697C1177 703 1176 712 1175 720C1175 728 1177 736 1179 743C1181 751 1183 759 1185 767C1187 774 1190 782 1191 790C1192 798 1193 806 1192 814C1190 822 1186 829 1182 836C1178 843 1172 849 1168 855C1164 862 1160 869 1157 877C1154 884 1153 892 1152 900C1151 908 1153 918 1151 924C1149 930 1144 935 1138 937C1132 939 1122 937 1114 937C1106 938 1098 937 1090 937C1082 937 1074 938 1066 937C1058 937 1047 939 1042 936C1037 934 1034 927 1034 920C1033 913 1037 904 1039 897C1042 889 1046 882 1050 875C1054 868 1059 862 1063 855C1067 848 1072 841 1075 834C1078 827 1081 819 1082 811C1083 803 1083 795 1082 787C1081 779 1079 771 1077 763C1075 756 1072 748 1069 741C1065 734 1061 727 1056 721C1050 715 1043 710 1036 708C1029 705 1020 705 1012 706C1004 707 996 709 989 713C982 716 975 721 969 726C963 731 958 738 954 745C951 752 948 760 947 768C945 775 945 784 945 792C945 800 946 808 947 816C947 824 948 832 949 840C950 848 950 855 951 863C952 871 952 879 953 887C954 895 955 903 956 911C958 919 964 931 961 935C958 939 945 937 937 937C929 938 921 937 913 937C905 937 897 938 889 937C881 937 871 939 866 934C860 930 860 919 857 912C855 904 853 896 851 889C849 881 848 873 847 865C847 857 847 849 849 841C850 833 853 825 856 818C859 811 863 804 867 796C870 789 874 782 876 774C878 767 880 759 880 751C880 743 879 735 877 727C875 719 872 712 868 705C865 698 860 691 856 684C851 678 845 672 840 666C834 660 828 655 822 650C816 645 809 640 803 635C797 629 791 624 786 618C781 612 776 605 773 598C769 591 767 583 765 575C764 568 764 559 765 551C766 543 768 535 772 528C775 521 780 515 785 509C791 503 798 499 803 493C808 487 813 479 815 472C817 465 815 456 815 448C814 440 813 432 811 424C810 416 809 408 808 400C808 392 807 384 806 376C806 368 805 360 805 352C804 344 803 336 802 328C801 321 799 313 797 305C794 297 791 290 788 283C784 276 780 269 775 262C770 256 765 250 760 244C755 237 749 232 744 226C739 220 733 214 728 207C723 201 719 195 714 188C709 182 705 175 701 168C696 161 692 154 688 147C684 141 680 134 676 127C672 120 668 113 665 105C661 98 657 91 655 84C652 76 650 68 649 60C648 52 648 44 649 36C649 28 651 20 653 13C654 5 656 -3 657 -11C658 -19 655 -31 660 -35zM1056 -35C1062 -39 1072 -37 1080 -37C1089 -38 1097 -37 1105 -37C1113 -37 1121 -37 1129 -37C1137 -37 1149 -39 1154 -36C1158 -33 1156 -27 1156 -21C1156 -14 1152 -5 1152 3C1151 11 1151 20 1151 28C1151 36 1152 44 1151 52C1151 60 1151 69 1149 76C1147 84 1145 93 1141 100C1137 107 1132 114 1126 118C1119 122 1110 124 1102 123C1095 123 1087 118 1080 114C1073 110 1066 105 1061 99C1055 94 1050 87 1046 80C1042 73 1039 65 1037 57C1035 50 1033 41 1033 33C1033 25 1034 17 1036 9C1037 1 1040 -7 1044 -14C1047 -21 1050 -31 1056 -35z'/%3E%3C/svg%3E") 50% 0/var(--t),#FF7324}
-.faixa-ondas{--t:640px;height:104px}
-.xadrez{height:48px;background:conic-gradient(var(--vinho) 25%,var(--rosa) 0 50%,var(--vinho) 0 75%,var(--rosa) 0) 50% 0/48px 48px}
+/* estampa ondulada: só no fundo do Contato */
+.ondas{--t:760px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .2 0 0 0 0 .1 0 0 0 1.6 -.75'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.38'/%3E%3C/svg%3E") 0 0/180px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Cpath fill='%23F6EDE3' d='M0 0h1200v900H0z'/%3E%3Cpath fill='%23B95035' fill-rule='evenodd' d='M64 -35C68 -39 80 -37 88 -37C96 -37 104 -37 112 -37C120 -37 128 -37 136 -37C144 -37 152 -37 160 -37C168 -37 176 -37 184 -37C192 -37 200 -37 208 -37C216 -37 224 -37 232 -37C240 -37 248 -37 256 -36C264 -35 271 -33 279 -31C286 -29 294 -23 301 -24C309 -24 316 -30 323 -32C331 -34 338 -36 346 -37C354 -38 362 -37 370 -37C378 -37 386 -37 394 -37C402 -37 410 -37 418 -37C426 -37 434 -38 442 -37C450 -36 459 -37 465 -33C472 -30 476 -21 482 -16C487 -10 493 -5 499 1C505 6 512 11 518 16C524 21 531 26 537 31C543 36 549 41 555 47C560 53 565 59 570 66C574 72 577 80 580 87C583 95 584 103 586 111C588 118 589 126 590 134C592 142 593 150 595 158C597 166 600 173 602 181C605 188 608 196 612 203C615 210 619 217 623 224C627 231 632 238 637 244C641 250 646 257 651 263C656 269 662 275 667 281C672 288 677 294 682 300C687 306 692 313 696 320C701 326 705 333 709 340C713 347 716 354 719 362C722 369 724 377 726 385C727 393 727 401 725 409C724 416 720 425 715 430C709 435 701 438 693 439C686 441 677 440 669 439C661 438 653 436 646 433C638 430 631 427 624 423C618 418 612 412 608 406C603 399 601 391 599 383C597 376 596 368 595 360C593 352 592 344 591 336C589 328 587 320 585 313C583 305 581 297 578 290C575 282 572 275 568 268C564 261 560 254 556 247C551 240 546 234 542 227C537 221 532 215 528 208C523 202 518 195 514 188C510 181 506 175 502 168C498 161 494 153 490 146C486 139 483 132 479 125C475 118 471 111 466 105C462 98 457 92 452 86C447 80 441 74 435 69C429 63 422 59 416 54C409 50 402 46 395 42C388 38 380 35 373 32C365 29 358 26 350 25C342 25 333 25 327 29C322 34 319 43 317 51C316 58 317 67 318 74C320 82 323 90 326 97C329 105 332 112 336 119C340 126 344 133 349 139C354 146 359 152 364 158C370 164 375 169 381 175C387 180 394 185 400 190C406 195 412 200 418 206C424 211 430 216 435 222C441 228 445 235 450 242C454 248 458 256 461 263C464 270 467 278 470 285C473 293 475 301 478 308C480 316 483 323 485 331C488 338 491 346 494 353C498 360 501 368 506 374C511 381 516 386 522 392C528 397 535 401 542 406C548 410 556 414 562 419C568 424 575 429 580 435C585 441 588 448 592 456C596 463 598 470 602 478C605 485 609 492 613 499C616 506 621 513 625 519C630 526 635 532 639 539C644 545 650 551 655 557C660 564 665 570 670 576C676 582 681 588 686 594C691 600 696 607 700 613C705 620 709 627 713 634C717 640 721 647 725 654C729 661 733 668 737 675C741 682 745 689 749 696C752 704 756 711 759 718C763 725 766 733 769 740C772 747 775 755 777 763C779 770 781 778 782 786C783 794 783 802 782 810C781 818 778 826 776 833C773 841 768 848 765 855C762 862 758 870 756 877C754 885 753 893 753 901C753 909 756 919 755 925C753 931 749 935 743 937C737 939 727 937 719 937C711 937 703 937 695 937C687 937 678 938 671 937C663 936 652 938 649 933C646 928 652 917 653 909C655 901 656 894 658 886C659 878 659 870 660 862C660 854 660 846 660 838C661 830 661 822 662 814C662 806 664 798 666 790C667 782 670 774 671 767C673 759 674 751 675 743C676 735 677 727 677 719C677 711 677 703 675 695C673 687 671 679 667 672C664 665 659 659 654 653C648 647 642 642 635 637C629 633 622 629 614 625C607 622 600 619 592 617C584 615 576 613 568 614C560 615 552 618 546 623C541 628 537 637 536 644C534 652 535 660 537 668C538 676 541 683 544 691C548 698 551 705 555 712C559 719 563 726 567 733C571 740 575 747 578 755C581 762 585 770 586 777C586 785 584 795 580 800C575 805 566 808 558 810C551 811 542 810 534 809C527 807 519 805 511 802C504 800 496 796 489 793C482 789 475 785 469 780C462 776 456 770 451 764C445 759 440 752 436 746C431 739 427 732 424 725C421 718 418 710 417 702C416 694 416 686 417 678C419 670 422 663 424 655C427 647 430 640 432 632C435 625 437 617 439 609C442 602 444 594 448 587C451 580 455 573 460 566C464 560 471 554 476 548C480 542 486 535 490 528C493 521 496 514 498 506C500 498 501 490 501 482C500 474 500 466 498 458C496 451 494 443 491 435C487 428 483 421 478 415C473 409 467 404 460 399C454 395 446 391 439 387C432 383 425 380 418 376C411 373 403 369 397 364C391 359 386 352 382 346C379 339 377 330 375 323C372 315 370 307 367 300C364 292 361 285 358 278C354 271 350 264 345 257C341 251 335 245 329 240C323 234 316 230 310 226C303 221 295 218 288 214C281 210 274 207 267 202C261 198 254 193 249 187C244 181 239 175 235 168C232 161 229 153 227 145C226 137 227 129 228 121C229 113 231 105 234 98C236 90 239 82 241 75C242 67 244 59 244 51C243 43 242 35 239 27C236 20 231 13 226 8C220 2 213 -2 206 -6C198 -9 190 -11 182 -12C175 -12 166 -12 158 -10C151 -9 142 -5 137 0C131 5 127 13 126 20C124 28 126 36 127 44C128 52 131 60 133 68C135 75 137 83 138 91C139 99 139 107 138 115C137 123 134 131 131 138C128 145 123 151 118 158C114 165 107 171 106 179C104 186 106 195 109 201C113 208 120 213 126 218C133 223 140 227 146 231C153 235 160 239 167 243C174 247 181 251 188 255C195 260 201 264 207 269C213 275 219 281 224 287C229 293 234 300 239 306C243 312 248 319 254 325C259 330 266 335 273 339C280 343 288 345 295 348C303 350 311 352 318 355C326 358 333 360 340 364C347 368 355 372 360 377C365 383 367 392 369 399C371 407 371 415 371 423C371 431 371 439 370 447C369 455 368 463 366 471C364 479 361 486 357 494C354 501 349 507 344 514C340 520 334 526 330 533C326 540 322 547 319 554C317 562 317 570 317 578C318 586 320 594 322 602C325 609 328 617 331 624C334 631 338 639 340 646C343 654 347 662 347 669C347 677 346 686 342 692C338 698 330 703 323 707C316 710 307 711 299 712C292 714 283 714 276 715C268 717 259 718 252 721C245 724 238 728 233 734C228 740 224 748 222 756C220 763 221 772 222 780C223 787 226 795 229 803C231 810 235 818 238 825C242 832 246 839 251 845C256 851 262 857 268 862C274 867 282 872 289 874C296 876 306 877 313 875C320 872 325 865 331 860C337 855 342 848 347 842C353 837 359 831 366 827C372 823 380 820 388 819C396 818 404 819 412 822C419 825 426 829 432 834C439 839 444 845 450 850C456 856 461 862 466 868C472 874 477 880 483 885C489 891 495 896 501 902C507 907 513 912 519 917C526 922 538 929 538 932C539 935 529 936 523 937C516 938 507 937 499 937C491 937 483 937 475 937C467 937 459 937 451 937C443 937 435 937 427 937C419 937 411 937 403 937C395 936 386 936 379 935C371 933 364 928 356 926C348 925 340 924 332 926C325 928 320 934 312 936C305 938 296 937 288 937C280 937 272 937 264 937C256 936 247 938 241 934C235 930 235 919 230 913C225 907 218 901 212 897C205 893 197 891 189 889C181 888 173 887 165 888C157 890 149 892 142 896C136 900 130 907 127 914C124 920 128 932 123 935C119 939 107 937 99 937C91 937 83 937 75 937C67 937 55 939 51 936C48 933 52 925 53 918C55 911 59 903 61 895C63 887 63 879 63 871C64 863 63 855 65 847C67 840 71 832 75 826C80 819 86 813 91 808C97 802 103 797 109 791C114 785 120 780 125 773C130 767 134 760 137 753C140 745 142 737 142 729C142 721 140 713 137 706C135 698 131 691 127 684C122 678 116 672 109 668C103 664 95 661 87 659C79 657 71 657 63 657C55 658 47 660 40 662C32 664 24 667 17 670C10 674 2 677 -4 682C-10 687 -17 692 -20 699C-24 706 -25 715 -25 722C-24 730 -22 738 -20 746C-19 754 -16 761 -14 769C-12 777 -9 785 -8 793C-8 800 -7 809 -9 816C-11 824 -15 831 -19 838C-23 845 -30 857 -33 858C-36 858 -36 847 -37 839C-37 832 -37 823 -37 815C-37 807 -37 799 -37 791C-37 783 -37 775 -37 767C-37 759 -37 751 -37 743C-37 735 -36 727 -36 719C-36 711 -36 703 -37 695C-37 687 -37 679 -37 671C-37 663 -37 655 -37 647C-37 639 -37 631 -37 623C-37 615 -37 607 -37 599C-37 591 -39 580 -36 575C-34 570 -28 570 -21 570C-15 571 -6 575 2 576C10 576 19 577 26 575C33 572 41 567 45 561C49 555 49 545 50 538C50 530 48 522 47 514C46 506 43 498 42 490C40 483 37 475 36 467C35 459 31 449 34 443C37 438 46 435 53 434C61 433 69 435 77 437C85 439 93 441 100 445C107 448 114 452 120 458C126 463 132 469 136 475C140 482 144 490 145 498C146 505 145 514 144 521C143 529 139 537 137 544C135 552 131 560 130 568C129 575 128 584 129 591C131 599 133 607 137 614C141 621 147 627 153 632C159 636 168 639 175 640C183 640 192 639 199 636C206 633 212 627 217 621C222 615 226 608 229 600C231 593 233 585 234 577C234 569 233 561 233 553C232 545 230 537 229 529C228 521 227 513 228 505C228 497 231 489 233 482C235 474 239 467 241 459C243 451 245 443 246 436C248 428 248 419 247 412C247 404 246 395 242 388C239 381 234 374 228 370C221 365 213 364 205 363C197 361 189 362 181 361C173 361 165 361 157 359C149 358 141 356 134 353C126 350 119 346 113 342C106 338 99 332 93 328C87 323 81 317 74 313C68 308 62 302 54 299C47 296 38 292 32 294C25 296 19 304 15 311C11 318 10 326 9 334C7 342 7 350 7 358C7 366 8 374 9 382C9 390 12 400 9 406C7 412 -1 417 -8 420C-15 422 -27 425 -32 423C-37 420 -36 410 -37 402C-38 395 -37 386 -37 378C-37 370 -37 362 -37 354C-37 346 -37 338 -37 330C-37 322 -37 314 -37 306C-37 298 -37 290 -37 282C-37 274 -37 266 -37 258C-37 250 -39 240 -37 234C-34 228 -31 224 -25 223C-19 222 -9 228 -1 228C7 229 15 230 22 227C30 225 36 219 42 214C48 208 55 202 57 195C60 188 59 179 58 172C56 164 51 157 48 150C45 142 41 135 39 127C36 120 34 112 33 104C32 96 32 88 33 80C33 72 35 64 38 57C40 49 43 42 46 34C49 27 53 20 56 12C58 5 61 -3 62 -11C63 -19 59 -31 64 -35zM660 -35C664 -39 676 -37 684 -37C692 -37 700 -37 708 -37C716 -37 724 -37 732 -37C740 -37 752 -39 756 -36C760 -32 755 -24 755 -17C754 -10 753 -1 753 7C753 15 754 23 756 31C757 39 759 47 761 54C763 62 766 70 768 77C770 85 773 93 775 100C778 108 781 115 783 123C786 131 789 138 792 146C794 153 797 161 801 168C804 175 807 182 811 189C815 196 819 203 824 210C829 216 835 222 841 227C847 232 854 238 861 239C868 240 878 238 882 234C887 229 889 219 891 211C893 204 895 196 896 188C897 180 898 172 898 164C899 156 899 148 899 140C898 132 897 124 895 116C894 108 892 100 889 93C887 85 884 78 881 70C878 63 874 56 871 48C868 41 865 33 862 26C860 18 857 11 855 3C852 -5 849 -14 849 -20C849 -27 851 -34 857 -36C862 -39 873 -37 881 -37C889 -38 897 -37 905 -37C913 -37 921 -38 929 -37C936 -37 947 -38 951 -34C955 -29 953 -18 954 -10C954 -2 955 6 957 14C958 22 960 30 962 38C963 46 966 53 968 61C970 69 973 76 976 84C979 91 983 98 986 106C989 113 992 120 995 128C998 135 1001 143 1003 150C1006 158 1008 166 1010 173C1012 181 1013 189 1014 197C1015 205 1015 213 1013 221C1012 229 1010 237 1006 244C1002 251 997 257 991 262C984 267 977 271 969 274C962 276 954 277 946 277C938 278 930 276 922 277C914 278 904 278 899 282C894 287 892 296 891 304C890 312 891 320 893 328C894 336 896 344 899 351C901 359 905 366 908 374C911 381 915 388 920 395C924 401 928 408 933 415C937 422 943 428 946 435C948 442 951 450 948 456C945 463 936 468 930 473C924 477 917 482 910 486C903 490 895 493 889 498C883 502 874 507 871 513C867 519 867 529 868 536C869 544 873 552 876 559C880 566 884 573 889 579C894 585 900 591 907 595C913 600 921 603 928 606C936 609 944 611 951 613C959 615 967 616 975 618C982 621 990 624 997 627C1004 630 1011 634 1018 638C1025 643 1031 648 1038 652C1045 656 1052 660 1060 662C1067 664 1077 664 1084 662C1091 660 1099 655 1103 649C1107 642 1108 633 1108 625C1108 618 1107 609 1105 602C1104 594 1102 586 1098 579C1095 571 1090 565 1085 559C1080 553 1073 548 1066 543C1060 539 1053 534 1047 530C1040 525 1034 520 1028 515C1021 510 1015 505 1009 500C1003 494 998 489 992 483C987 477 980 471 976 465C973 458 970 450 972 443C974 436 982 431 988 425C993 419 999 414 1005 408C1011 403 1017 398 1023 393C1030 388 1037 384 1043 379C1050 374 1056 370 1062 364C1068 359 1073 352 1077 345C1081 338 1084 331 1086 323C1089 316 1090 308 1092 300C1094 292 1096 284 1098 277C1101 269 1103 261 1107 254C1110 247 1114 240 1120 234C1126 229 1133 224 1140 222C1147 219 1156 220 1164 220C1172 221 1180 224 1187 226C1195 227 1203 230 1211 229C1219 229 1229 219 1233 221C1237 223 1236 234 1236 242C1237 249 1237 258 1237 266C1236 274 1238 283 1235 290C1232 296 1223 298 1219 305C1215 311 1212 319 1210 327C1208 335 1208 343 1207 351C1207 359 1208 367 1208 375C1208 383 1211 392 1210 399C1208 406 1205 414 1199 418C1193 422 1183 420 1175 422C1168 423 1159 423 1152 426C1144 429 1137 432 1131 437C1126 443 1122 451 1119 458C1116 465 1115 474 1115 482C1114 489 1114 498 1115 506C1116 513 1118 522 1121 529C1124 536 1129 543 1135 548C1141 554 1148 557 1155 561C1162 565 1170 568 1178 570C1185 572 1193 575 1201 576C1209 576 1219 574 1225 575C1231 576 1234 578 1236 584C1238 589 1237 600 1237 608C1237 616 1237 624 1237 632C1237 640 1239 650 1236 656C1233 662 1226 665 1220 669C1213 673 1205 676 1198 680C1192 685 1185 690 1181 697C1177 703 1176 712 1175 720C1175 728 1177 736 1179 743C1181 751 1183 759 1185 767C1187 774 1190 782 1191 790C1192 798 1193 806 1192 814C1190 822 1186 829 1182 836C1178 843 1172 849 1168 855C1164 862 1160 869 1157 877C1154 884 1153 892 1152 900C1151 908 1153 918 1151 924C1149 930 1144 935 1138 937C1132 939 1122 937 1114 937C1106 938 1098 937 1090 937C1082 937 1074 938 1066 937C1058 937 1047 939 1042 936C1037 934 1034 927 1034 920C1033 913 1037 904 1039 897C1042 889 1046 882 1050 875C1054 868 1059 862 1063 855C1067 848 1072 841 1075 834C1078 827 1081 819 1082 811C1083 803 1083 795 1082 787C1081 779 1079 771 1077 763C1075 756 1072 748 1069 741C1065 734 1061 727 1056 721C1050 715 1043 710 1036 708C1029 705 1020 705 1012 706C1004 707 996 709 989 713C982 716 975 721 969 726C963 731 958 738 954 745C951 752 948 760 947 768C945 775 945 784 945 792C945 800 946 808 947 816C947 824 948 832 949 840C950 848 950 855 951 863C952 871 952 879 953 887C954 895 955 903 956 911C958 919 964 931 961 935C958 939 945 937 937 937C929 938 921 937 913 937C905 937 897 938 889 937C881 937 871 939 866 934C860 930 860 919 857 912C855 904 853 896 851 889C849 881 848 873 847 865C847 857 847 849 849 841C850 833 853 825 856 818C859 811 863 804 867 796C870 789 874 782 876 774C878 767 880 759 880 751C880 743 879 735 877 727C875 719 872 712 868 705C865 698 860 691 856 684C851 678 845 672 840 666C834 660 828 655 822 650C816 645 809 640 803 635C797 629 791 624 786 618C781 612 776 605 773 598C769 591 767 583 765 575C764 568 764 559 765 551C766 543 768 535 772 528C775 521 780 515 785 509C791 503 798 499 803 493C808 487 813 479 815 472C817 465 815 456 815 448C814 440 813 432 811 424C810 416 809 408 808 400C808 392 807 384 806 376C806 368 805 360 805 352C804 344 803 336 802 328C801 321 799 313 797 305C794 297 791 290 788 283C784 276 780 269 775 262C770 256 765 250 760 244C755 237 749 232 744 226C739 220 733 214 728 207C723 201 719 195 714 188C709 182 705 175 701 168C696 161 692 154 688 147C684 141 680 134 676 127C672 120 668 113 665 105C661 98 657 91 655 84C652 76 650 68 649 60C648 52 648 44 649 36C649 28 651 20 653 13C654 5 656 -3 657 -11C658 -19 655 -31 660 -35zM1056 -35C1062 -39 1072 -37 1080 -37C1089 -38 1097 -37 1105 -37C1113 -37 1121 -37 1129 -37C1137 -37 1149 -39 1154 -36C1158 -33 1156 -27 1156 -21C1156 -14 1152 -5 1152 3C1151 11 1151 20 1151 28C1151 36 1152 44 1151 52C1151 60 1151 69 1149 76C1147 84 1145 93 1141 100C1137 107 1132 114 1126 118C1119 122 1110 124 1102 123C1095 123 1087 118 1080 114C1073 110 1066 105 1061 99C1055 94 1050 87 1046 80C1042 73 1039 65 1037 57C1035 50 1033 41 1033 33C1033 25 1034 17 1036 9C1037 1 1040 -7 1044 -14C1047 -21 1050 -31 1056 -35z'/%3E%3C/svg%3E") 50% 0/var(--t),#E98239}
 
 /* 4. nichos */
-.nichos{background:var(--damasco);padding:76px 0 92px}
+.nichos{background:var(--creme);padding:84px 0 92px}
 .nichos-topo{text-align:center}
-.tag{display:inline-block;background:var(--rosa);border-radius:99px;padding:6px 16px;font-size:13px;font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#A0432B}
 .nichos-topo h2{margin:14px 0 22px}
 .atalhos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.atalhos a{display:block;border:1.5px solid var(--vinho);border-radius:99px;padding:10px 20px;font-size:15px;font-weight:500;line-height:1.3;text-decoration:none;transition:background .2s,color .2s}
+.atalhos a{display:block;border:1px solid var(--vinho);border-radius:3px;padding:10px 20px;font-size:15px;font-weight:500;line-height:1.3;text-decoration:none;transition:background .2s,color .2s}
+.atalhos a::first-letter{text-transform:uppercase}
 .atalhos a:hover{background:var(--vinho);color:#fff}
-.pagina{position:relative;isolation:isolate;margin-top:104px;padding:34px 36px 20px}
-.pagina::before{content:"";position:absolute;z-index:-1;inset:-15px;background:var(--creme);
-  --m:radial-gradient(closest-side,#000 97%,transparent) 0 0/30px 30px round,linear-gradient(#000 0 0) 50% 50%/calc(100% - 28px) calc(100% - 28px) no-repeat;
-  -webkit-mask:var(--m);mask:var(--m)}
+.pagina{margin-top:64px;padding-top:40px;border-top:1px solid var(--nude)}
 .pag-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .pag-topo h3{font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin-top:10px}
 .pag-topo h3::first-letter{text-transform:uppercase}
-.conta{font-size:24px;color:var(--vermelho);margin-top:4px}
+.conta{font-size:19px;color:#A0432B;margin-top:6px}
 .setas{display:flex;gap:10px;flex:none}
 .setas button{width:48px;height:48px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;transition:opacity .2s}
 .setas button:disabled{opacity:.3}
@@ -243,61 +215,57 @@ input{cursor:text}
 .carrossel{--g:22px;--n:4;display:flex;gap:var(--g);overflow-x:auto;margin:6px -20px 0;padding:28px 20px 34px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
 .carrossel::-webkit-scrollbar{display:none}
 .carrossel.puxando{scroll-snap-type:none;user-select:none}
-.carrossel .polaroid{flex:0 0 calc((100% - var(--g)*(var(--n) - 1))/var(--n));scroll-snap-align:start;transform:rotate(-1.4deg)}
-.carrossel .polaroid:nth-child(even){transform:rotate(1.5deg)}
+.carrossel .polaroid{flex:0 0 calc((100% - var(--g)*(var(--n) - 1))/var(--n));scroll-snap-align:start}
 
 /* 5. o que as marcas falam */
-.falam{padding:76px 0 84px}
+.falam{padding:84px 0 92px;background:var(--nudeclaro)}
 .falam h2{text-align:center}
 .bilhetes{display:grid;grid-template-columns:repeat(var(--q,3),1fr);gap:32px;margin:52px auto 0;max-width:calc(var(--q,3)*374px)}
-.bilhetes li{position:relative;padding:38px 26px 24px;box-shadow:var(--sombra);transform:rotate(-1.6deg);display:flex;flex-direction:column;gap:18px}
-.bilhetes li:nth-child(1){background:var(--rosa)}
-.bilhetes li:nth-child(2){background:#FFB37F;transform:rotate(1.2deg)}
-.bilhetes li:nth-child(3){background:#FDE3EA;transform:rotate(-.8deg)}
-.bilhetes .txt{flex:1;font:500 19px/1.4 var(--serifa)}
+.bilhetes li{padding:30px 28px;background:var(--papel);border-top:3px solid var(--terracota);display:flex;flex-direction:column;gap:12px}
+.bilhetes li:nth-child(2){border-color:var(--laranja)}
+.bilhetes li:nth-child(3){border-color:var(--vinho)}
+.bilhetes .txt{flex:1;font-size:16px}
 .bilhetes .falta{flex:1;min-height:150px}
-.bilhetes .marca{font-size:27px}
+.bilhetes .marca{font-size:24px}
 .bilhetes small{display:block;font-size:13px;margin-top:2px}
 .atendidas{text-align:center;margin-top:60px}
 .atendidas h3{font-size:23px;margin-bottom:16px}
 .atendidas ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.atendidas li{background:#fff;border:1px solid var(--rosa2);border-radius:99px;padding:8px 18px;font-size:15px}
+.atendidas li{background:var(--papel);border-radius:3px;padding:8px 18px;font-size:15px}
 
 /* 6. contato */
-.contato{padding:124px 0 96px;--furo:#F9C9D6}
-.contato{--furo:#FF8A3D}
+.contato{padding:124px 0 96px;}
 .contato .folha{max-width:920px;margin:auto}
 .cont-topo{text-align:center}
-.cont-topo .mao{font-size:29px;color:var(--vermelho);margin-bottom:8px}
+.cont-topo .mao{font-size:22px;color:var(--terracota);margin-bottom:8px}
 .cont-topo .acoes{justify-content:center;margin-top:24px}
 .orcamento{margin:44px auto 0;max-width:680px;display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
 .orcamento label{display:block}
-.orcamento label span{font-size:24px}
-.orcamento input{width:100%;height:44px;border:0;border-bottom:2px solid var(--vinho);border-radius:0;background:transparent;color:var(--vinho);font:500 16px var(--texto);padding:4px 2px}
-.orcamento input::placeholder{color:#97566A;opacity:1}
-.orcamento input:focus{outline:0;background:#fff;box-shadow:0 2px 0 var(--vermelho);border-color:var(--vermelho)}
+.orcamento label span{font-size:19px}
+.orcamento input{width:100%;height:44px;border:0;border-bottom:1px solid var(--vinho);border-radius:0;background:transparent;color:var(--vinho);font:500 16px var(--texto);padding:4px 2px}
+.orcamento input::placeholder{color:#85535F;opacity:1}
+.orcamento input:focus{outline:0;background:#fff;box-shadow:0 2px 0 var(--terracota);border-color:var(--terracota)}
 .orcamento .largo{grid-column:1/-1}
 .orcamento .pote{position:absolute;left:-9999px}
 .orcamento .btn{justify-self:center}
 .orcamento .btn:disabled{opacity:.6;cursor:wait}
 .erro{text-align:center;display:grid;gap:12px;justify-items:center}
-.recebi{margin-top:44px;text-align:center;font-size:36px;color:var(--vermelho)}
+.recebi{margin-top:44px;text-align:center;font-size:36px;color:var(--terracota)}
 .duvidas{grid-template-columns:1fr 1fr;margin-top:48px}
 .duvidas li{padding:22px 24px}
-.duvidas li:nth-child(even){border-left:1.5px solid var(--vinho)}
-.duvidas li:nth-child(n+3){border-top:1.5px solid var(--vinho)}
+.duvidas li:nth-child(even){border-left:1px solid var(--nude)}
+.duvidas li:nth-child(n+3){border-top:1px solid var(--nude)}
 .duvidas h3{font-size:19px;line-height:1.25;margin-bottom:6px}
 .duvidas p{font-size:15px}
 .duvidas .falta{padding:10px 12px}
 
 /* rodapé */
-.rodape{position:relative;background:var(--vinho);color:#fff;text-align:center;padding:42px 80px 46px;font-size:14px}
-.rodape::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:13px;background:radial-gradient(circle 13px at 50% 100%,var(--vinho) 97%,transparent) 50% 0/26px 13px repeat-x}
-.rodape b{display:block;font:500 25px/1.2 var(--serifa)}
-.rodape .mao{font-size:25px;color:var(--rosa);margin-top:10px}
+.rodape{background:var(--vinho);color:var(--creme);text-align:center;padding:48px 80px 52px;font-size:14px}
+.rodape b{display:block;font:400 28px/1.2 var(--serifa)}
+.rodape .mao{font-size:18px;color:var(--nude);margin-top:10px}
 
 /* botão fixo */
-.fixo{position:fixed;z-index:15;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;background:var(--vermelho);color:#fff;border:2px solid #fff;display:grid;place-items:center;box-shadow:var(--sombra)}
+.fixo{position:fixed;z-index:15;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;background:var(--terracota);color:#fff;border:2px solid #fff;display:grid;place-items:center;box-shadow:var(--sombra)}
 .fixo svg{width:25px;height:25px}
 
 /* player */
@@ -309,9 +277,9 @@ input{cursor:text}
 .player button svg{width:20px;height:20px}
 
 /* computador menor */
-@media (min-width:1200px){.capa h1{font-size:min(calc(255cqw/var(--letras)),150px)}.destaques{grid-template-columns:1fr 1fr}}
-@media (max-width:1240px){.capa .caixa{gap:88px}.ad1{right:-24px}.ad3{right:-26px}.bilhete{right:-6px}.capa-foto .f2{right:-14px}}
-@media (max-width:1000px){.bicho-cont{left:24px;width:88px}.cereja-cont{right:10px;width:56px}}
+@media (min-width:1200px){.capa h1{font-size:min(calc(212cqw/var(--letras)),124px)}.destaques{grid-template-columns:1fr 1fr}}
+@media (max-width:1240px){.capa .caixa{gap:88px}}
+@media (max-width:1000px){.bicho-cont{left:24px;width:80px}}
 /* tablet */
 @media (max-width:960px){
   .menu nav{grid-template-columns:73px 1fr 73px;gap:0}
@@ -320,18 +288,15 @@ input{cursor:text}
   .links .so-pc{display:none}
   .logo{grid-column:2;justify-self:center}
   .abre{display:grid;grid-column:3;grid-row:1;justify-self:end}
-  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--rosa);padding:8px 0 16px;box-shadow:0 16px 24px rgba(122,20,48,.16);z-index:1}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--creme);padding:8px 0 16px;box-shadow:0 16px 24px rgba(112,23,47,.16);z-index:1}
   .menu.aberto .links{display:block}
-  .menu.aberto::after{display:none}
   .links ul{display:block}
   .menu li a{padding:14px 32px;font-size:14px}
   .capa .caixa{gap:84px;grid-template-columns:1fr 300px}
-  .seta{display:none}
-  .ad1,.ad3{right:-20px;width:54px}.bilhete{right:-8px;font-size:23px}
-  .provas{gap:6px}.selo{width:108px;height:108px}
+  .selo{padding-inline:18px}
   .capa-foto .falta{padding:16px 40px;font-size:13px}
-  .brilho{width:136px;height:136px;left:-66px}
-  .folha{padding:78px 34px 40px}
+  .brilho{width:112px;height:112px;left:-50px}.convite{padding-left:56px;font-size:17px}
+  .folha{padding:48px 34px 40px}
   .sobre-topo{grid-template-columns:220px 1fr;gap:36px}
   .destaques{grid-template-columns:1fr}
   .dest-txt{padding:60px 32px 44px}
@@ -344,30 +309,25 @@ input{cursor:text}
   .capa{padding:46px 0 84px}
   .capa .caixa{grid-template-columns:1fr;gap:56px}
   .capa-foto{width:min(82%,340px)}
-  .adesivo{display:none}
-  .brilho{left:-34px;bottom:30px}
+  .brilho{left:-28px;width:100px;height:100px}.convite{font-size:15px;padding-left:56px}
 
   .sobre-topo{grid-template-columns:1fr;gap:34px}
   .sobre-topo .polaroid{width:min(72%,250px);margin:auto}
   .dif{grid-template-columns:1fr}
-  .dif li{border-left:0;border-top:1.5px solid var(--vinho)}
-  .bilhetes{grid-template-columns:1fr;gap:40px;max-width:420px;margin-inline:auto}
+  .dif li{border-left:0;border-top:1px solid var(--nude)}
+  .bilhetes{grid-template-columns:1fr;gap:16px;max-width:420px;margin-inline:auto}
 }
 /* celular */
 @media (max-width:520px){
   .capa .acoes .btn{width:100%}
-  .provas{justify-content:space-between;gap:0}
-  .provas .selo{width:33%;max-width:114px;height:auto;aspect-ratio:1;padding:6px}
-  .provas .selo b{font-size:21px}
+  .provas .selo{flex:1;padding-inline:8px}
+  .provas .selo b{font-size:27px}
   .menu li a{padding-inline:16px}
   .sobre,.contato{padding-block:48px 64px}
   .sobre{padding-top:84px}
   .contato{padding-top:100px}
-  .ondas{--t:560px}.faixa-ondas{--t:460px;height:76px}
-  .bicho-dest{width:112px}.com-cerejas{gap:10px}.com-cerejas svg{width:36px}
-  .em-cima{right:24px}.em-cima.larga{width:104px}
-  .folha{padding:70px 20px 28px}
-  .furos{left:14px;right:14px}
+  .ondas{--t:560px}
+  .folha{padding:36px 20px 28px}
   .dest-txt{padding:52px 16px 36px}
   .dest-videos{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;gap:20px;padding:52px 16px 44px;scrollbar-width:none}
   .dest-videos::-webkit-scrollbar{display:none}
@@ -375,8 +335,7 @@ input{cursor:text}
   .dest-videos .polaroid:nth-child(1){flex-basis:78%}
   .resultado{right:-10px}
   .nichos{padding:56px 0 72px}
-  .nichos .caixa{width:calc(100% - 44px)}
-  .pagina{padding:24px 10px 6px;margin-top:92px}
+  .pagina{margin-top:44px;padding-top:32px}
   .setas button{width:44px;height:44px}
   .carrossel{--g:16px;margin-inline:-10px;padding-inline:12px;scroll-padding:0 12px}
   .carrossel .polaroid{flex-basis:78%}
@@ -384,21 +343,18 @@ input{cursor:text}
   .cont-topo .btn{width:100%}
   .orcamento,.duvidas{grid-template-columns:1fr}
   .duvidas li:nth-child(n){border-left:0}
-  .duvidas li+li{border-top:1.5px solid var(--vinho)}
+  .duvidas li+li{border-top:1px solid var(--nude)}
 }
 /* celular e telas de uma coluna: tudo centralizado */
 @media (max-width:760px){
   .capa-nome,.sobre-txt,.dif li,.dest-txt,.bilhetes li,.duvidas li{text-align:center}
   .capa-nome p,.sobre-txt p,.dest-txt p,.bilhetes .txt,.dif p,.duvidas p{margin-inline:auto;text-wrap:balance}
   .capa .provas,.capa .acoes,.fatos{justify-content:center}
-  .provas .selo span{max-width:72px;justify-self:center}
-  .bilhete{left:50%;right:auto;bottom:-78px;width:max-content;translate:-50% 0;text-align:center;font-size:24px}
-  .capa{padding-bottom:120px}
+  .selo:first-child{padding-left:8px}
   .sobre-txt{max-width:34em;margin:auto}
   .dest-txt{align-items:center;padding-inline:24px}
   .pag-topo{flex-direction:column;align-items:center;text-align:center;gap:14px}
   .aviso{text-align:center}
-  .em-cima{left:0;right:0;margin-inline:auto}
 }
 @media (max-width:520px){
   .dest-videos{padding-inline:12%;scroll-padding:0;gap:18px}
@@ -408,7 +364,7 @@ input{cursor:text}
   .orcamento{text-align:center}
   .orcamento input{text-align:center}
 }
-@media (min-width:961px) and (max-width:1140px){.seta{top:92px}.menu ul{gap:16px}.menu li a{letter-spacing:.03em}.menu nav{gap:16px}}
+@media (min-width:961px) and (max-width:1140px){.menu ul{gap:16px}.menu li a{letter-spacing:.03em}.menu nav{gap:16px}}
 @media (max-width:360px){.logo{font-size:19px;gap:4px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){
@@ -447,33 +403,14 @@ function montar(D) {
     esq: traco('<path d="M20 12H4M10 6l-6 6 6 6"/>'),
     dir: traco('<path d="M4 12h16M14 6l6 6-6 6"/>'),
     play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.8l14-8.500a1 1 0 000-1.600l-14-8.500A1 1 0 006 3.500z"/></svg>',
-    zap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 21l1.400-4.700A9 9 0 1112 21a9 9 0 01-4.400-1.200z"/><path fill="currentColor" d="M9.200 7.200c-.3-.6-1-.6-1.400-.2-1.300 1.200-1 3.200.9 5.500 2 2.400 4.400 3.700 6.200 3.300 1-.2 1.700-1 1.700-1.900 0-.3-.1-.5-.4-.6l-1.900-.9c-.3-.1-.6-.1-.8.2l-.6.8c-1.300-.5-2.500-1.600-3.100-2.800l.6-.8c.2-.2.2-.5.1-.7z"/></svg>',
-    estrela: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D2283A" d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z"/></svg>'
+    zap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 21l1.400-4.700A9 9 0 1112 21a9 9 0 01-4.400-1.200z"/><path fill="currentColor" d="M9.200 7.200c-.3-.6-1-.6-1.400-.2-1.300 1.200-1 3.200.9 5.500 2 2.400 4.400 3.700 6.200 3.300 1-.2 1.700-1 1.700-1.900 0-.3-.1-.5-.4-.6l-1.900-.9c-.3-.1-.6-.1-.8.2l-.6.8c-1.300-.5-2.500-1.600-3.100-2.800l.6-.8c.2-.2.2-.5.1-.7z"/></svg>'
   };
-  // forma de flor/carimbo: n ondinhas em volta de um círculo
-  const flor = (cor, n = 14) => {
-    const R = 88, p = i => { const a = i / n * 2 * Math.PI; return `${(100 + R * Math.cos(a)).toFixed(2)} ${(100 + R * Math.sin(a)).toFixed(2)}`; };
-    const r = (R * Math.sin(Math.PI / n) * 1.04).toFixed(2);
-    let d = `M${p(0)}`; for (let i = 1; i <= n; i++) d += `A${r} ${r} 0 0 1 ${p(i)}`;
-    return `<path d="${d}Z" fill="${cor}"/>`;
-  };
-  const LISTRA = '<defs><pattern id="listra" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#F9C9D6"/><rect width="13" height="26" fill="#FDE6EC"/></pattern></defs>';
-  const florSvg = (cor, n) => `<svg viewBox="0 0 200 200" aria-hidden="true">${flor(cor, n)}</svg>`;
-  const adesivo = (cl, vb, p) => `<svg class="adesivo ${cl}" viewBox="${vb}" aria-hidden="true"><g stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">${p}</g>${p}</svg>`;
-  const CEREJA = '<path fill="#7A1430" d="M52 4l5 3C46 19 63 34 64 50l-5 1C57 38 49 28 49 18 41 27 27 34 23 52l-5-1C21 30 42 22 52 4z"/><path fill="#D2283A" d="M20 44a16 16 0 100 32 16 16 0 000-32zM60 46a16 16 0 100 32 16 16 0 000-32z"/>';
-  const RAPOSA = '<path fill="#FF7324" d="M10 8L34 24Q50 19 66 24L90 8Q95 40 82 58 66 80 50 86 34 80 18 58 5 40 10 8z"/><path fill="#7A1430" d="M17 20L30 29 19 41zM83 20L70 29 81 41z"/><path fill="#FFFBF6" d="M13 48Q38 42 50 70 62 42 87 48 78 68 50 86 22 68 13 48z"/><circle cx="34" cy="49" r="4.5" fill="#7A1430"/><circle cx="66" cy="49" r="4.5" fill="#7A1430"/><circle cx="35.5" cy="47.500" r="1.600" fill="#fff" stroke="none"/><circle cx="67.500" cy="47.500" r="1.600" fill="#fff" stroke="none"/><circle cx="26" cy="60" r="5" fill="#F9C9D6"/><circle cx="74" cy="60" r="5" fill="#F9C9D6"/><path fill="#7A1430" d="M44 77q6-4 12 0-2 7-6 8-4-1-6-8z"/>';
-  // raposinha sentada com cerejas e raposinha dormindo
-  const SENTADA = `<path fill="#FF7324" d="M74 122C116 128 128 88 106 58 104 82 90 90 74 94z"/><path fill="#FFFBF6" d="M106 58C117 73 119 88 114 100 106 96 99 90 97 80 102 74 105 68 106 58z"/><path fill="#FF7324" d="M28 124C24 92 38 72 54 72 72 72 86 92 80 124z"/><path fill="#FFFBF6" d="M42 86Q54 78 66 86 68 104 54 112 40 104 42 86z"/><path fill="#7A1430" d="M28 124q0-11 11-11t11 11zM58 124q0-11 11-11t11 11z"/><g transform="translate(9 0) scale(.9)">${RAPOSA}</g><g transform="translate(38 84) scale(.4)">${CEREJA}</g>`;
-  const DORMINDO = `<path fill="#FF7324" d="M20 82C10 38 54 14 92 22 134 30 150 60 140 82z"/><path fill="#FFA25E" d="M140 82C146 50 104 44 78 60 62 70 66 82 78 82z"/><path fill="#FFFBF6" d="M98 51C88 53 82 57 78 60 62 70 66 82 78 82 90 80 96 66 98 51z"/><g transform="translate(2 24) scale(.68)">${RAPOSA.replace(/<circle cx="(34|66|35.5|67.500)"[^>]*>/g, "")}<path d="M28 50q6 6 12 0M60 50q6 6 12 0" fill="none" stroke="#7A1430" stroke-width="3.500"/></g>`;
-  // desenho solto (sem balançar), pra usar fora da capa
-  const solto = (cl, vb, p) => adesivo(cl, vb, p).replace('class="adesivo ', 'class="solto ');
-  const sentada = cl => solto(cl, "-6 -4 136 138", SENTADA), dormindo = cl => solto(cl, "-6 6 160 84", DORMINDO),
-    cereja = cl => solto(cl, "-8 -8 96 96", CEREJA), espia = cl => solto(cl, "-8 -4 116 102", RAPOSA);
-  const ADESIVOS =
-    adesivo("ad1", "-8 -8 76 116", '<g transform="rotate(10 30 50)"><path fill="#D2283A" d="M20 42V18Q32 2 40 6v36z"/><path fill="#FF8A3D" d="M17 40h26v18H17z"/><path fill="#7A1430" d="M12 56h36v36H12z"/></g>') +
-    adesivo("ad2", "-8 -8 76 76", '<path fill="#F48FB1" d="M30 0c3 19 11 27 30 30-19 3-27 11-30 30-3-19-11-27-30-30 19-3 27-11 30-30z"/>') +
-    adesivo("ad3", "-8 -8 96 96", CEREJA) +
-    adesivo("ad4", "-8 -4 116 102", RAPOSA);
+  const solto = (cl, vb, p) => `<svg class="solto ${cl}" viewBox="${vb}" aria-hidden="true"><g stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">${p}</g>${p}</svg>`;
+  const CEREJA = '<path fill="#70172F" d="M52 4l5 3C46 19 63 34 64 50l-5 1C57 38 49 28 49 18 41 27 27 34 23 52l-5-1C21 30 42 22 52 4z"/><path fill="#B95035" d="M20 44a16 16 0 100 32 16 16 0 000-32zM60 46a16 16 0 100 32 16 16 0 000-32z"/>';
+  const RAPOSA = '<path fill="#E98239" d="M10 8L34 24Q50 19 66 24L90 8Q95 40 82 58 66 80 50 86 34 80 18 58 5 40 10 8z"/><path fill="#70172F" d="M17 20L30 29 19 41zM83 20L70 29 81 41z"/><path fill="#FBF7F1" d="M13 48Q38 42 50 70 62 42 87 48 78 68 50 86 22 68 13 48z"/><circle cx="34" cy="49" r="4.5" fill="#70172F"/><circle cx="66" cy="49" r="4.5" fill="#70172F"/><circle cx="35.5" cy="47.500" r="1.600" fill="#fff" stroke="none"/><circle cx="67.500" cy="47.500" r="1.600" fill="#fff" stroke="none"/><circle cx="26" cy="60" r="5" fill="#D9B6A5"/><circle cx="74" cy="60" r="5" fill="#D9B6A5"/><path fill="#70172F" d="M44 77q6-4 12 0-2 7-6 8-4-1-6-8z"/>';
+  // raposinha sentada com cerejas
+  const SENTADA = `<path fill="#E98239" d="M74 122C116 128 128 88 106 58 104 82 90 90 74 94z"/><path fill="#FBF7F1" d="M106 58C117 73 119 88 114 100 106 96 99 90 97 80 102 74 105 68 106 58z"/><path fill="#E98239" d="M28 124C24 92 38 72 54 72 72 72 86 92 80 124z"/><path fill="#FBF7F1" d="M42 86Q54 78 66 86 68 104 54 112 40 104 42 86z"/><path fill="#70172F" d="M28 124q0-11 11-11t11 11zM58 124q0-11 11-11t11 11z"/><g transform="translate(9 0) scale(.9)">${RAPOSA}</g><g transform="translate(38 84) scale(.4)">${CEREJA}</g>`;
+  const sentada = cl => solto(cl, "-6 -4 136 138", SENTADA);
 
   /* ---------- lacunas, fotos e vídeos ---------- */
   const falta = (ico, dica, onde, on, cl = "") => `<span class="falta ${on ? "on" : ""} ${cl}">${ICO[ico]}<span>${esc(dica)}</span>${onde ? `<small>${esc(onde)}</small>` : ""}</span>`;
@@ -525,7 +462,7 @@ function montar(D) {
     txt: zap ? "Me chama no WhatsApp" : "Me manda um e-mail", ico: zap ? ICO.zap : ICO.email
   };
   const alvo = zap ? 'target="_blank" rel="noopener"' : "";
-  const btnFalar = `<a class="btn vermelho" data-falar href="${esc(falar.url)}" ${alvo}>${falar.ico}${falar.txt}</a>`;
+  const btnFalar = `<a class="btn cheio" data-falar href="${esc(falar.url)}" ${alvo}>${falar.ico}${falar.txt}</a>`;
   const insta = String(D.instagram || "").replace(/^.*instagram\.com\//, "").replace(/[@/\s]/g, "");
   const form = String(D.formspree || "").trim();
   const formUrl = form && (/^https?:/.test(form) ? form : "https://formspree.io/f/" + form);
@@ -534,37 +471,33 @@ function montar(D) {
   const link = (id, t) => `<li><a href="#${id}">${t}</a></li>`;
   const idioma = cl => `<div class="idioma ${cl}" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt-BR" title="Português">PT</button><button type="button" data-lang="en" lang="en" title="English">EN</button></div>`;
   const menu = `<header class="menu"><nav class="caixa" aria-label="Menu">
-    <a class="logo" href="#capa">${esc(D.nome)}${ICO.estrela}</a>${idioma("cel")}
+    <a class="logo" href="#capa">${esc(D.nome)}</a>${idioma("cel")}
     <button class="abre" type="button" aria-expanded="false" aria-controls="links" aria-label="Abrir menu">${ICO.menu}</button>
     <div class="links" id="links"><ul>${link("sobre", "Sobre mim")}${link("destaques", "Destaques")}${link("nichos", "Nichos")}</ul>
     <ul><li class="so-pc">${idioma("")}</li>${link("falam", (D.elogios || []).some(e => e.texto) ? "O que as marcas falam" : "O que esperar")}${link("contato", "Contato")}</ul></div></nav></header>`;
 
-  const cores = [["#FF8A3D", ""], ["#7A1430", "escuro"], ["#F9C9D6", ""]];
-  const provas = (D.provas || []).slice(0, 3).map((p, i) => `<li ${p.contaVideos ? "data-conta" : ""} class="selo ${p.numero ? cores[i][1] : "sem"}">${p.numero ? florSvg(cores[i][0]) : florSvg("url(#listra)").replace("<path", LISTRA + "<path")}<b>${p.numero ? esc(p.numero) : "nº?"}</b><span>${esc(p.rotulo)}</span></li>`).join("");
+  const provas = (D.provas || []).slice(0, 3).map(p => `<li ${p.contaVideos ? "data-conta" : ""} class="selo"><b>${p.numero ? esc(p.numero) : "nº?"}</b><span>${esc(p.rotulo)}</span></li>`).join("");
   const minimoSelo = 10; // com menos vídeos que isso, o selo mostra o texto fixo
 
-  const capa = `<section class="capa quadriculado" id="capa"><div class="caixa">
+  const capa = `<section class="capa" id="capa"><div class="caixa">
     <div class="capa-nome">
       <h1 aria-label="${esc(D.nome)}" style="--letras:${String(D.nome).length}"><span aria-hidden="true">${esc(D.nome).replace(/i(?=[^i]*$)/, `<span class="pingo">ı${solto("", "-8 -8 96 96", CEREJA)}</span>`)}</span></h1>
       <p class="papel-de">${esc(D.frase)}</p>
       <p class="segmentos">${String(D.nichosResumo).split("•").map(n => esc(n.trim()).replace(/ /g, "&nbsp;")).join(" • ")}</p>
       <p class="fecho">${esc(D.fecho)}</p>
       <ul class="provas">${provas}</ul>
-      <div class="acoes"><a class="btn laranja" href="#destaques">Ver meus melhores vídeos</a><a class="btn branco" href="#contato">Falar comigo</a></div>
-      <svg class="seta" viewBox="0 0 150 90" fill="none" stroke="#D2283A" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 70C28 84 62 78 66 52 69 32 46 28 45 46c-1 24 48 22 92-14"/><path d="M116 29l22 2-8 21"/></svg>
+      <div class="acoes"><a class="btn cheio" href="#destaques">Ver meus melhores vídeos</a><a class="btn" href="#contato">Falar comigo</a></div>
     </div>
     <div class="capa-foto">
-      <div class="polaroid"><i class="fita verm f1"></i><i class="fita f2"></i>
+      <div class="polaroid"><i class="fita meio"></i>
         ${foto(D.fotoCapa, `Retrato de ${D.nome}`, "Retrato com rosto, luz natural e ambiente real. Sem selfie: a capa mostra o seu nível", "midia/capa.jpg")}
-        <p class="etiqueta">Vídeos feitos por: <b>${esc(D.nome)}</b></p>
+        <p class="convite mao">Me chame para sua marca brilhar</p>
       </div>
-      <div class="brilho" role="img" aria-label="Selo Brilho: ${esc(D.nome)} UGC"><svg viewBox="0 0 200 200" aria-hidden="true">${flor("#7A1430", 16)}<defs><path id="volta" d="M100 100m-65 0a65 65 0 11130 0a65 65 0 11-130 0"/></defs><text><textPath href="#volta" textLength="398" lengthAdjust="spacing">BRILHO ♥\uFE0E ${esc(String(D.nome).toUpperCase())} ♥\uFE0E UGC ♥\uFE0E </textPath></text></svg><i aria-hidden="true">🍒</i></div>
-      <p class="bilhete mao">me chame para<br>sua marca brilhar ✦</p>
-      ${ADESIVOS}
+      <div class="brilho" role="img" aria-label="Selo Brilho: ${esc(D.nome)} UGC"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#70172F"/><defs><path id="volta" d="M100 100m-65 0a65 65 0 11130 0a65 65 0 11-130 0"/></defs><text><textPath href="#volta" textLength="398" lengthAdjust="spacing">BRILHO • ${esc(String(D.nome).toUpperCase())} • UGC • </textPath></text></svg>${solto("", "0 0 80 82", CEREJA)}</div>
     </div></div></section>`;
 
   const dicasSobre = ["Conte quem você é e onde mora", "Conte aqui a sua rotina, em uma ou duas frases", "Conte por que as marcas do seu nicho combinam com você"];
-  const sobre = `<section class="sobre" id="sobre"><div class="caixa sobre-caixa">${solto("raposa-espia", "-8 -4 116 102", RAPOSA)}<div class="folha"><i class="furos"></i>
+  const sobre = `<section class="sobre" id="sobre"><div class="caixa sobre-caixa">${solto("raposa-espia", "-8 -4 116 102", RAPOSA)}<div class="folha">
     <div class="sobre-topo"><div class="polaroid"><i class="fita meio"></i>${foto(D.fotoSobre, `${D.nome} no dia a dia`, "Você no dia a dia: em casa, gravando ou usando um produto", "midia/sobre.jpg", true)}</div>
       <div class="sobre-txt"><h2>Sobre mim</h2>${(D.sobreTexto || []).map((t, i) => t ? `<p ${i === 0 ? 'class="ola"' : ""}>${esc(t)}</p>` : falta("lapis", dicasSobre[i] || "Escreva aqui", "", true, "nota-falta")).join("")}<ul class="fatos">${(D.sobreFatos || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></div>
     <h3 class="processo">${esc(D.processoTitulo)}</h3>
@@ -579,23 +512,23 @@ function montar(D) {
 
   const dest = [0, 1, 2].map(i => {
     const v = (D.destaques || [])[i] || {}, t = v.titulo || `Destaque ${i + 1}`;
-    return `<figure class="polaroid"><i class="fita meio ${i === 0 ? "verm" : ""}"></i>
+    return `<figure class="polaroid">
       ${video(v, t, "Os melhores na frente, não os mais recentes", `midia/destaques/${i + 1}.mp4`, i === 0)}
-      ${v.res ? `<div class="selo resultado">${florSvg("#D2283A")}<b>${esc(v.res)}</b></div>` : ""}
+      ${v.res ? `<div class="resultado"><b>${esc(v.res)}</b></div>` : ""}
       <figcaption><span class="mao legenda">${esc(t)}</span><span class="ficha">${esc(v.nicho || "nicho")} · ${esc(v.formato || "formato")}</span></figcaption></figure>`;
   }).join("");
-  const destaques = `<section class="destaques" id="destaques"><div class="dest-txt"><h2>Meus melhores vídeos</h2><p>Três vídeos pra você sentir o meu estilo. Toque em um pra assistir com som.</p><a class="btn vermelho" href="#nichos">Ver conteúdo por nichos</a>${sentada("bicho-dest")}</div>
-    <div class="listras dest-videos">${dest}</div></section><div class="xadrez" aria-hidden="true"></div>`;
+  const destaques = `<section class="destaques" id="destaques"><div class="dest-txt"><h2>Meus melhores vídeos</h2><p>Três vídeos pra você sentir o meu estilo. Toque em um pra assistir com som.</p><a class="btn cheio" href="#nichos">Ver conteúdo por nichos</a></div>
+    <div class="fundo-nude dest-videos">${dest}</div></section>`;
 
   const nichos = (D.nichos || []).map((n, i) => {
     const id = slug(n.nome), lista = [...(n.videos || [])];
     while (lista.length < 3) lista.push({});
-    return `<article class="pagina" id="nicho-${id}" data-slug="${id}">${[dormindo("em-cima larga"), cereja("em-cima"), espia("em-cima espia"), cereja("em-cima"), dormindo("em-cima larga")][i % 5]}<div class="pag-topo"><div><span class="tag">página ${String(i + 1).padStart(2, "0")}</span><h3>${esc(n.nome)}</h3><p class="mao conta"></p></div>
+    return `<article class="pagina" id="nicho-${id}" data-slug="${id}"><div class="pag-topo"><div><span class="tag">página ${String(i + 1).padStart(2, "0")}</span><h3>${esc(n.nome)}</h3><p class="mao conta"></p></div>
       <div class="setas"><button type="button" data-anda="-1" aria-label="Vídeos anteriores de ${esc(n.nome)}">${ICO.esq}</button><button type="button" data-anda="1" aria-label="Próximos vídeos de ${esc(n.nome)}">${ICO.dir}</button></div></div>
       <p class="aviso">mínimo 3 vídeos: com menos, tire o nicho</p>
       <div class="carrossel">${lista.map((v, j) => {
         const t = v.titulo || `${n.nome} ${j + 1}`;
-        return `<figure class="polaroid"><i class="fita meio ${j % 2 ? "verm" : ""}"></i>${video(v, t, `Vídeo vertical de ${n.nome}, em .mp4`, v.video || `midia/nichos/${id}/${j + 1}.mp4`)}<figcaption><span class="mao legenda">${esc(t)}</span>${v.formato ? `<span class="ficha">${esc(v.formato)}</span>` : ""}</figcaption></figure>`;
+        return `<figure class="polaroid">${video(v, t, `Vídeo vertical de ${n.nome}, em .mp4`, v.video || `midia/nichos/${id}/${j + 1}.mp4`)}<figcaption><span class="mao legenda">${esc(t)}</span>${v.formato ? `<span class="ficha">${esc(v.formato)}</span>` : ""}</figcaption></figure>`;
       }).join("")}</div></article>`;
   }).join("");
   const secNichos = `<section class="nichos" id="nichos"><div class="caixa"><div class="nichos-topo"><span class="tag">Conteúdo por nichos</span><h2>Ache o vídeo do seu nicho</h2>
@@ -604,9 +537,9 @@ function montar(D) {
   // com depoimento real, mostra os depoimentos; sem nenhum, mostra as promessas
   const reais = (D.elogios || []).filter(e => e.texto), temElogio = reais.length > 0;
   const notas = temElogio
-    ? reais.slice(0, 3).map(e => `<li><i class="fita meio"></i><p class="txt">“${esc(e.texto)}”</p><p><span class="mao marca">${esc(e.marca)}</span><small>${esc(e.detalhe)}</small></p></li>`)
-    : (D.promessas || []).slice(0, 3).map(c => `<li><i class="fita meio"></i><h3 class="mao marca">${esc(c.titulo)}</h3><p class="txt">${esc(c.texto)}</p></li>`);
-  const falam = `<section class="falam quadriculado" id="falam"><div class="caixa"><div class="com-cerejas">${cereja("")}<h2>${temElogio ? "O que as marcas falam" : "O que sua marca pode esperar"}</h2>${cereja("")}</div><ul class="bilhetes" style="--q:${notas.length}">${notas.join("")}</ul>
+    ? reais.slice(0, 3).map(e => `<li><p class="txt">“${esc(e.texto)}”</p><p><span class="mao marca">${esc(e.marca)}</span><small>${esc(e.detalhe)}</small></p></li>`)
+    : (D.promessas || []).slice(0, 3).map(c => `<li><h3 class="mao marca">${esc(c.titulo)}</h3><p class="txt">${esc(c.texto)}</p></li>`);
+  const falam = `<section class="falam" id="falam"><div class="caixa"><h2>${temElogio ? "O que as marcas falam" : "O que sua marca pode esperar"}</h2><ul class="bilhetes" style="--q:${notas.length}">${notas.join("")}</ul>
     ${marcas.length ? `<div class="atendidas"><h3>Marcas que já atendi</h3><ul>${marcas.map(m => `<li>${esc(m.nome)}</li>`).join("")}</ul></div>` : ""}</div></section>`;
 
   const campo = (nome, frase, ex, extra = "") => `<label ${nome === "whatsapp" ? 'class="largo"' : ""}><span class="mao">${frase}</span><input name="${nome}" required placeholder="${ex}" ${extra}></label>`;
@@ -615,16 +548,16 @@ function montar(D) {
     ${campo("produto", "Quero vídeos do produto", "o que você vende")}${campo("prazo", "e preciso deles até", "ex.: fim do mês")}
     ${campo("whatsapp", "Me chama no WhatsApp", "(11) 90000-0000", 'type="tel" inputmode="tel" autocomplete="tel"')}
     <input class="pote" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn laranja largo" type="submit">Pedir orçamento</button><div class="largo" role="alert"></div></form>` : "";
-  const contato = `<section class="contato ondas" id="contato"><div class="caixa sobre-caixa cont-caixa">${sentada("bicho-cont")}${cereja("cereja-cont")}<div class="folha"><i class="furos"></i>
-    <div class="cont-topo"><p class="mao">bora trabalhar juntos?</p><h2>Seu produto merece um vídeo que brilha ✦</h2>
-    <div class="acoes">${btnFalar}${insta ? `<a class="btn branco" href="https://www.instagram.com/${esc(insta)}/" target="_blank" rel="noopener">${ICO.insta}Ver meu Instagram</a>` : ""}</div></div>
+    <button class="btn cheio largo" type="submit">Pedir orçamento</button><div class="largo" role="alert"></div></form>` : "";
+  const contato = `<section class="contato ondas" id="contato"><div class="caixa sobre-caixa cont-caixa">${sentada("bicho-cont")}<div class="folha">
+    <div class="cont-topo"><p class="mao">bora trabalhar juntos?</p><h2>Seu produto merece um vídeo que brilha</h2>
+    <div class="acoes">${btnFalar}${insta ? `<a class="btn" href="https://www.instagram.com/${esc(insta)}/" target="_blank" rel="noopener">${ICO.insta}Ver meu Instagram</a>` : ""}</div></div>
     ${formulario}
     <ul class="tabela duvidas">${(D.duvidas || []).map(d => `<li><h3>${esc(d.pergunta)}</h3>${d.resposta ? `<p>${esc(d.resposta)}</p>` : falta("lapis", d.dica || "Escreva aqui a sua resposta", "", true, "nota-falta")}</li>`).join("")}</ul></div></div></section>`;
-  const rodape = `<footer class="rodape"><b>${esc(D.nome)}</b>${esc(D.rodape)}<div class="mascotes">${solto("", "-8 -4 116 102", RAPOSA)}<p class="mao">feito com brilho ✦</p>${solto("", "-8 -8 96 96", CEREJA)}</div></footer>`;
+  const rodape = `<footer class="rodape"><b>${esc(D.nome)}</b>${esc(D.rodape)}<p class="mao">feito com brilho</p></footer>`;
   const fixo = `<a class="fixo" data-falar href="${esc(falar.url)}" ${alvo} aria-label="${falar.txt}">${falar.ico}</a>`;
 
-  $("#pagina").innerHTML = menu + `<main>${capa}${sobre}<div class="ondas faixa-ondas" aria-hidden="true"></div>${faixa}${destaques}${secNichos}${falam}${contato}</main>` + rodape + fixo;
+  $("#pagina").innerHTML = menu + `<main>${capa}${sobre}${faixa}${destaques}${secNichos}${falam}${contato}</main>` + rodape + fixo;
   document.title = `${D.nome} | portfólio UGC`;
 
   /* ---------- idioma PT / EN ---------- */
@@ -823,7 +756,7 @@ const DADOS = {
   umami: "61e37e6a-05dc-42de-bbb8-73a0811f78d1",   // seu Website ID do Umami. Vazio = sem métricas
 
   // textos da capa, na ordem em que aparecem embaixo do seu nome
-  frase: "Criação de vídeos autênticos e estratégicos para marcas de:",      // em vermelho
+  frase: "Criação de vídeos autênticos e estratégicos para marcas de:",      // em terracota
   nichosResumo: "BELEZA E CABELO • MODA • CASA E DECORAÇÃO • FITNESS • TECNOLOGIA",
   fecho: "Conteúdo que gera desejo e impulsiona vendas.",
 
@@ -843,13 +776,13 @@ const DADOS = {
 
   // cada linha é um parágrafo do Sobre mim
   sobreTexto: [
-    "Olá, eu sou a Thalia!",                  // a primeira linha aparece maior, em vermelho
+    "Olá, eu sou a Thalia!",                  // a primeira linha aparece maior, em terracota
     "Sou UGC Creator, ruiva e de Suzano/SP. Crio conteúdos autênticos, com linguagem natural, estética cuidadosa e o produto em situações reais de uso, para que o público se identifique e confie na sua marca.",
     "No cabelo, no look do dia, em casa, no treino ou na rotina com tecnologia, eu mostro como a sua marca cabe no cotidiano de quem compra.",
     "Cuido de tudo, da ideia à edição, pra você receber um conteúdo com verdade, personalidade e vontade de comprar."
   ],
   // etiquetas curtinhas embaixo do texto
-  sobreFatos: ["🦊 ruiva", "📍 Suzano/SP", "🎬 da ideia à edição"],
+  sobreFatos: ["Ruiva", "Suzano/SP", "Da ideia à edição"],
 
   // o seu processo, na tabelinha do Sobre mim (a numeração 01, 02, 03 entra sozinha)
   processoTitulo: "Meu processo criativo",
@@ -954,16 +887,14 @@ const INGLES = {
   "dias para entrega": "days to deliver",
   "Ver meus melhores vídeos": "Watch my best videos",
   "Falar comigo": "Get in touch",
-  "Vídeos feitos por:": "Videos made by:",
-  "me chame para": "message me and let",
-  "sua marca brilhar ✦": "your brand shine ✦",
+  "Me chame para sua marca brilhar": "Message me and let your brand shine",
   "Olá, eu sou a Thalia!": "Hi, I'm Thalia!",
   "Sou UGC Creator, ruiva e de Suzano/SP. Crio conteúdos autênticos, com linguagem natural, estética cuidadosa e o produto em situações reais de uso, para que o público se identifique e confie na sua marca.": "I'm a UGC creator and a redhead from Suzano, São Paulo, Brazil. I create authentic content with natural language, careful aesthetics and your product in real-life situations, so people can relate to your brand and trust it.",
   "No cabelo, no look do dia, em casa, no treino ou na rotina com tecnologia, eu mostro como a sua marca cabe no cotidiano de quem compra.": "Whether it's hair, outfits, home, workouts or everyday tech, I show how your brand fits into your customers' daily lives.",
   "Cuido de tudo, da ideia à edição, pra você receber um conteúdo com verdade, personalidade e vontade de comprar.": "I take care of everything, from idea to final edit, so you get content that feels real, has personality and makes people want to buy.",
-  "🦊 ruiva": "🦊 redhead",
-  "📍 Suzano/SP": "📍 São Paulo, Brazil",
-  "🎬 da ideia à edição": "🎬 from idea to edit",
+  "Ruiva": "Redhead",
+  "Suzano/SP": "São Paulo, Brazil",
+  "Da ideia à edição": "From idea to edit",
   "Meu processo criativo": "My creative process",
   "Estratégia antes da câmera": "Strategy before the camera",
   "Não começo pelo produto. Começo pelo consumidor: entendo suas necessidades, desejos e o que o faria escolher sua marca.": "I don't start with the product. I start with the customer: what they need, what they want and what would make them choose your brand.",
@@ -994,7 +925,7 @@ const INGLES = {
   "Editado, com gancho forte e som tratado, pra postar ou anunciar.": "Edited, with a strong hook and polished audio, ready to post or run as an ad.",
   "Marcas que já atendi": "Brands I've worked with",
   "bora trabalhar juntos?": "shall we work together?",
-  "Seu produto merece um vídeo que brilha ✦": "Your product deserves a video that shines ✦",
+  "Seu produto merece um vídeo que brilha": "Your product deserves a video that shines",
   "Me manda um e-mail": "Send me an email",
   "Me chama no WhatsApp": "Message me on WhatsApp",
   "Ver meu Instagram": "See my Instagram",
@@ -1007,7 +938,7 @@ const INGLES = {
   "Qual o prazo?": "What's the turnaround?",
   "Até 15 dias, contados da chegada do produto e da aprovação do roteiro. Dependendo da complexidade do conteúdo, a entrega pode acontecer antes.": "Up to 15 days from product arrival and script approval. Depending on how complex the content is, delivery may be sooner.",
   "UGC creator · Suzano/SP": "UGC creator · São Paulo, Brazil",
-  "feito com brilho ✦": "made with sparkle ✦",
+  "feito com brilho": "made with sparkle",
   "Oi! Meu nome é": "Hi! My name is",
   "e eu falo pela empresa": "and I represent",
   "Quero vídeos do produto": "I'd like videos for",
