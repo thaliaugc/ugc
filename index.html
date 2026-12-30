@@ -11,7 +11,7 @@
      Exemplo: https://thalialira.vercel.app/midia/capa.jpg -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thalia Lira">
-<meta property="og:description" content="Conteúdo que gera desejo e impulsiona vendas.">
+<meta property="og:description" content="Seu produto em cena, com verdade para conquistar e intenção para vender.">
 <meta property="og:url" content="https://thaliaugc.github.io/ugc/">
 <meta property="og:image" content="https://thaliaugc.github.io/ugc/midia/capa.jpg">
 
@@ -110,12 +110,13 @@ input{cursor:text}
 .papel-de{font:italic 400 clamp(20px,1.9vw,25px)/1.35 var(--serifa);color:var(--terracota);max-width:16em;text-wrap:balance}
 .segmentos{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1.6;text-wrap:balance}
 .fecho{margin-top:10px;max-width:36em}
-.provas{display:flex;margin:30px 0 32px}
-.selo{padding:2px 28px;border-left:1px solid var(--nude)}
-.selo:first-child{padding-left:0;border:0}
+.provas{display:flex;gap:18px;margin:32px 0 34px;padding:5px}
+.selo{width:126px;height:126px;flex:none;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center;padding:12px;background:var(--vinho);color:var(--creme);outline:1px solid var(--terracota);outline-offset:4px}
+.selo:nth-child(2){background:var(--terracota);color:#fff}
+.selo:nth-child(3){background:var(--nude);color:var(--vinho)}
 .selo b,.selo span{display:block}
-.selo b{font:400 32px/1 var(--serifa);font-variant-numeric:lining-nums;white-space:nowrap;color:var(--terracota)}
-.selo span{font-size:13px;line-height:1.35;font-weight:500;margin-top:8px}
+.selo b{font:400 29px/1 var(--serifa);font-variant-numeric:lining-nums;white-space:nowrap}
+.selo span{font-size:12px;line-height:1.25;font-weight:700;margin-top:6px;max-width:88px}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .capa-foto{position:relative;width:min(100%,400px);justify-self:center}
 .capa-foto .polaroid{transform:rotate(1.5deg);padding:14px}
@@ -127,6 +128,31 @@ input{cursor:text}
 .brilho text{font:500 16px var(--texto);fill:var(--creme)}
 .brilho .solto{position:absolute;inset:0;margin:auto;width:42px;height:42px;animation:none;filter:none}
 @keyframes girar{to{transform:rotate(360deg)}}
+
+/* enfeites: estampa ondulada entre seções, brilhos, cerejas e raposinhas */
+.faixa-ondas{--t:620px;height:84px}
+.capa-foto{isolation:isolate}
+.capa-foto::before{content:"";position:absolute;z-index:-1;width:108%;aspect-ratio:1;border-radius:50%;background:var(--nudeclaro);right:-26%;top:-9%}
+.faisca{position:absolute;z-index:3;width:30px;pointer-events:none}
+.faisca.f-a{left:-34px;top:64px;width:36px}
+.faisca.f-b{right:-30px;bottom:110px;width:26px}
+.cereja-foto{position:absolute;z-index:3;width:62px;right:-34px;top:120px;transform:rotate(12deg)}
+.titulo{display:flex;align-items:center;justify-content:center;gap:18px}
+.titulo .solto{width:30px;flex:none}
+.titulo .cereja-t{width:44px}
+.titulo .cereja-t:last-child{transform:scaleX(-1)}
+.nichos-topo .titulo{margin:14px 0 22px}
+.nichos-topo .titulo h2{margin:0}
+.pagina{position:relative}
+.enfeite-pag{position:absolute;right:130px;bottom:auto;top:-1px;width:74px;transform:translateY(-100%)}
+.enfeite-pag.c{width:52px;transform:translateY(-52%) rotate(10deg)}
+.dest-txt .enfeites{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.dest-txt .enfeites .raposa-sentada{width:118px}
+.dest-txt .enfeites .solto:last-child{width:28px;margin-bottom:56px}
+.cereja-cont{position:absolute;z-index:1;width:66px;right:calc(50% - 480px);top:-28px;transform:rotate(12deg)}
+.mascotes{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px}
+.mascotes .solto{width:40px}
+.mascotes .mao{margin:0;white-space:nowrap}
 
 /* cartão claro sobre fundo escuro */
 .folha{position:relative;background:var(--creme);border-radius:4px;padding:64px 60px 56px}
@@ -221,7 +247,7 @@ input{cursor:text}
 .falam{padding:84px 0 92px;background:var(--nudeclaro)}
 .falam h2{text-align:center}
 .bilhetes{display:grid;grid-template-columns:repeat(var(--q,3),1fr);gap:32px;margin:52px auto 0;max-width:calc(var(--q,3)*374px)}
-.bilhetes li{padding:30px 28px;background:var(--papel);border-top:3px solid var(--terracota);display:flex;flex-direction:column;gap:12px}
+.bilhetes li{position:relative;padding:34px 28px 30px;background:var(--papel);border-top:3px solid var(--terracota);display:flex;flex-direction:column;gap:12px}
 .bilhetes li:nth-child(2){border-color:var(--laranja)}
 .bilhetes li:nth-child(3){border-color:var(--vinho)}
 .bilhetes .txt{flex:1;font-size:16px}
@@ -279,7 +305,7 @@ input{cursor:text}
 /* computador menor */
 @media (min-width:1200px){.capa h1{font-size:min(calc(212cqw/var(--letras)),124px)}.destaques{grid-template-columns:1fr 1fr}}
 @media (max-width:1240px){.capa .caixa{gap:88px}}
-@media (max-width:1000px){.bicho-cont{left:24px;width:80px}}
+@media (max-width:1000px){.bicho-cont{left:24px;width:80px}.cereja-cont{right:10px;width:54px}.enfeite-pag{display:none}}
 /* tablet */
 @media (max-width:960px){
   .menu nav{grid-template-columns:73px 1fr 73px;gap:0}
@@ -293,7 +319,7 @@ input{cursor:text}
   .links ul{display:block}
   .menu li a{padding:14px 32px;font-size:14px}
   .capa .caixa{gap:84px;grid-template-columns:1fr 300px}
-  .selo{padding-inline:18px}
+  .provas{gap:12px}.selo{width:108px;height:108px}.selo b{font-size:25px}
   .capa-foto .falta{padding:16px 40px;font-size:13px}
   .brilho{width:112px;height:112px;left:-50px}.convite{padding-left:56px;font-size:17px}
   .folha{padding:48px 34px 40px}
@@ -309,6 +335,11 @@ input{cursor:text}
   .capa{padding:46px 0 84px}
   .capa .caixa{grid-template-columns:1fr;gap:56px}
   .capa-foto{width:min(82%,340px)}
+  .faisca.f-a{left:-14px}.faisca.f-b{right:-12px}.cereja-foto{right:-16px;width:48px}
+  .capa-foto::before{right:-9%;width:112%}
+  .titulo{gap:10px}.titulo .solto{width:22px}.titulo .cereja-t{width:32px}
+  .enfeite-pag{display:none}
+  .dest-txt .enfeites{justify-content:center}.cereja-cont{right:8px;width:52px}
   .brilho{left:-28px;width:100px;height:100px}.convite{font-size:15px;padding-left:56px}
 
   .sobre-topo{grid-template-columns:1fr;gap:34px}
@@ -320,13 +351,13 @@ input{cursor:text}
 /* celular */
 @media (max-width:520px){
   .capa .acoes .btn{width:100%}
-  .provas .selo{flex:1;padding-inline:8px}
-  .provas .selo b{font-size:27px}
+  .provas{gap:12px}.provas .selo{flex:1;width:auto;height:auto;max-width:118px;aspect-ratio:1;padding:4px}
+  .provas .selo b{font-size:23px}
   .menu li a{padding-inline:16px}
   .sobre,.contato{padding-block:48px 64px}
   .sobre{padding-top:84px}
   .contato{padding-top:100px}
-  .ondas{--t:560px}
+  .ondas{--t:560px}.faixa-ondas{--t:460px;height:64px}
   .folha{padding:36px 20px 28px}
   .dest-txt{padding:52px 16px 36px}
   .dest-videos{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;gap:20px;padding:52px 16px 44px;scrollbar-width:none}
@@ -350,7 +381,6 @@ input{cursor:text}
   .capa-nome,.sobre-txt,.dif li,.dest-txt,.bilhetes li,.duvidas li{text-align:center}
   .capa-nome p,.sobre-txt p,.dest-txt p,.bilhetes .txt,.dif p,.duvidas p{margin-inline:auto;text-wrap:balance}
   .capa .provas,.capa .acoes,.fatos{justify-content:center}
-  .selo:first-child{padding-left:8px}
   .sobre-txt{max-width:34em;margin:auto}
   .dest-txt{align-items:center;padding-inline:24px}
   .pag-topo{flex-direction:column;align-items:center;text-align:center;gap:14px}
@@ -411,6 +441,9 @@ function montar(D) {
   // raposinha sentada com cerejas
   const SENTADA = `<path fill="#E98239" d="M74 122C116 128 128 88 106 58 104 82 90 90 74 94z"/><path fill="#FBF7F1" d="M106 58C117 73 119 88 114 100 106 96 99 90 97 80 102 74 105 68 106 58z"/><path fill="#E98239" d="M28 124C24 92 38 72 54 72 72 72 86 92 80 124z"/><path fill="#FBF7F1" d="M42 86Q54 78 66 86 68 104 54 112 40 104 42 86z"/><path fill="#70172F" d="M28 124q0-11 11-11t11 11zM58 124q0-11 11-11t11 11z"/><g transform="translate(9 0) scale(.9)">${RAPOSA}</g><g transform="translate(38 84) scale(.4)">${CEREJA}</g>`;
   const sentada = cl => solto(cl, "-6 -4 136 138", SENTADA);
+  const cereja = cl => solto(cl, "-8 -8 96 96", CEREJA);
+  const faisca = (cl, cor = "#E98239") => solto(cl, "-8 -8 76 76", `<path fill="${cor}" d="M30 0c3 19 11 27 30 30-19 3-27 11-30 30-3-19-11-27-30-30 19-3 27-11 30-30z"/>`);
+  const ondas = '<div class="ondas faixa-ondas" aria-hidden="true"></div>';
 
   /* ---------- lacunas, fotos e vídeos ---------- */
   const falta = (ico, dica, onde, on, cl = "") => `<span class="falta ${on ? "on" : ""} ${cl}">${ICO[ico]}<span>${esc(dica)}</span>${onde ? `<small>${esc(onde)}</small>` : ""}</span>`;
@@ -493,6 +526,7 @@ function montar(D) {
         ${foto(D.fotoCapa, `Retrato de ${D.nome}`, "Retrato com rosto, luz natural e ambiente real. Sem selfie: a capa mostra o seu nível", "midia/capa.jpg")}
         <p class="convite mao">Me chame para sua marca brilhar</p>
       </div>
+      ${faisca("faisca f-a")}${faisca("faisca f-b", "#B95035")}${cereja("cereja-foto")}
       <div class="brilho" role="img" aria-label="Selo Brilho: ${esc(D.nome)} UGC"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#70172F"/><defs><path id="volta" d="M100 100m-65 0a65 65 0 11130 0a65 65 0 11-130 0"/></defs><text><textPath href="#volta" textLength="398" lengthAdjust="spacing">BRILHO • ${esc(String(D.nome).toUpperCase())} • UGC • </textPath></text></svg>${solto("", "0 0 80 82", CEREJA)}</div>
     </div></div></section>`;
 
@@ -512,18 +546,18 @@ function montar(D) {
 
   const dest = [0, 1, 2].map(i => {
     const v = (D.destaques || [])[i] || {}, t = v.titulo || `Destaque ${i + 1}`;
-    return `<figure class="polaroid">
+    return `<figure class="polaroid">${i === 0 ? '<i class="fita meio"></i>' : ""}
       ${video(v, t, "Os melhores na frente, não os mais recentes", `midia/destaques/${i + 1}.mp4`, i === 0)}
       ${v.res ? `<div class="resultado"><b>${esc(v.res)}</b></div>` : ""}
       <figcaption><span class="mao legenda">${esc(t)}</span><span class="ficha">${esc(v.nicho || "nicho")} · ${esc(v.formato || "formato")}</span></figcaption></figure>`;
   }).join("");
-  const destaques = `<section class="destaques" id="destaques"><div class="dest-txt"><h2>Meus melhores vídeos</h2><p>Três vídeos pra você sentir o meu estilo. Toque em um pra assistir com som.</p><a class="btn cheio" href="#nichos">Ver conteúdo por nichos</a></div>
+  const destaques = `<section class="destaques" id="destaques"><div class="dest-txt"><h2>Meus melhores vídeos</h2><p>Três vídeos pra você sentir o meu estilo. Toque em um pra assistir com som.</p><a class="btn cheio" href="#nichos">Ver conteúdo por nichos</a><div class="enfeites">${sentada("raposa-sentada")}${faisca("")}</div></div>
     <div class="fundo-nude dest-videos">${dest}</div></section>`;
 
   const nichos = (D.nichos || []).map((n, i) => {
     const id = slug(n.nome), lista = [...(n.videos || [])];
     while (lista.length < 3) lista.push({});
-    return `<article class="pagina" id="nicho-${id}" data-slug="${id}"><div class="pag-topo"><div><span class="tag">página ${String(i + 1).padStart(2, "0")}</span><h3>${esc(n.nome)}</h3><p class="mao conta"></p></div>
+    return `<article class="pagina" id="nicho-${id}" data-slug="${id}">${[solto("enfeite-pag", "-8 -4 116 102", RAPOSA), cereja("enfeite-pag c")][i % 2]}<div class="pag-topo"><div><span class="tag">página ${String(i + 1).padStart(2, "0")}</span><h3>${esc(n.nome)}</h3><p class="mao conta"></p></div>
       <div class="setas"><button type="button" data-anda="-1" aria-label="Vídeos anteriores de ${esc(n.nome)}">${ICO.esq}</button><button type="button" data-anda="1" aria-label="Próximos vídeos de ${esc(n.nome)}">${ICO.dir}</button></div></div>
       <p class="aviso">mínimo 3 vídeos: com menos, tire o nicho</p>
       <div class="carrossel">${lista.map((v, j) => {
@@ -531,15 +565,15 @@ function montar(D) {
         return `<figure class="polaroid">${video(v, t, `Vídeo vertical de ${n.nome}, em .mp4`, v.video || `midia/nichos/${id}/${j + 1}.mp4`)}<figcaption><span class="mao legenda">${esc(t)}</span>${v.formato ? `<span class="ficha">${esc(v.formato)}</span>` : ""}</figcaption></figure>`;
       }).join("")}</div></article>`;
   }).join("");
-  const secNichos = `<section class="nichos" id="nichos"><div class="caixa"><div class="nichos-topo"><span class="tag">Conteúdo por nichos</span><h2>Ache o vídeo do seu nicho</h2>
+  const secNichos = `<section class="nichos" id="nichos"><div class="caixa"><div class="nichos-topo"><span class="tag">Conteúdo por nichos</span><div class="titulo">${faisca("")}<h2>Ache o vídeo do seu nicho</h2>${faisca("")}</div>
     <ul class="atalhos">${(D.nichos || []).map(n => `<li><a href="#nicho-${slug(n.nome)}">${esc(n.nome)}</a></li>`).join("")}</ul></div>${nichos}</div></section>`;
 
   // com depoimento real, mostra os depoimentos; sem nenhum, mostra as promessas
   const reais = (D.elogios || []).filter(e => e.texto), temElogio = reais.length > 0;
   const notas = temElogio
     ? reais.slice(0, 3).map(e => `<li><p class="txt">“${esc(e.texto)}”</p><p><span class="mao marca">${esc(e.marca)}</span><small>${esc(e.detalhe)}</small></p></li>`)
-    : (D.promessas || []).slice(0, 3).map(c => `<li><h3 class="mao marca">${esc(c.titulo)}</h3><p class="txt">${esc(c.texto)}</p></li>`);
-  const falam = `<section class="falam" id="falam"><div class="caixa"><h2>${temElogio ? "O que as marcas falam" : "O que sua marca pode esperar"}</h2><ul class="bilhetes" style="--q:${notas.length}">${notas.join("")}</ul>
+    : (D.promessas || []).slice(0, 3).map(c => `<li><i class="fita meio"></i><h3 class="mao marca">${esc(c.titulo)}</h3><p class="txt">${esc(c.texto)}</p></li>`);
+  const falam = `<section class="falam" id="falam"><div class="caixa"><div class="titulo">${cereja("cereja-t")}<h2>${temElogio ? "O que as marcas falam" : "O que sua marca pode esperar"}</h2>${cereja("cereja-t")}</div><ul class="bilhetes" style="--q:${notas.length}">${notas.join("")}</ul>
     ${marcas.length ? `<div class="atendidas"><h3>Marcas que já atendi</h3><ul>${marcas.map(m => `<li>${esc(m.nome)}</li>`).join("")}</ul></div>` : ""}</div></section>`;
 
   const campo = (nome, frase, ex, extra = "") => `<label ${nome === "whatsapp" ? 'class="largo"' : ""}><span class="mao">${frase}</span><input name="${nome}" required placeholder="${ex}" ${extra}></label>`;
@@ -549,15 +583,15 @@ function montar(D) {
     ${campo("whatsapp", "Me chama no WhatsApp", "(11) 90000-0000", 'type="tel" inputmode="tel" autocomplete="tel"')}
     <input class="pote" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn cheio largo" type="submit">Pedir orçamento</button><div class="largo" role="alert"></div></form>` : "";
-  const contato = `<section class="contato ondas" id="contato"><div class="caixa sobre-caixa cont-caixa">${sentada("bicho-cont")}<div class="folha">
+  const contato = `<section class="contato ondas" id="contato"><div class="caixa sobre-caixa cont-caixa">${sentada("bicho-cont")}${cereja("cereja-cont")}<div class="folha">
     <div class="cont-topo"><p class="mao">bora trabalhar juntos?</p><h2>Seu produto merece um vídeo que brilha</h2>
     <div class="acoes">${btnFalar}${insta ? `<a class="btn" href="https://www.instagram.com/${esc(insta)}/" target="_blank" rel="noopener">${ICO.insta}Ver meu Instagram</a>` : ""}</div></div>
     ${formulario}
     <ul class="tabela duvidas">${(D.duvidas || []).map(d => `<li><h3>${esc(d.pergunta)}</h3>${d.resposta ? `<p>${esc(d.resposta)}</p>` : falta("lapis", d.dica || "Escreva aqui a sua resposta", "", true, "nota-falta")}</li>`).join("")}</ul></div></div></section>`;
-  const rodape = `<footer class="rodape"><b>${esc(D.nome)}</b>${esc(D.rodape)}<p class="mao">feito com brilho</p></footer>`;
+  const rodape = `<footer class="rodape"><b>${esc(D.nome)}</b>${esc(D.rodape)}<div class="mascotes">${solto("", "-8 -4 116 102", RAPOSA)}<p class="mao">feito com brilho</p>${cereja("")}</div></footer>`;
   const fixo = `<a class="fixo" data-falar href="${esc(falar.url)}" ${alvo} aria-label="${falar.txt}">${falar.ico}</a>`;
 
-  $("#pagina").innerHTML = menu + `<main>${capa}${sobre}${faixa}${destaques}${secNichos}${falam}${contato}</main>` + rodape + fixo;
+  $("#pagina").innerHTML = menu + `<main>${capa}${sobre}${ondas}${faixa}${destaques}${secNichos}${ondas}${falam}${contato}</main>` + rodape + fixo;
   document.title = `${D.nome} | portfólio UGC`;
 
   /* ---------- idioma PT / EN ---------- */
@@ -756,16 +790,16 @@ const DADOS = {
   umami: "61e37e6a-05dc-42de-bbb8-73a0811f78d1",   // seu Website ID do Umami. Vazio = sem métricas
 
   // textos da capa, na ordem em que aparecem embaixo do seu nome
-  frase: "Criação de vídeos autênticos e estratégicos para marcas de:",      // em terracota
+  frase: "Vídeos UGC com roteiro estratégico e olhar autoral para marcas de:",      // em terracota
   nichosResumo: "BELEZA E CABELO • MODA • CASA E DECORAÇÃO • FITNESS • TECNOLOGIA",
-  fecho: "Conteúdo que gera desejo e impulsiona vendas.",
+  fecho: "Seu produto em cena, com verdade para conquistar e intenção para vender.",
 
   // os 3 números da capa. O primeiro (contaVideos) vira sozinho "20 vídeos no portfólio"
   // quando você colocar 10 ou mais vídeos nas pastas dos nichos: ele conta os que existem
   provas: [
-    { numero: "5", rotulo: "nichos de conteúdo", contaVideos: true },
-    { numero: "100%", rotulo: "roteiro original" },
-    { numero: "até 15", rotulo: "dias para entrega" }
+    { numero: "5", rotulo: "nichos de atuação", contaVideos: true },
+    { numero: "100%", rotulo: "roteiros autorais" },
+    { numero: "15 dias", rotulo: "prazo máximo" }
   ],
 
   selo: "Formada no Método Profissão do Futuro",   // pílula rosa no fim do Sobre mim
@@ -777,9 +811,9 @@ const DADOS = {
   // cada linha é um parágrafo do Sobre mim
   sobreTexto: [
     "Olá, eu sou a Thalia!",                  // a primeira linha aparece maior, em terracota
-    "Sou UGC Creator, ruiva e de Suzano/SP. Crio conteúdos autênticos, com linguagem natural, estética cuidadosa e o produto em situações reais de uso, para que o público se identifique e confie na sua marca.",
-    "No cabelo, no look do dia, em casa, no treino ou na rotina com tecnologia, eu mostro como a sua marca cabe no cotidiano de quem compra.",
-    "Cuido de tudo, da ideia à edição, pra você receber um conteúdo com verdade, personalidade e vontade de comprar."
+    "UGC creator de Suzano/SP, transformo produtos em histórias que as pessoas reconhecem como parte da própria vida.",
+    "Meu foco está no que faz alguém parar e prestar atenção: uma situação verdadeira, um detalhe bem mostrado, um argumento claro.",
+    "Ajusto o tom a cada marca sem perder a naturalidade. O resultado é um vídeo com identidade, propósito e pronto para publicar."
   ],
   // etiquetas curtinhas embaixo do texto
   sobreFatos: ["Ruiva", "Suzano/SP", "Da ideia à edição"],
@@ -877,21 +911,21 @@ const INGLES = {
   "O que esperar": "What to expect",
   "O que as marcas falam": "What brands say",
   "Contato": "Contact",
-  "Criação de vídeos autênticos e estratégicos para marcas de:": "Authentic, strategic video creation for brands in:",
+  "Vídeos UGC com roteiro estratégico e olhar autoral para marcas de:": "UGC videos with strategic scripts and a creative eye for brands in:",
   "BELEZA E CABELO • MODA • CASA E DECORAÇÃO • FITNESS • TECNOLOGIA": "BEAUTY\u00a0&\u00a0HAIR • FASHION • HOME\u00a0&\u00a0DECOR • FITNESS • TECH",
-  "Conteúdo que gera desejo e impulsiona vendas.": "Content that sparks desire and drives sales.",
-  "nichos de conteúdo": "content niches",
+  "Seu produto em cena, com verdade para conquistar e intenção para vender.": "Your product on screen, with honesty that wins people over and intention that sells.",
+  "nichos de atuação": "content niches",
   "vídeos no portfólio": "portfolio videos",
-  "roteiro original": "original scripts",
-  "até 15": "up to 15",
-  "dias para entrega": "days to deliver",
+  "roteiros autorais": "original scripts",
+  "15 dias": "15 days",
+  "prazo máximo": "max. delivery",
   "Ver meus melhores vídeos": "Watch my best videos",
   "Falar comigo": "Get in touch",
   "Me chame para sua marca brilhar": "Message me and let your brand shine",
   "Olá, eu sou a Thalia!": "Hi, I'm Thalia!",
-  "Sou UGC Creator, ruiva e de Suzano/SP. Crio conteúdos autênticos, com linguagem natural, estética cuidadosa e o produto em situações reais de uso, para que o público se identifique e confie na sua marca.": "I'm a UGC creator and a redhead from Suzano, São Paulo, Brazil. I create authentic content with natural language, careful aesthetics and your product in real-life situations, so people can relate to your brand and trust it.",
-  "No cabelo, no look do dia, em casa, no treino ou na rotina com tecnologia, eu mostro como a sua marca cabe no cotidiano de quem compra.": "Whether it's hair, outfits, home, workouts or everyday tech, I show how your brand fits into your customers' daily lives.",
-  "Cuido de tudo, da ideia à edição, pra você receber um conteúdo com verdade, personalidade e vontade de comprar.": "I take care of everything, from idea to final edit, so you get content that feels real, has personality and makes people want to buy.",
+  "UGC creator de Suzano/SP, transformo produtos em histórias que as pessoas reconhecem como parte da própria vida.": "I'm a UGC creator from Suzano, São Paulo, Brazil, and I turn products into stories people recognize as part of their own lives.",
+  "Meu foco está no que faz alguém parar e prestar atenção: uma situação verdadeira, um detalhe bem mostrado, um argumento claro.": "I focus on what makes someone stop and pay attention: a real situation, a well-shown detail, a clear argument.",
+  "Ajusto o tom a cada marca sem perder a naturalidade. O resultado é um vídeo com identidade, propósito e pronto para publicar.": "I adapt the tone to each brand without losing naturalness. The result is a video with identity and purpose, ready to publish.",
   "Ruiva": "Redhead",
   "Suzano/SP": "São Paulo, Brazil",
   "Da ideia à edição": "From idea to edit",
