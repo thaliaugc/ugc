@@ -462,12 +462,12 @@ function montar(D) {
     if (arq && !serve) dica = "Link não toca aqui: baixe o vídeo e coloque o arquivo .mp4";
     const i = VIDEOS.push({ src: arq, yt, titulo, auto: auto && !yt }) - 1;
     return `<button type="button" class="midia video ${serve ? "" : "vazio"}" data-v="${i}" ${serve ? `aria-label="Assistir: ${esc(titulo)}"` : "disabled"}>
-      ${yt ? `<img src="${esc(v.capa || `https://i.ytimg.com/vi/${yt}/oar2.jpg`)}" data-yt="${yt}" alt="" loading="lazy">` : serve ? `<video src="${esc(arq.split("#")[0])}#t=0.1" ${v.capa ? `poster="${esc(v.capa)}"` : ""} preload="metadata" muted loop playsinline ${auto && !calmo ? "autoplay" : ""} tabindex="-1"></video>` : ""}
+      ${yt ? `<img src="${esc(v.capa || `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg?c=2`)}" data-yt="${yt}" alt="" loading="lazy">` : serve ? `<video src="${esc(arq.split("#")[0])}#t=0.1" ${v.capa ? `poster="${esc(v.capa)}"` : ""} preload="metadata" muted loop playsinline ${auto && !calmo ? "autoplay" : ""} tabindex="-1"></video>` : ""}
       ${falta("video", dica, onde)}<span class="play">${ICO.play}</span></button>`;
   };
 
   // capa dos vídeos do YouTube: se não existir a capa em pé, usa a capa comum
-  const capaReserva = img => { const u = `https://i.ytimg.com/vi/${img.dataset.yt}/hqdefault.jpg`; if (img.src !== u) img.src = u; };
+  const capaReserva = img => { const u = `https://i.ytimg.com/vi/${img.dataset.yt}/hqdefault.jpg?c=2`; if (img.src !== u) img.src = u; };
   document.addEventListener("load", e => { const el = e.target; if (el.dataset && el.dataset.yt && el.naturalWidth <= 120) capaReserva(el); }, true);
 
   // selo da capa: conta só os vídeos dos nichos que existem de verdade no site
@@ -853,8 +853,8 @@ const DADOS = {
   // Link direto pra mandar nas plataformas: seu-site/?c=cabelo  ou  seu-site/?c=casa-e-decoracao
   nichos: [
     { nome: "cabelo", videos: [
-      { titulo: "", formato: "", video: "midia/nichos/cabelo/1.mp4", capa: "" },
-      { titulo: "", formato: "", video: "midia/nichos/cabelo/2.mp4", capa: "" },
+      { titulo: "", formato: "", video: "https://youtube.com/shorts/yDy_bReJMV4", capa: "" },
+      { titulo: "", formato: "", video: "https://youtube.com/shorts/sOcz9qWVFPI", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/cabelo/3.mp4", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/cabelo/4.mp4", capa: "" }
     ] },
