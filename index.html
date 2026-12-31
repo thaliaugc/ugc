@@ -302,6 +302,7 @@ input{cursor:text}
 .player{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(58,8,24,.88)}
 .player[open]{display:grid;place-items:center}
 .player::backdrop{background:transparent}
+.player iframe{border:0;width:min(92vw,calc(min(88vh,860px) * 9 / 16));aspect-ratio:9/16;background:#000;border-radius:12px}
 .player video{height:min(88vh,860px);height:min(88dvh,860px);max-width:92vw;aspect-ratio:9/16;background:#000;border-radius:12px;object-fit:contain}
 .player button{position:absolute;z-index:1;top:14px;right:14px;width:48px;height:48px;border-radius:50%;background:var(--papel);display:grid;place-items:center}
 .player button svg{width:20px;height:20px}
@@ -456,30 +457,36 @@ function montar(D) {
   const VIDEOS = [];
   const video = (v, titulo, dica, onde, auto) => {
     const arq = String(v.video || "").trim();
-    const serve = /\.mp4($|[?#])/i.test(arq);
+    const yt = (arq.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
+    const serve = !!yt || /\.mp4($|[?#])/i.test(arq);
     if (arq && !serve) dica = "Link não toca aqui: baixe o vídeo e coloque o arquivo .mp4";
-    const i = VIDEOS.push({ src: arq, titulo, auto }) - 1;
+    const i = VIDEOS.push({ src: arq, yt, titulo, auto: auto && !yt }) - 1;
     return `<button type="button" class="midia video ${serve ? "" : "vazio"}" data-v="${i}" ${serve ? `aria-label="Assistir: ${esc(titulo)}"` : "disabled"}>
-      ${serve ? `<video src="${esc(arq.split("#")[0])}#t=0.1" ${v.capa ? `poster="${esc(v.capa)}"` : ""} preload="metadata" muted loop playsinline ${auto && !calmo ? "autoplay" : ""} tabindex="-1"></video>` : ""}
+      ${yt ? `<img src="${esc(v.capa || `https://i.ytimg.com/vi/${yt}/oar2.jpg`)}" data-yt="${yt}" alt="" loading="lazy">` : serve ? `<video src="${esc(arq.split("#")[0])}#t=0.1" ${v.capa ? `poster="${esc(v.capa)}"` : ""} preload="metadata" muted loop playsinline ${auto && !calmo ? "autoplay" : ""} tabindex="-1"></video>` : ""}
       ${falta("video", dica, onde)}<span class="play">${ICO.play}</span></button>`;
   };
 
+  // capa dos vídeos do YouTube: se não existir a capa em pé, usa a capa comum
+  const capaReserva = img => { const u = `https://i.ytimg.com/vi/${img.dataset.yt}/hqdefault.jpg`; if (img.src !== u) img.src = u; };
+  document.addEventListener("load", e => { const el = e.target; if (el.dataset && el.dataset.yt && el.naturalWidth <= 120) capaReserva(el); }, true);
+
   // selo da capa: conta só os vídeos dos nichos que existem de verdade no site
   let esperaSelo;
-  document.addEventListener("loadedmetadata", e => {
-    if (!e.target.closest(".pagina")) return;
+  const atualizarSelo = () => {
     clearTimeout(esperaSelo);
     esperaSelo = setTimeout(() => {
-      const n = $$(".pagina video").filter(v => v.readyState > 0).length, selo = $("[data-conta]");
+      const n = $$(".pagina video").filter(v => v.readyState > 0).length + $$(".pagina img[data-yt]").length, selo = $("[data-conta]");
       if (selo && n >= minimoSelo) { $("b", selo).textContent = n; $("span", selo).textContent = "vídeos no portfólio"; }
     }, 300);
-  }, true);
+  };
+  document.addEventListener("loadedmetadata", e => { if (e.target.closest(".pagina")) atualizarSelo(); }, true);
 
   // se o arquivo ainda não está na pasta, o espaço volta a ser lacuna listrada
   document.addEventListener("error", e => {
     const el = e.target;
     if (!el.matches || !el.matches("img,video")) return;
     if (el.dataset.nome) { el.replaceWith(el.dataset.nome); return; }
+    if (el.dataset.yt) { capaReserva(el); return; } // sem capa, o vídeo continua abrindo
     const m = el.closest(".midia"); if (!m) return;
     m.classList.add("vazio");
     if (m.matches("button")) { m.disabled = true; m.removeAttribute("aria-label"); }
@@ -677,8 +684,8 @@ function montar(D) {
     clearTimeout(pg.espera); // espera todos os arquivos responderem antes de esconder lacunas
     pg.espera = setTimeout(() => {
       const c = $(".carrossel", pg), onde = c.scrollLeft;
-      pg.classList.toggle("pronta", n >= 3);
-      c.scrollLeft = onde; pg.setas();
+      pg.classList.toggle("pronta", n >= 1); // com algum vídeo, somem os espaços vazios
+      c.scrollLeft = onde; pg.setas(); atualizarSelo();
     }, 250);
   }
   $$(".pagina").forEach(pg => {
@@ -726,13 +733,16 @@ function montar(D) {
   document.addEventListener("click", e => { const b = e.target.closest(".video"); if (b && !b.disabled) abrir(VIDEOS[b.dataset.v]); });
   function abrir(v) {
     $$(".video video").forEach(x => x.pause());
-    player.innerHTML = `<button type="button" aria-label="Fechar vídeo">${ICO.x}</button><video src="${esc(v.src)}" controls playsinline aria-label="${esc(v.titulo)}"></video>`;
+    const tela = v.yt
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&playsinline=1&rel=0" title="${esc(v.titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+      : `<video src="${esc(v.src)}" controls playsinline aria-label="${esc(v.titulo)}"></video>`;
+    player.innerHTML = `<button type="button" aria-label="Fechar vídeo">${ICO.x}</button>${tela}`;
     player.showModal(); document.documentElement.classList.add("travado");
-    const p = $("video", player).play(); if (p) p.catch(() => {});
+    const p = !v.yt && $("video", player).play(); if (p) p.catch(() => {});
     // métrica: só conta qual vídeo foi aberto, e nunca quebra a página
     try { if (window.umami) window.umami.track(slug("video-" + v.titulo).slice(0, 50)); } catch (_) {}
   }
-  player.addEventListener("click", e => { if (!e.target.closest("video")) player.close(); });
+  player.addEventListener("click", e => { if (!e.target.closest("video,iframe")) player.close(); });
   player.addEventListener("close", () => {
     const v = $("video", player); if (v) { v.pause(); v.removeAttribute("src"); v.load(); }
     player.innerHTML = ""; document.documentElement.classList.remove("travado");
@@ -832,7 +842,7 @@ const DADOS = {
 
   // seus 3 MELHORES vídeos. O primeiro é o mais forte: fica maior e toca sozinho.
   // titulo: curto | nicho | formato: ADS, review, unboxing, tutorial ou nativo
-  // video: caminho do .mp4 | capa: imagem opcional | res: resultado REAL, ex.: "116 vendas" (vazio = sem selo)
+  // video: caminho do .mp4 ou link do YouTube | capa: imagem opcional | res: resultado REAL, ex.: "116 vendas" (vazio = sem selo)
   destaques: [
     { titulo: "", nicho: "", formato: "", video: "midia/destaques/1.mp4", capa: "", res: "" },
     { titulo: "", nicho: "", formato: "", video: "midia/destaques/2.mp4", capa: "", res: "" },
@@ -849,7 +859,7 @@ const DADOS = {
       { titulo: "", formato: "", video: "midia/nichos/cabelo/4.mp4", capa: "" }
     ] },
     { nome: "moda", videos: [
-      { titulo: "", formato: "", video: "midia/nichos/moda/1.mp4", capa: "" },
+      { titulo: "", formato: "", video: "https://youtube.com/shorts/deaCCxro_bM", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/moda/2.mp4", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/moda/3.mp4", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/moda/4.mp4", capa: "" }
@@ -861,13 +871,13 @@ const DADOS = {
       { titulo: "", formato: "", video: "midia/nichos/casa-e-decoracao/4.mp4", capa: "" }
     ] },
     { nome: "fitness", videos: [
-      { titulo: "", formato: "", video: "midia/nichos/fitness/1.mp4", capa: "" },
-      { titulo: "", formato: "", video: "midia/nichos/fitness/2.mp4", capa: "" },
+      { titulo: "", formato: "", video: "https://youtube.com/shorts/IAdy_qnWPoQ", capa: "" },
+      { titulo: "", formato: "", video: "https://youtube.com/shorts/X0Q1zouFWeI", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/fitness/3.mp4", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/fitness/4.mp4", capa: "" }
     ] },
     { nome: "tech & apps", videos: [
-      { titulo: "", formato: "", video: "midia/nichos/tech/1.mp4", capa: "" },
+      { titulo: "", formato: "", video: "https://youtube.com/shorts/xENmT2H6X3s", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/tech/2.mp4", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/tech/3.mp4", capa: "" },
       { titulo: "", formato: "", video: "midia/nichos/tech/4.mp4", capa: "" }
